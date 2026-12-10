@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conscientia</title>
+<meta name="claude:search" content="Conscientia is a bilingual Spanish and English website for an international network of ancestral knowledge, where people connect, share teachings and grow spiritually together. Visitors browse a library of traditions, see upcoming circles, read the network's ethics and offer knowledge or join through forms. Its modern organic look uses moss, clay and sun colours, wavy section edges, pebble-shaped panels and a soft illustrated tree whose glowing roots link communities underground.">
+<meta name="description" content="An international network of ancestral knowledge for connection, sharing and spiritual evolution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm and calm, modern but alive: a garden, not a temple
+   IDEA a living root system drawn as soft pebbles, leaves and waves: every community a glowing node
+   PICTURE a pebble-shaped window onto a tree at low sun, its roots carrying light to communities underground
+   COLOUR white and sage fields, moss green leads, clay for action, sun yellow for living light; deep moss at night
+   TYPE Outfit (round, modern) + DM Sans
+   LAYOUT title across the top of the sage band, wide pebble scene beneath; bands joined by waves, deep moss for ethics and footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12170f);--ink:light-dark(#1e2a1a,#e9efe2);--soft:light-dark(#56624f,#aab6a2);--sage:light-dark(#eef2e6,#1a2216);--moss:light-dark(#3f5d36,#a9cf92);--deep:#22361f;--clay:light-dark(#b0532c,#e48d64);--onclay:light-dark(#ffffff,#1a120c);--claytint:light-dark(#f8e7dc,#35241b);--sun:#efc35c;--suntint:light-dark(#fbf1d6,#2e2a17);--line:light-dark(#dbe3cf,#2b3526);--card:light-dark(#ffffff,#1f291b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:500;line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(38px,6.2vw,70px);font-weight:600}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:21px;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:64ch}
+a{color:inherit}
+.band{padding:clamp(40px,5vw,84px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{font-size:14px;color:var(--soft)}
+.sage{background:var(--sage)}
+.wave{display:block;width:100%;height:clamp(28px,4.5vw,64px);background:var(--from)}
+.wave{fill:var(--to)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}
+.logo{font:600 21px Outfit,sans-serif;letter-spacing:-.01em;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center;color:var(--moss)}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 20px}
+nav .links a{text-decoration:none;font-size:15px;font-weight:500;padding:8px 0}
+nav .links a:hover{color:var(--clay)}
+nav .lang{display:flex;background:var(--sage);border-radius:999px;padding:4px;gap:2px}
+nav .lang button{min-height:36px;min-width:46px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px "DM Sans",sans-serif;cursor:pointer}
+nav .lang button[aria-pressed=true]{background:var(--moss);color:var(--bg)}
+.hero{padding-bottom:clamp(20px,3vw,40px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.hero h1{color:var(--moss);margin:0}
+.hero p{font-size:19px;margin:0;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px "DM Sans",sans-serif;text-decoration:none;border:2px solid var(--clay);background:var(--clay);color:var(--onclay);cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--moss);border-color:var(--moss)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible,nav .lang button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.scene{position:relative;height:clamp(300px,40vw,500px);margin-top:clamp(28px,4vw,48px);border-radius:140px 260px 160px 300px/110px 140px 180px 120px;overflow:hidden;background:#dfe9cf}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pulse{stroke-dasharray:8 150;animation:flow 6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-316}}
+.glow{animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.pulse,.glow{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:34px}
+.pillar{padding:28px 26px;border-radius:44px 44px 44px 14px}
+.pillar:nth-child(1){background:var(--sage)}
+.pillar:nth-child(2){background:var(--claytint);border-radius:44px 14px 44px 44px}
+.pillar:nth-child(3){background:var(--suntint);border-radius:14px 44px 44px 44px}
+.ic{width:76px;height:76px;display:grid;place-items:center;background:var(--card);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;margin-bottom:16px}
+.ic svg{width:48px;height:48px}
+.pillar p{color:var(--soft);margin:0;font-size:16px}
+.libhead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "DM Sans",sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--moss)}
+.chip[aria-pressed=true]{background:var(--moss);color:var(--bg);border-color:var(--moss)}
+input,select,textarea{font:16px "DM Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;width:100%}
+textarea{resize:vertical}
+#q{max-width:300px;border-radius:999px;padding-inline:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border-radius:32px 32px 32px 10px;padding:24px 24px 20px;display:flex;flex-direction:column;transition:transform .25s}
+.card:nth-child(3n+2){border-radius:32px 10px 32px 32px}
+.card:nth-child(3n){border-radius:10px 32px 32px 32px}
+.card:hover{transform:translateY(-3px)}
+.card .tag{align-self:flex-start;font-size:13px;font-weight:700;color:var(--clay);background:var(--claytint);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.card h3{font-size:21px}
+.card p{font-size:15.5px;color:var(--soft);flex:1}
+.card .from{font-size:14px;border-top:1px dashed var(--line);padding-top:12px;margin-top:4px}
+.card .from strong{color:var(--moss)}
+.empty{padding:34px;text-align:center;color:var(--soft);background:var(--card);border-radius:32px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.sched{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sched li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:14px 22px 14px 14px;background:var(--sage);border-radius:999px 40px 40px 999px}
+.sched .d{display:grid;place-items:center;align-content:center;width:96px;height:96px;background:var(--suntint);border-radius:55% 45% 52% 48%/46% 54% 46% 54%;font:600 22px/1 Outfit,sans-serif;text-align:center;white-space:nowrap;color:var(--moss)}
+.sched .d small{display:block;font:500 12.5px "DM Sans",sans-serif;color:var(--soft);margin-top:6px}
+.sched h3{font-size:19px;margin:0 0 4px}
+.sched p{margin:0;font-size:15px;color:var(--soft)}
+.moon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 24px}
+.moon div{text-align:center;font-size:14px;color:var(--soft)}
+.moon svg{width:100%;max-width:64px;aspect-ratio:1;display:block;margin:0 auto 8px}
+.ethics{background:var(--deep);color:#eef2e6}
+.ethics h2{color:#fff}
+.ethics>.wrap>p{color:#cfdcc4}
+.ethics ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.ethics li{background:rgba(255,255,255,.06);border-radius:36px 36px 36px 12px;padding:24px 24px 22px}
+.ethics li svg{width:34px;height:34px;margin-bottom:10px}
+.ethics h3{font-size:20px;color:#fff}
+.ethics li p{font-size:15.5px;margin:0;color:#cfdcc4}
+form{display:grid;gap:16px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.panel{background:var(--sage);border-radius:48px 48px 48px 16px;padding:clamp(22px,3.4vw,38px)}
+.sage .panel{background:var(--card)}
+.ok{display:none;background:var(--moss);color:var(--bg);border-radius:20px;padding:14px 18px;margin:0}
+.ok.show{display:block}
+footer{background:var(--deep);color:#cfdcc4}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer h3{color:#fff;font-size:20px}
+footer a{color:#cfdcc4}
+footer a:hover{color:var(--sun)}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+@media(max-width:900px){.hero .top,.two{grid-template-columns:minmax(0,1fr)}.two{gap:28px}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
+@media(max-width:600px){nav .lang{order:1}nav .links{order:2;width:100%;gap:2px 12px}nav .links a{font-size:14px}.pillars,.row{grid-template-columns:minmax(0,1fr)}#q{max-width:none}.scene{border-radius:56px 100px 64px 120px/48px 64px 80px 56px}.sched li{gap:14px;padding:10px 16px 10px 10px;border-radius:60px 28px 28px 60px}.sched .d{width:76px;height:76px;font-size:18px}.sched .d small{font-size:12px}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="wv" d="M0 44C220 92 420 4 720 34S1220 86 1440 18V80H0Z"/><g id="leaf"><path d="M6 30C6 14 16 4 30 4c0 16-10 26-24 26z" fill="#efc35c"/><path d="M6 30 22 13" stroke="#22361f" stroke-width="2" stroke-linecap="round"/></g></defs></svg>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3c6 0 10 4 10 9s-4 7-10 7S5 17 5 12s4-9 10-9z" fill="#7aa365"/><path d="M15 15v12M15 21c-3 1-6 3-7 6M15 21c3 1 6 3 7 6" stroke="#b0532c" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Conscientia</a>
+    <div class="links">
+      <a href="#about" data-i18n="navAbout">About</a><a href="#library" data-i18n="navLib">Knowledge</a><a href="#circles" data-i18n="navCircles">Circles</a><a href="#ethics" data-i18n="navEthics">Ethics</a><a href="#share" data-i18n="navShare">Share</a><a href="#join" data-i18n="navJoin">Join</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Idioma" id="lang"><button type="button" data-l="es" lang="es" aria-pressed="false">ES</button><button type="button" data-l="en" lang="en" aria-pressed="true">EN</button></div>
+  </div>
+</nav>
+
+<header class="band hero sage" id="top">
+  <div class="wrap top">
+    <h1 data-i18n="h1">An international network of ancestral knowledge</h1>
+    <div>
+      <p data-i18n="lede">Conscientia connects keepers, learners and communities across the world to share the wisdom of our ancestors, with respect, reciprocity and care for each other's spiritual path.</p>
+      <div class="btns"><a class="btn" href="#join" data-i18n="ctaJoin">Join the network</a><a class="btn ghost" href="#library" data-i18n="ctaExplore">Explore knowledge</a></div>
+    </div>
+  </div>
+  <div class="wrap scene" data-i18n-aria="scene" aria-label="A great tree at dusk whose roots spread underground, linking glowing points of light that stand for communities">
+    <svg id="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img"></svg>
+  </div>
+</header>
+<svg class="wave" style="--from:var(--sage);--to:var(--bg)" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><use href="#wv"/></svg>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <h2 data-i18n="whyH">Why we gather</h2>
+    <p data-i18n="whyP">Every culture has carried knowledge through song, plant, story, ceremony and craft. Much of it lives only in the memory of elders. We are a meeting ground where those living roots can find each other, so wisdom keeps flowing to the next generations.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 23 31 14M17 27l13 9M35 20v12" stroke="var(--moss)" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="25" r="7" fill="#7aa365"/><circle cx="36" cy="13" r="7" fill="var(--clay)"/><circle cx="35" cy="37" r="6" fill="#efc35c"/></svg></div>
+        <h3 data-i18n="p1h">Connection</h3>
+        <p data-i18n="p1">Meet people and communities from every continent who walk a path of remembrance. Find circles near you or online, in your own language.</p>
+      </div>
+      <div class="pillar">
+        <div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38c8-10 28-10 36 0z" fill="var(--clay)" opacity=".85"/><path d="M24 36V14" stroke="var(--moss)" stroke-width="2.5" stroke-linecap="round"/><path d="M24 22c-7 0-12-4-12-11 7 0 12 4 12 11zM24 18c5 0 10-3 10-9-5 0-10 3-10 9z" fill="#7aa365"/></svg></div>
+        <h3 data-i18n="p2h">Sharing</h3>
+        <p data-i18n="p2">Offer what was given to you: remedies, stories, songs, crafts, ways of reading the sky. Always credited to the people and lands it comes from.</p>
+      </div>
+      <div class="pillar">
+        <div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c11 0 19 8 19 19s-8 19-19 19S5 35 5 24 13 5 24 5z" fill="none" stroke="#efc35c" stroke-width="4"/><path d="M24 13c6 0 11 5 11 11s-5 11-11 11-11-5-11-11 5-11 11-11z" fill="none" stroke="#7aa365" stroke-width="3"/><circle cx="24" cy="24" r="5" fill="var(--clay)"/></svg></div>
+        <h3 data-i18n="p3h">Spiritual evolution</h3>
+        <p data-i18n="p3">Grow in awareness through practice, not consumption. Learning here moves slowly, in relationship, guided by those who carry the tradition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<svg class="wave" style="--from:var(--bg);--to:var(--sage)" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><use href="#wv"/></svg>
+
+<section class="band sage" id="library">
+  <div class="wrap">
+    <div class="libhead">
+      <div><h2 data-i18n="libH">Knowledge library</h2><p style="margin:0" data-i18n="libP">Teachings offered by members, with the community of origin named on each one.</p></div>
+      <label style="width:100%;max-width:300px"><span data-i18n="search">Search</span><input id="q" type="search" data-i18n-ph="qPh" placeholder="Plants, songs, stars…" autocomplete="off"></label>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by theme"></div>
+    <p class="note" style="margin:12px 0 18px" id="count"></p>
+    <div class="cards" id="cards"></div>
+    <p class="note" style="margin-top:18px" data-i18n="libNote">Entries shown are examples of how teachings appear in the library.</p>
+  </div>
+</section>
+<svg class="wave" style="--from:var(--sage);--to:var(--bg)" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><use href="#wv"/></svg>
+
+<section class="band" id="circles">
+  <div class="wrap two">
+    <div>
+      <h2 data-i18n="cirH">Circles and gatherings</h2>
+      <p data-i18n="cirP">We meet with the rhythm of the moon. New-moon circles are for listening and intention; full-moon circles are for sharing and celebration. Online circles have live interpretation between Spanish, English and Portuguese.</p>
+      <div class="moon" aria-hidden="true" id="moon"></div>
+      <p class="note" data-i18n="cirNote">All times are shown in UTC. Dates below are example sessions.</p>
+    </div>
+    <ul class="sched" id="sched"></ul>
+  </div>
+</section>
+<svg class="wave" style="--from:var(--bg);--to:var(--deep)" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><use href="#wv"/></svg>
+
+<section class="band ethics" id="ethics">
+  <div class="wrap">
+    <h2 data-i18n="ethH">How we care for knowledge</h2>
+    <p style="margin-bottom:30px" data-i18n="ethP">Ancestral knowledge belongs to the peoples who kept it alive. These agreements guide everything shared here.</p>
+    <ol>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><use href="#leaf"/></svg><h3 data-i18n="e1h">Consent first</h3><p data-i18n="e1">Only share what you have permission to share. Some teachings are closed or kept for initiates; we honour that silence.</p></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><use href="#leaf"/></svg><h3 data-i18n="e2h">Name the source</h3><p data-i18n="e2">Every teaching carries the people, lineage and land it comes from. Nothing here is anonymous wisdom.</p></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><use href="#leaf"/></svg><h3 data-i18n="e3h">Reciprocity</h3><p data-i18n="e3">When you receive, give back: to the community of origin, to the elders, to the land. Members suggest how.</p></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><use href="#leaf"/></svg><h3 data-i18n="e4h">Not for sale</h3><p data-i18n="e4">Sacred practices are not products. The network does not sell ceremonies, titles or certificates.</p></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><use href="#leaf"/></svg><h3 data-i18n="e5h">Elders lead</h3><p data-i18n="e5">Traditional keepers guide each circle. Their voice comes before any outside interpretation.</p></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><use href="#leaf"/></svg><h3 data-i18n="e6h">Care for each other</h3><p data-i18n="e6">Spiritual practice can be powerful. Go gently, look after your health, and ask a circle guide when unsure.</p></li>
+    </ol>
+  </div>
+</section>
+<svg class="wave" style="--from:var(--deep);--to:var(--bg)" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><use href="#wv"/></svg>
+
+<section class="band" id="share">
+  <div class="wrap two">
+    <div>
+      <h2 data-i18n="shH">Share a teaching</h2>
+      <p data-i18n="shP">Is there something your grandmother, your teacher or your community passed on to you that others could learn from? Describe it here. Circle guides review every offering with you before it is published, and you can withdraw it at any time.</p>
+      <p class="note" data-i18n="shNote">On this preview, offerings are saved in your own browser only and appear at the top of the library.</p>
+    </div>
+    <form class="panel" id="shareForm" novalidate>
+      <label><span data-i18n="sTitle">Title of the teaching</span><input id="sTitle" required maxlength="80" data-i18n-ph="sTitlePh" placeholder="e.g. Morning greeting to the sun"></label>
+      <div class="row">
+        <label><span data-i18n="sTheme">Theme</span><select id="sTheme"></select></label>
+        <label><span data-i18n="sRegion">Region</span><input id="sRegion" required maxlength="60" data-i18n-ph="sRegionPh" placeholder="e.g. Oaxaca, Mexico"></label>
+      </div>
+      <label><span data-i18n="sFrom">People, lineage or community of origin</span><input id="sFrom" required maxlength="80"></label>
+      <label><span data-i18n="sDesc">Description</span><textarea id="sDesc" rows="4" required maxlength="400"></textarea></label>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="sOk" required style="width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--moss)"><span data-i18n="sOk">I have permission to share this, and it is not a closed or initiatory teaching.</span></label>
+      <div><button class="btn" type="submit" data-i18n="sBtn">Offer this teaching</button></div>
+      <p class="ok" id="shareOk" role="status"></p>
+    </form>
+  </div>
+</section>
+<svg class="wave" style="--from:var(--bg);--to:var(--sage)" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><use href="#wv"/></svg>
+
+<section class="band sage" id="join">
+  <div class="wrap two">
+    <div>
+      <h2 data-i18n="jH">Join the network</h2>
+      <p data-i18n="jP">Membership is free and open to anyone who agrees to care for knowledge as described above. Tell us a little about yourself and which circles call to you.</p>
+      <p class="note" data-i18n="jNote">There is no registration server behind this preview yet, so nothing you type here is sent anywhere.</p>
+    </div>
+    <form class="panel" id="joinForm" novalidate>
+      <div class="row">
+        <label><span data-i18n="jName">Name</span><input id="jName" required maxlength="60" autocomplete="name"></label>
+        <label><span data-i18n="jCountry">Country</span><input id="jCountry" required maxlength="60" autocomplete="country-name"></label>
+      </div>
+      <div class="row">
+        <label><span data-i18n="jLang">Language</span><select id="jLang"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option><option value="fr">Français</option><option value="other" data-i18n="other">Other</option></select></label>
+        <label><span data-i18n="jRole">I come as</span><select id="jRole"><option value="learner" data-i18n="r1">Learner</option><option value="keeper" data-i18n="r2">Knowledge keeper</option><option value="guide" data-i18n="r3">Circle guide</option><option value="community" data-i18n="r4">Community</option></select></label>
+      </div>
+      <label><span data-i18n="jWhy">What calls you here?</span><textarea id="jWhy" rows="3" maxlength="400"></textarea></label>
+      <div><button class="btn" type="submit" data-i18n="jBtn">Send my request</button></div>
+      <p class="ok" id="joinOk" role="status"></p>
+    </form>
+  </div>
+</section>
+<svg class="wave" style="--from:var(--sage);--to:var(--deep)" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><use href="#wv"/></svg>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <h3>Conscientia</h3>
+      <p data-i18n="fP">An international network of ancestral knowledge, for connection, sharing and spiritual evolution.</p>
+    </div>
+    <div>
+      <h3 data-i18n="fExplore">Explore</h3>
+      <ul><li><a href="#library" data-i18n="libH">Knowledge library</a></li><li><a href="#circles" data-i18n="navCircles">Circles</a></li><li><a href="#ethics" data-i18n="fEthics">Our ethics</a></li></ul>
+    </div>
+    <div>
+      <h3 data-i18n="fContact">Contact</h3>
+      <ul><li>hola@conscientia.example</li><li data-i18n="fMoon">Online circles every new and full moon</li></ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Spanish text for every element marked data-i18n; English stays in the HTML */
+const ES={
+ navAbout:'Nosotros',navLib:'Conocimiento',navCircles:'Círculos',navEthics:'Ética',navShare:'Compartir',navJoin:'Únete',
+ h1:'Una red internacional de conocimiento ancestral',
+ lede:'Conscientia une a guardianes, aprendices y comunidades de todo el mundo para compartir la sabiduría de nuestros ancestros, con respeto, reciprocidad y cuidado por el camino espiritual de cada persona.',
+ ctaJoin:'Únete a la red',ctaExplore:'Explorar conocimiento',
+ scene:'Un gran árbol al atardecer cuyas raíces se extienden bajo la tierra, uniendo puntos de luz que representan a las comunidades',
+ whyH:'Por qué nos reunimos',
+ whyP:'Cada cultura ha guardado su conocimiento en cantos, plantas, relatos, ceremonias y oficios. Mucho de ello vive solo en la memoria de los mayores. Somos un lugar de encuentro donde esas raíces vivas se reconocen, para que la sabiduría siga fluyendo hacia las nuevas generaciones.',
+ p1h:'Conexión',p1:'Conoce a personas y comunidades de todos los continentes que recorren un camino de memoria. Encuentra círculos cerca de ti o en línea, en tu propio idioma.',
+ p2h:'Compartir',p2:'Ofrece lo que te fue dado: remedios, historias, cantos, oficios, formas de leer el cielo. Siempre reconociendo a los pueblos y tierras de donde viene.',
+ p3h:'Evolución espiritual',p3:'Crece en conciencia a través de la práctica, no del consumo. Aquí se aprende despacio, en relación, guiados por quienes llevan la tradición.',
+ libH:'Biblioteca de conocimiento',libP:'Enseñanzas ofrecidas por miembros, con la comunidad de origen nombrada en cada una.',
+ search:'Buscar',qPh:'Plantas, cantos, estrellas…',libNote:'Las entradas son ejemplos de cómo aparecen las enseñanzas en la biblioteca.',
+ cirH:'Círculos y encuentros',
+ cirP:'Nos reunimos al ritmo de la luna. Los círculos de luna nueva son para escuchar y sembrar intenciones; los de luna llena, para compartir y celebrar. Los círculos en línea tienen interpretación en vivo entre español, inglés y portugués.',
+ cirNote:'Todos los horarios están en UTC. Las fechas son sesiones de ejemplo.',
+ ethH:'Cómo cuidamos el conocimiento',ethP:'El conocimiento ancestral pertenece a los pueblos que lo mantuvieron vivo. Estos acuerdos guían todo lo que se comparte aquí.',
+ e1h:'Primero el consentimiento',e1:'Comparte solo lo que tienes permiso de compartir. Algunas enseñanzas son cerradas o reservadas a iniciados; honramos ese silencio.',
+ e2h:'Nombrar la fuente',e2:'Cada enseñanza lleva el pueblo, el linaje y la tierra de donde proviene. Aquí nada es conocimiento anónimo.',
+ e3h:'Reciprocidad',e3:'Cuando recibes, devuelve: a la comunidad de origen, a los mayores, a la tierra. Los miembros sugieren cómo.',
+ e4h:'No está a la venta',e4:'Las prácticas sagradas no son productos. La red no vende ceremonias, títulos ni certificados.',
+ e5h:'Los mayores guían',e5:'Guardianes tradicionales guían cada círculo. Su voz va antes que cualquier interpretación externa.',
+ e6h:'Cuidarnos mutuamente',e6:'La práctica espiritual puede ser intensa. Avanza con suavidad, cuida tu salud y consulta a quien guía el círculo si tienes dudas.',
+ shH:'Comparte una enseñanza',
+ shP:'¿Hay algo que tu abuela, tu maestro o tu comunidad te transmitió y que otros podrían aprender? Descríbelo aquí. Quienes guían los círculos revisan cada ofrenda contigo antes de publicarla, y puedes retirarla cuando quieras.',
+ shNote:'En esta versión de prueba, las ofrendas se guardan solo en tu navegador y aparecen al inicio de la biblioteca.',
+ sTitle:'Título de la enseñanza',sTitlePh:'p. ej. Saludo matutino al sol',sTheme:'Tema',sRegion:'Región',sRegionPh:'p. ej. Oaxaca, México',
+ sFrom:'Pueblo, linaje o comunidad de origen',sDesc:'Descripción',
+ sOk:'Tengo permiso para compartir esto, y no es una enseñanza cerrada o de iniciación.',sBtn:'Ofrecer esta enseñanza',
+ jH:'Únete a la red',jP:'La membresía es gratuita y abierta a toda persona que acepte cuidar el conocimiento como se describe arriba. Cuéntanos un poco sobre ti y qué círculos te llaman.',
+ jNote:'Esta versión de prueba aún no tiene servidor de registro, así que nada de lo que escribas aquí se envía.',
+ jName:'Nombre',jCountry:'País',jLang:'Idioma',jRole:'Vengo como',other:'Otro',r1:'Aprendiz',r2:'Guardián del conocimiento',r3:'Guía de círculo',r4:'Comunidad',
+ jWhy:'¿Qué te trae aquí?',jBtn:'Enviar mi solicitud',
+ fP:'Una red internacional de conocimiento ancestral, para la conexión, el compartir y la evolución espiritual.',fExplore:'Explorar',fEthics:'Nuestra ética',fContact:'Contacto',fMoon:'Círculos en línea cada luna nueva y llena'
+};
+const THEMES=[['Medicine plants','Plantas medicinales'],['Songs & stories','Cantos y relatos'],['Sky & seasons','Cielo y estaciones'],['Earth & crafts','Tierra y oficios'],['Ceremony & prayer','Ceremonia y oración']];
+const SAMPLE=[
+ {t:'Medicine plants',n:['The healing garden behind the house','El huerto sanador detrás de la casa'],d:['How families grow rue, chamomile, lemongrass and mint together, and the old rules for harvesting at dawn.','Cómo las familias cultivan juntas ruda, manzanilla, hierba luisa y menta, y las antiguas reglas para cosechar al amanecer.'],r:['Andes, Peru','Andes, Perú'],f:['Quechua-speaking families of Cusco','Familias quechuahablantes del Cusco']},
+ {t:'Songs & stories',n:['Lullabies that carry the river','Canciones de cuna que llevan el río'],d:['Cradle songs that name the rivers, fish and birds of the forest, so children learn their land while falling asleep.','Canciones que nombran los ríos, peces y aves del bosque, para que los niños aprendan su tierra mientras se duermen.'],r:['Amazonia, Brazil','Amazonía, Brasil'],f:['Riverside communities of Pará','Comunidades ribereñas de Pará']},
+ {t:'Sky & seasons',n:['Reading the Pleiades for planting','Leer las Pléyades para sembrar'],d:['When the star cluster rises bright and clear before dawn, growers expect good rains; when hazy, they plant later.','Cuando el cúmulo sale brillante y nítido antes del alba, se esperan buenas lluvias; si se ve borroso, se siembra más tarde.'],r:['Andes, Bolivia','Andes, Bolivia'],f:['Aymara farmers of the Altiplano','Agricultores aymaras del Altiplano']},
+ {t:'Earth & crafts',n:['Natural dyes from bark and roots','Tintes naturales de cortezas y raíces'],d:['Preparing indigo, cochineal and walnut baths, and the patience each colour asks of the weaver.','Preparar baños de añil, grana cochinilla y nogal, y la paciencia que cada color pide a quien teje.'],r:['Oaxaca, Mexico','Oaxaca, México'],f:['Zapotec weaving families of Teotitlán','Familias tejedoras zapotecas de Teotitlán']},
+ {t:'Ceremony & prayer',n:['Giving thanks before the meal','Agradecer antes de comer'],d:['A short practice of offering the first bite or the first drops of drink to the earth, shared in many traditions.','Una breve práctica de ofrecer el primer bocado o las primeras gotas de la bebida a la tierra, presente en muchas tradiciones.'],r:['Worldwide','Todo el mundo'],f:['Offered by several member communities','Ofrecido por varias comunidades miembro']},
+ {t:'Medicine plants',n:['Kitchen remedies of the grandmothers','Remedios de cocina de las abuelas'],d:['Ginger, honey, garlic and thyme for winter colds, as remembered by members from four continents.','Jengibre, miel, ajo y tomillo para los resfriados de invierno, como los recuerdan miembros de cuatro continentes.'],r:['Worldwide','Todo el mundo'],f:['Collected from members’ families','Recogido de las familias de los miembros']},
+ {t:'Songs & stories',n:['Stories told around the fire','Relatos alrededor del fuego'],d:['Tales of the trickster and the first people, and why some may only be told in winter.','Historias del embaucador y de los primeros pueblos, y por qué algunas solo pueden contarse en invierno.'],r:['Great Lakes, North America','Grandes Lagos, Norteamérica'],f:['Shared with permission of the storyteller','Compartido con permiso del narrador']},
+ {t:'Sky & seasons',n:['The thirteen moons of the year','Las trece lunas del año'],d:['Naming each moon after what happens on the land: the moon of sap, of berries, of falling leaves.','Nombrar cada luna según lo que ocurre en la tierra: la luna de la savia, de las bayas, de las hojas que caen.'],r:['North America','Norteamérica'],f:['Anishinaabe teachings, as shared by an elder','Enseñanzas anishinaabe, compartidas por un mayor']},
+ {t:'Earth & crafts',n:['Building with earth and straw','Construir con tierra y paja'],d:['Mixing clay, sand and straw for walls that breathe, keep cool in summer and warm in winter.','Mezclar arcilla, arena y paja para muros que respiran, frescos en verano y cálidos en invierno.'],r:['Sahel, West Africa','Sahel, África Occidental'],f:['Builders of the Dogon country, Mali','Constructores del país dogón, Malí']}
+];
+const CIRCLES=[
+ {d:['Dec 20','20 dic'],w:['Sun · 18:00','Dom · 18:00'],n:['New-moon circle: intentions for the solstice','Círculo de luna nueva: intenciones para el solsticio'],p:['Online, Spanish and English. Guided by keepers from the Andes and Mexico.','En línea, en español e inglés. Guiado por guardianes de los Andes y México.']},
+ {d:['Dec 21','21 dic'],w:['Mon · 15:00','Lun · 15:00'],n:['Winter and summer solstice gathering','Encuentro de solsticio de invierno y verano'],p:['Online. Members from both hemispheres share how their peoples mark the turning of the sun.','En línea. Miembros de ambos hemisferios comparten cómo sus pueblos celebran el giro del sol.']},
+ {d:['Jan 3','3 ene'],w:['Sun · 17:00','Dom · 17:00'],n:['Full-moon circle: songs of the grandmothers','Círculo de luna llena: cantos de las abuelas'],p:['Online, all languages. Bring a song from your family to teach the circle.','En línea, todos los idiomas. Trae un canto de tu familia para enseñarlo al círculo.']},
+ {d:['Jan 17','17 ene'],w:['Sun · 16:00','Dom · 16:00'],n:['Plant medicine study: the healing garden','Estudio de plantas medicinales: el huerto sanador'],p:['Online workshop. Practical, home-garden plants only; no ingested ceremonial plants.','Taller en línea. Solo plantas prácticas de huerto casero; sin plantas ceremoniales de ingesta.']},
+ {d:['Jan 30','30 ene'],w:['Sat · 10:00','Sáb · 10:00'],n:['Local circles meet in person','Los círculos locales se reúnen en persona'],p:['Member-led gatherings in several cities. Ask your regional guide for the place.','Encuentros guiados por miembros en varias ciudades. Pregunta el lugar a tu guía regional.']}
+];
+const MOON=[['New moon','Luna nueva'],['Waxing','Creciente'],['Full moon','Luna llena'],['Waning','Menguante']];
+const UI={
+ en:{all:'All',one:'teaching',many:'teachings',in:' in ',own:' · your offering, awaiting review',empty:'No teachings match yet. Try another word, or share one yourself.',
+  shareOk:(n,at)=>`Thank you. "${n}" was added to the library on ${at}, marked as awaiting review by a circle guide.`,
+  joinOk:(n,c,l)=>`Welcome, ${n}. In this preview your request is not sent yet; once registration is connected, a guide for ${c} will write to you in ${l}.`,
+  langs:{es:'Spanish',en:'English',pt:'Portuguese',fr:'French',other:'your language'},title:'Conscientia'},
+ es:{all:'Todas',one:'enseñanza',many:'enseñanzas',in:' en ',own:' · tu ofrenda, en revisión',empty:'Aún no hay enseñanzas que coincidan. Prueba otra palabra, o comparte una tú.',
+  shareOk:(n,at)=>`Gracias. «${n}» se añadió a la biblioteca el ${at}, marcada como pendiente de revisión por quien guía el círculo.`,
+  joinOk:(n,c,l)=>`Bienvenida/o, ${n}. En esta versión de prueba tu solicitud aún no se envía; cuando el registro esté conectado, una persona guía de ${c} te escribirá en ${l}.`,
+  langs:{es:'español',en:'inglés',pt:'portugués',fr:'francés',other:'tu idioma'},title:'Conscientia'}
+};
+let lang='en';
+try{const saved=localStorage.getItem('rv-lang');lang=saved==='es'||saved==='en'?saved:((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch(e){lang=(navigator.language||'').toLowerCase().startsWith('es')?'es':'en'}
+const Li=()=>lang==='es'?1:0;
+const themeName=t=>{const x=THEMES.find(a=>a[0]===t);return x?x[Li()]:t};
+for(const el of document.querySelectorAll('[data-i18n]'))el.dataset.en=el.textContent;
+for(const el of document.querySelectorAll('[data-i18n-ph]'))el.dataset.enPh=el.placeholder;
+for(const el of document.querySelectorAll('[data-i18n-aria]'))el.dataset.enAria=el.getAttribute('aria-label');
+
+let mine=[];
+try{mine=JSON.parse(localStorage.getItem('rv-offerings')||'[]')}catch(e){mine=[]}
+let theme='All';
+const drawFilters=()=>{$('filters').innerHTML=[['All',UI[lang].all],...THEMES.map(t=>[t[0],t[Li()]])].map(([id,label])=>`<button type="button" class="chip" aria-pressed="${id===theme}" data-t="${esc(id)}">${esc(label)}</button>`).join('');
+ const cur=$('sTheme').value;$('sTheme').innerHTML=THEMES.map(t=>`<option value="${esc(t[0])}">${esc(t[Li()])}</option>`).join('');if(cur)$('sTheme').value=cur};
+const pick=v=>Array.isArray(v)?v[Li()]:v;
+const render=()=>{
+  const u=UI[lang],q=$('q').value.trim().toLowerCase();
+  const all=[...mine.map(x=>({...x,own:1})),...SAMPLE];
+  const list=all.filter(x=>(theme==='All'||x.t===theme)&&(!q||[x.n,x.d,x.r,x.f].flat().join(' ').toLowerCase().includes(q)));
+  $('count').textContent=`${list.length} ${list.length===1?u.one:u.many}${theme==='All'?'':u.in+themeName(theme)}`;
+  $('cards').innerHTML=list.length?list.map(x=>`<article class="card"><div class="tag">${esc(themeName(x.t))}${x.own?esc(u.own):''}</div><h3>${esc(pick(x.n))}</h3><p>${esc(pick(x.d))}</p><div class="from"><strong>${esc(pick(x.f))}</strong><br>${esc(pick(x.r))}</div></article>`).join(''):`<div class="empty">${esc(u.empty)}</div>`;
+};
+const phase=(f,label)=>{const r=30,c=35;const k=Math.cos(f*2*Math.PI)*r;const sweep=f<.5?1:0;const d=f===0?'':f===.5?`<circle cx="${c}" cy="${c}" r="${r}" fill="#efc35c"/>`:`<path d="M${c} ${c-r}A${r} ${r} 0 0 ${sweep} ${c} ${c+r}A${Math.abs(k)} ${r} 0 0 ${k>0?1-sweep:sweep} ${c} ${c-r}Z" fill="#efc35c"/>`;return `<div><svg viewBox="0 0 70 70"><circle cx="${c}" cy="${c}" r="${r}" fill="var(--moss)"/>${d}</svg>${esc(label)}</div>`};
+const drawCircles=()=>{
+  $('sched').innerHTML=CIRCLES.map(c=>`<li><div class="d">${esc(pick(c.d))}<small>${esc(pick(c.w))}</small></div><div><h3>${esc(pick(c.n))}</h3><p>${esc(pick(c.p))}</p></div></li>`).join('');
+  $('moon').innerHTML=[0,.25,.5,.75].map((f,i)=>phase(f,MOON[i][Li()])).join('');
+};
+const apply=()=>{
+  document.documentElement.lang=lang;document.title=UI[lang].title;
+  for(const el of document.querySelectorAll('[data-i18n]'))el.textContent=lang==='es'?(ES[el.dataset.i18n]??el.dataset.en):el.dataset.en;
+  for(const el of document.querySelectorAll('[data-i18n-ph]'))el.placeholder=lang==='es'?(ES[el.dataset.i18nPh]??el.dataset.enPh):el.dataset.enPh;
+  for(const el of document.querySelectorAll('[data-i18n-aria]'))el.setAttribute('aria-label',lang==='es'?(ES[el.dataset.i18nAria]??el.dataset.enAria):el.dataset.enAria);
+  for(const b of $('lang').children)b.setAttribute('aria-pressed',b.dataset.l===lang);
+  drawFilters();render();drawCircles();
+  for(const id of ['shareOk','joinOk'])$(id).classList.remove('show');
+};
+$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.l===lang)return;lang=b.dataset.l;try{localStorage.setItem('rv-lang',lang)}catch(err){}apply()});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;theme=b.dataset.t;for(const c of $('filters').children)c.setAttribute('aria-pressed',c===b);render()});
+$('q').addEventListener('input',render);
+apply();
+
+/* hero scene: soft organic tree at low sun, roots carrying light to communities */
+const s=$('scene');let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const f1=n=>n.toFixed(1);
+const blob=(cx,cy,r,v,sy=.86,n=9)=>{const p=[];for(let i=0;i<n;i++){const a=i/n*2*Math.PI;const rr=r*(1-v/2+rnd()*v);p.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*sy])}
+  const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let m=mid(p[n-1],p[0]),d=`M${f1(m[0])} ${f1(m[1])}`;
+  for(let i=0;i<n;i++){const mm=mid(p[i],p[(i+1)%n]);d+=`Q${f1(p[i][0])} ${f1(p[i][1])} ${f1(mm[0])} ${f1(mm[1])}`}return d+'Z'};
+const G=340,TX=760;let roots='',pulses='',nodes='',canopy='',hi='',seeds='';
+const pts=[];
+for(let i=0;i<15;i++){pts.push([40+i*80+rnd()*40,G+55+rnd()*120])}
+pts.forEach(([x,y],i)=>{
+  const mx=(TX+x)/2,my=G+(y-G)*.25+12;
+  const d=`M${TX} ${G+6}Q${f1(mx)} ${f1(my)} ${f1(x)} ${f1(y)}`;
+  roots+=`<path d="${d}" stroke="#a8714a" stroke-width="${f1(4-Math.abs(x-TX)/400)}" fill="none" stroke-linecap="round"/>`;
+  pulses+=`<path class="pulse" d="${d}" stroke="#f6d27a" stroke-width="3.5" fill="none" stroke-linecap="round" style="animation-delay:-${f1(rnd()*6)}s"/>`;
+  if(i&&i%2)roots+=`<path d="M${f1(pts[i-1][0])} ${f1(pts[i-1][1])}Q${f1((x+pts[i-1][0])/2)} ${f1(Math.max(y,pts[i-1][1])+34)} ${f1(x)} ${f1(y)}" stroke="#8a5c3c" stroke-width="1.6" fill="none" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+  nodes+=`<circle class="glow" cx="${f1(x)}" cy="${f1(y)}" r="17" fill="#efc35c" opacity=".3" style="animation-delay:-${f1(rnd()*4)}s"/><circle cx="${f1(x)}" cy="${f1(y)}" r="6.5" fill="#fff3d1"/>`;
+});
+const C=[[760,150,120,'#3f5d36'],[655,200,88,'#4f7444'],[870,195,92,'#4f7444'],[715,90,80,'#5a8350'],[815,95,84,'#5a8350'],[760,215,100,'#47693d']];
+C.forEach(([x,y,r,c])=>{canopy+=`<path d="${blob(x,y,r,.22)}" fill="${c}"/>`});
+C.slice(1).forEach(([x,y,r])=>{hi+=`<path d="${blob(x-r*.22,y-r*.28,r*.5,.3)}" fill="#7aa365" opacity=".55"/>`});
+for(let i=0;i<14;i++){const x=rnd()*1200,y=60+rnd()*170;seeds+=`<path d="${blob(x,y,3+rnd()*4,.4,1,6)}" fill="#ffffff" opacity="${f1(.35+rnd()*.4)}"/>`}
+s.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe9cf"/><stop offset="1" stop-color="#f7e4c3"/></linearGradient><linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4330"/><stop offset="1" stop-color="#33261a"/></linearGradient><radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fbe3a2"/><stop offset="1" stop-color="#fbe3a2" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="520" fill="url(#sky)"/>
+<circle cx="300" cy="250" r="170" fill="url(#halo)"/><circle cx="300" cy="250" r="64" fill="#efc35c"/>${seeds}
+<path d="M0 270C160 220 330 250 470 280S760 240 920 262 1120 250 1200 236V360H0Z" fill="#b9cf9f"/>
+<path d="M0 300C200 270 400 312 600 296S960 280 1200 300V360H0Z" fill="#94b47a"/>
+<path d="M0 ${G}C260 ${G-16} 480 ${G+14} 760 ${G}S1100 ${G-14} 1200 ${G}V520H0Z" fill="url(#soil)"/>
+<path d="M0 ${G}C260 ${G-16} 480 ${G+14} 760 ${G}S1100 ${G-14} 1200 ${G}" fill="none" stroke="#6f9a58" stroke-width="7" stroke-linecap="round"/>
+${roots}${pulses}${nodes}
+<ellipse cx="760" cy="${G+2}" rx="110" ry="9" fill="#2c3d23" opacity=".35"/>
+<path d="M740 ${G+6}C746 280 738 240 734 200C744 190 776 190 786 200C782 240 774 280 780 ${G+6}Z" fill="#7a5235"/>
+<path d="M762 ${G+6}C764 280 762 240 762 196C772 194 780 196 786 200C782 240 774 280 780 ${G+6}Z" fill="#5b3c27"/>
+<path d="M752 250C730 232 712 222 694 214M770 236C792 220 812 210 832 206" stroke="#7a5235" stroke-width="11" stroke-linecap="round" fill="none"/>
+${canopy}${hi}`;
+
+const stamp=()=>new Date().toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric'});
+$('shareForm').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(!f.checkValidity()){f.reportValidity();return}
+  const x={t:$('sTheme').value,n:$('sTitle').value.trim(),d:$('sDesc').value.trim(),r:$('sRegion').value.trim(),f:$('sFrom').value.trim(),at:stamp()};
+  mine.unshift(x);try{localStorage.setItem('rv-offerings',JSON.stringify(mine))}catch(err){}
+  theme='All';$('q').value='';drawFilters();render();
+  $('shareOk').textContent=UI[lang].shareOk(x.n,x.at);$('shareOk').classList.add('show');f.reset();
+});
+$('joinForm').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(!f.checkValidity()){f.reportValidity();return}
+  $('joinOk').textContent=UI[lang].joinOk($('jName').value.trim(),$('jCountry').value.trim(),UI[lang].langs[$('jLang').value]);$('joinOk').classList.add('show');
+});
+}
+</script>
+</body>
+</html>
