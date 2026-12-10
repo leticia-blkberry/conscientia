@@ -14,3 +14,10 @@ Open `index.html` in a browser, or serve the folder with GitHub Pages.
 
 The library entries and circle dates are examples. The forms have no server yet:
 offerings are saved in the visitor's browser only, and join requests are not sent anywhere.
+
+## Brand
+
+The `brand/` folder holds the Conscientia logo package: SVG masters, PNG versions,
+favicons and the brand guide (`brand/README_brand_guide.txt`). The site draws the
+symbol from the vector geometry, in midnight `#101B31` on light backgrounds and
+platinum blue `#C9D8F2` in dark mode, and uses the supplied favicons.
