@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+        <style>.line{fill:none;stroke:#C9D8F2;stroke-width:5;stroke-linecap:round;stroke-linejoin:round} .outer{stroke-width:6} .inner{stroke-width:4} .axis{stroke-width:4} .fine{stroke-width:3} .node{fill:#C9D8F2} .center{fill:#C9D8F2}</style>
+        <g transform="translate(0,0)"><circle cx="500" cy="350" r="245" class="line outer"/>
+<circle cx="500" cy="245" r="165" class="line"/>
+<circle cx="605" cy="350" r="165" class="line"/>
+<circle cx="500" cy="455" r="165" class="line"/>
+<circle cx="395" cy="350" r="165" class="line"/>
+<circle cx="500" cy="350" r="112" class="line inner"/>
+<path d="M 500 105 V 595 M 255 350 H 745" class="line axis"/>
+<path d="M 673.24 523.24 L 579.20 429.20" class="line fine"/>
+<path d="M 326.76 523.24 L 420.80 429.20" class="line fine"/>
+<path d="M 326.76 176.76 L 420.80 270.80" class="line fine"/>
+<path d="M 673.24 176.76 L 579.20 270.80" class="line fine"/>
+<circle cx="500.00" cy="105.00" r="12" class="node"/>
+<circle cx="673.24" cy="176.76" r="12" class="node"/>
+<circle cx="745.00" cy="350.00" r="12" class="node"/>
+<circle cx="673.24" cy="523.24" r="12" class="node"/>
+<circle cx="500.00" cy="595.00" r="12" class="node"/>
+<circle cx="326.76" cy="523.24" r="12" class="node"/>
+<circle cx="255.00" cy="350.00" r="12" class="node"/>
+<circle cx="326.76" cy="176.76" r="12" class="node"/>
+<circle cx="500.00" cy="238.00" r="9" class="node"/>
+<circle cx="612.00" cy="350.00" r="9" class="node"/>
+<circle cx="500.00" cy="462.00" r="9" class="node"/>
+<circle cx="388.00" cy="350.00" r="9" class="node"/>
+<circle cx="588.39" cy="261.61" r="8" class="node"/>
+<circle cx="588.39" cy="438.39" r="8" class="node"/>
+<circle cx="411.61" cy="438.39" r="8" class="node"/>
+<circle cx="411.61" cy="261.61" r="8" class="node"/>
+<circle cx="500" cy="350" r="24" class="center"/></g></svg>
