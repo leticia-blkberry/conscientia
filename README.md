@@ -10,6 +10,10 @@ A single-page static website (`index.html`, no build step) with:
 - **Ethics**: agreements for caring for ancestral knowledge (consent, attribution, reciprocity, not for sale, elders lead)
 - **Share a teaching** and **Join** forms
 
+`404.html` is the page-not-found page: GitHub Pages shows it automatically for any
+missing address, and its links work whether the site is served at the domain root or
+under `/conscientia/`.
+
 Open `index.html` in a browser, or serve the folder with GitHub Pages.
 
 The library entries and circle dates are examples. The forms have no server yet:
