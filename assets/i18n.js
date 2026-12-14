@@ -3,7 +3,7 @@
 (function(){
   var ES=Object.assign({
     menu:'Abrir menú',navAbout:'Nosotros',navLib:'Conocimiento',navMed:'Medicinas Ancestrales',allMedNav:'Presentación',
-    navCircles:'Círculos',navEthics:'Ética',navShare:'Compartir',navJoin:'Únete',libH:'Biblioteca de conocimiento',
+    navCircles:'Círculos',navEthics:'Ética',navShare:'Compartir',navJoin:'Únete',aboutWho:'Quiénes somos',libH:'Biblioteca de conocimiento',
     fP:'Una red internacional de conocimiento ancestral, para la conexión, el compartir y la evolución espiritual.',
     fExplore:'Explorar',fEthics:'Nuestra ética',fContact:'Contacto',fMoon:'Círculos en línea cada luna nueva y llena'
   },window.PAGE_ES||{});

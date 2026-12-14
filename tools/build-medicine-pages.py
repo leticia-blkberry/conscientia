@@ -236,8 +236,6 @@ PAGE_CSS = '''<style>
 .mcard .ppl{font-size:14px;font-weight:700;color:var(--sun)}
 .mcard .more{font-weight:700;font-size:15px;margin-top:6px}
 .endcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.ddmenu a[aria-current=page]{background:var(--sage)}
-.ddbtn.current{color:var(--ink);font-weight:700}
 @media(prefers-reduced-motion:reduce){.mcard{transition:none}}
 @media(max-width:900px){.mrow{grid-template-columns:minmax(0,1fr);gap:10px}.mrow p{font-size:17px}}
 </style>'''
