@@ -49,6 +49,18 @@ nav.open .menu .x{display:block}
 .menu:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 nav .links a{text-decoration:none;font-size:15px;font-weight:500;padding:8px 0}
 nav .links a:hover{color:var(--clay)}
+nav .links{align-items:center}
+.dd{position:relative}
+.ddbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 0;border:0;background:none;color:var(--ink);font:500 15px "DM Sans",sans-serif;cursor:pointer}
+.ddbtn:hover{color:var(--clay)}
+.ddbtn svg{width:14px;height:14px;transition:transform .2s}
+.dd.open .ddbtn svg{transform:rotate(180deg)}
+.ddbtn:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+.ddmenu{display:none;position:absolute;top:100%;left:-14px;min-width:230px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px -24px #101B31;z-index:6}
+.dd.open .ddmenu{display:grid}
+nav .ddmenu a{display:block;padding:10px 12px;border-radius:12px;font-size:15px}
+nav .ddmenu a:hover{background:var(--sage);color:var(--ink)}
+nav .ddmenu a:first-child{font-weight:700}
 nav .lang{display:flex;background:var(--sage);border-radius:999px;padding:4px;gap:2px}
 nav .lang button{min-height:36px;min-width:46px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px "DM Sans",sans-serif;cursor:pointer}
 nav .lang button[aria-pressed=true]{background:var(--moss);color:var(--onmoss)}
@@ -136,8 +148,8 @@ footer a{color:var(--ink)}
 footer a:hover{color:var(--clay)}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 @media(max-width:900px){.hero .top,.two{grid-template-columns:minmax(0,1fr)}.two{gap:28px}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
-@media(max-width:900px){nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}.logo{font-size:clamp(13px,4vw,17px);letter-spacing:.14em;gap:clamp(6px,2vw,12px);white-space:nowrap;overflow:hidden}.logo svg{width:32px;height:32px;flex:none}nav .lang{order:1}.menu{display:grid;order:2}nav .links{order:3;grid-column:1/-1;display:none;width:100%;flex-direction:column;gap:0;padding:8px 0 6px;margin-top:8px;border-top:1px solid var(--line)}nav.open .links{display:flex}nav .links a{font-size:18px;padding:13px 4px;border-bottom:1px solid var(--line)}nav .links a:last-child{border-bottom:0}nav .lang button{min-width:40px}}
-@media(max-width:900px){footer ul{gap:0}footer ul a{display:inline-block;padding:10px 0}.logo{min-height:44px}nav .lang button{min-height:40px}}
+@media(max-width:1180px){nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}.logo{font-size:clamp(13px,4vw,17px);letter-spacing:.14em;gap:clamp(6px,2vw,12px);white-space:nowrap;overflow:hidden}.logo svg{width:32px;height:32px;flex:none}nav .lang{order:1}.menu{display:grid;order:2}nav .links{order:3;grid-column:1/-1;display:none;width:100%;flex-direction:column;gap:0;padding:8px 0 6px;margin-top:8px;border-top:1px solid var(--line)}nav.open .links{display:flex}nav .links a{font-size:18px;padding:13px 4px;border-bottom:1px solid var(--line)}nav .links a:last-child{border-bottom:0}nav .lang button{min-width:40px}nav .links{align-items:stretch}.dd{border-bottom:1px solid var(--line)}.ddbtn{width:100%;justify-content:space-between;font-size:18px;padding:13px 4px;min-height:52px}.ddmenu{position:static;min-width:0;padding:0 0 8px 14px;background:none;border:0;border-radius:0;box-shadow:none}nav .ddmenu a{font-size:16px;padding:11px 10px;border-bottom:0!important}}
+@media(max-width:1180px){footer ul{gap:0}footer ul a{display:inline-block;padding:10px 0}.logo{min-height:44px}nav .lang button{min-height:40px}}
 @media(max-width:600px){.pillars,.row{grid-template-columns:minmax(0,1fr)}#q{max-width:none}.scene{border-radius:56px 100px 64px 120px/48px 64px 80px 56px}.sched li{gap:14px;padding:10px 16px 10px 10px;border-radius:60px 28px 28px 60px}.sched .d{width:76px;height:76px;font-size:18px}.sched .d small{font-size:12px}footer .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -148,7 +160,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     <a class="logo" href="#top" aria-label="Conscientia"><svg width="36" height="36" aria-hidden="true"><use href="#cs"/></svg><span>CONSCIENTIA</span></a>
     <button type="button" class="menu" id="menuBtn" aria-expanded="false" aria-controls="navlinks" data-i18n-aria="menu" aria-label="Open menu"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <div class="links" id="navlinks">
-      <a href="#about" data-i18n="navAbout">About</a><a href="#library" data-i18n="navLib">Knowledge</a><a href="#circles" data-i18n="navCircles">Circles</a><a href="#ethics" data-i18n="navEthics">Ethics</a><a href="#share" data-i18n="navShare">Share</a><a href="#join" data-i18n="navJoin">Join</a>
+      <a href="#about" data-i18n="navAbout">About</a><a href="#library" data-i18n="navLib">Knowledge</a><div class="dd" id="medDd"><button type="button" class="ddbtn" id="medBtn" aria-expanded="false" aria-controls="medMenu"><span data-i18n="navMed">Ancestral medicines</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddmenu" id="medMenu"><a href="#medicinas" data-med="All" data-i18n="allMedNav">All medicines</a><a href="#medicinas-ninos-santos" data-med="ninos">Niños Santos</a><a href="#medicinas-ayahuasca" data-med="ayahuasca">Ayahuasca</a><a href="#medicinas-rape" data-med="rape">Rapé</a><a href="#medicinas-kambo" data-med="kambo">Kambo</a></div></div><a href="#circles" data-i18n="navCircles">Circles</a><a href="#ethics" data-i18n="navEthics">Ethics</a><a href="#share" data-i18n="navShare">Share</a><a href="#join" data-i18n="navJoin">Join</a>
     </div>
     <div class="lang" role="group" aria-label="Language / Idioma" id="lang"><button type="button" data-l="es" lang="es" aria-pressed="false">ES</button><button type="button" data-l="en" lang="en" aria-pressed="true">EN</button></div>
   </div>
@@ -302,7 +314,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Spanish text for every element marked data-i18n; English stays in the HTML */
 const ES={
- menu:'Abrir menú',navAbout:'Nosotros',navLib:'Conocimiento',navCircles:'Círculos',navEthics:'Ética',navShare:'Compartir',navJoin:'Únete',
+ menu:'Abrir menú',navMed:'Medicinas Ancestrales',allMedNav:'Todas las medicinas',navAbout:'Nosotros',navLib:'Conocimiento',navCircles:'Círculos',navEthics:'Ética',navShare:'Compartir',navJoin:'Únete',
  h1:'Una red internacional de conocimiento ancestral',
  lede:'Conscientia une a guardianes, aprendices y comunidades de todo el mundo para compartir la sabiduría de nuestros ancestros, con respeto, reciprocidad y cuidado por el camino espiritual de cada persona.',
  ctaJoin:'Únete a la red',ctaExplore:'Explorar conocimiento',
@@ -419,13 +431,24 @@ $('subfilters').addEventListener('click',e=>{const b=e.target.closest('.chip');i
 $('sTheme').addEventListener('change',drawShareSub);
 $('q').addEventListener('input',render);
 const nav=document.querySelector('nav'),mb=$('menuBtn');
-const setMenu=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',String(o))};
+const setMenu=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',String(o));if(!o&&window.__dd)window.__dd(false)};
 mb.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
 $('navlinks').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);mb.focus()}});
 document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))setMenu(false)});
-const mq=matchMedia('(min-width:901px)');mq.addEventListener?.('change',()=>setMenu(false));
+const dd=$('medDd'),mbtn=$('medBtn');
+const setDd=o=>{dd.classList.toggle('open',o);mbtn.setAttribute('aria-expanded',String(o))};window.__dd=setDd;
+mbtn.addEventListener('click',e=>{e.stopPropagation();setDd(!dd.classList.contains('open'))});
+const HASH={'medicinas':'All','medicinas-ninos-santos':'ninos','medicinas-ayahuasca':'ayahuasca','medicinas-rape':'rape','medicinas-kambo':'kambo'};
+const showMed=(sid,scroll)=>{theme=MED;sub=sid;$('q').value='';drawFilters();render();if(scroll)$('library').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('medMenu').addEventListener('click',e=>{const a=e.target.closest('a[data-med]');if(!a)return;e.preventDefault();setDd(false);setMenu(false);showMed(a.dataset.med,true);try{history.replaceState(null,'','#'+a.getAttribute('href').slice(1))}catch(err){}});
+document.addEventListener('click',e=>{if(dd.classList.contains('open')&&!dd.contains(e.target))setDd(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){setDd(false);mbtn.focus()}});
+const fromHash=()=>{const h=location.hash.slice(1);if(h in HASH)showMed(HASH[h],true)};
+window.addEventListener('hashchange',fromHash);
+const mq=matchMedia("(min-width:1181px)");mq.addEventListener?.('change',()=>{setMenu(false);setDd(false)});
 apply();
+fromHash();
 
 /* hero scene: a tree under the galaxy, its roots carrying starlight to communities */
 const s=$('scene');let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
