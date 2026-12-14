@@ -7,7 +7,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#05070D);--ink:light-dark(#101B31,#e6ecf8);--soft:light-dark(#4f5d78,#a3b0c8);--sage:light-dark(#f4f7fc,#0b1324);--moss:light-dark(#101B31,#C9D8F2);--onmoss:light-dark(#ffffff,#05070D);--deep:var(--bg);--clay:light-dark(#101B31,#C9D8F2);--onclay:light-dark(#ffffff,#05070D);--claytint:light-dark(#e9f0fb,#16233d);--sun:light-dark(#3f5f94,#C9D8F2);--suntint:light-dark(#eef3fb,#101B31);--gold:light-dark(#101B31,#C9D8F2);--line:light-dark(#dde5f2,#1c2a45);--card:light-dark(#ffffff,#0b1324);--brand:light-dark(#101B31,#C9D8F2);--neb1:transparent;--neb2:transparent}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:500;line-height:1.06;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
 h1{font-size:clamp(38px,6.2vw,70px);font-weight:600}
@@ -52,9 +52,20 @@ nav .links a.navcta:hover{color:var(--onclay);box-shadow:0 8px 22px -10px var(--
 nav .links>a.here,.ddbtn.here,.ddbtn.current{color:var(--ink);box-shadow:inset 0 -2px 0 var(--brand)}
 nav .ddmenu a[aria-current]{background:var(--sage);font-weight:700}
 .ddbtn.current{font-weight:700}
-nav .lang{display:flex;background:var(--sage);border-radius:999px;padding:4px;gap:2px}
-nav .lang button{min-height:36px;min-width:46px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px "DM Sans",sans-serif;cursor:pointer}
-nav .lang button[aria-pressed=true]{background:var(--moss);color:var(--onmoss)}
+.topbar{background:var(--moss);color:var(--onmoss);padding:6px max(5vw,16px);font-size:14px}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px}
+.topbar a{color:var(--onmoss);text-decoration:none}
+.topbar a:hover{text-decoration:underline;text-underline-offset:3px}
+.tmsg{display:flex;align-items:center;gap:8px;min-width:0;min-height:40px}
+.tmsg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmsg svg{width:16px;height:16px;flex:none;opacity:.85}
+.tmsg .short{display:none}
+.tright{display:flex;align-items:center;gap:20px;flex:none}
+.tmail{opacity:.85}
+.lang{display:flex;background:color-mix(in srgb,var(--onmoss) 14%,transparent);border-radius:999px;padding:3px;gap:2px}
+.lang button{min-height:32px;min-width:44px;border:0;border-radius:999px;background:transparent;color:var(--onmoss);font:600 13px "DM Sans",sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--onmoss);color:var(--moss)}
+.topbar a:focus-visible,.lang button:focus-visible{outline:2px solid var(--onmoss);outline-offset:2px}
 .hero{background:var(--bg);padding-bottom:clamp(20px,3vw,40px)}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end}
 .hero h1{color:var(--moss);margin:0}
@@ -63,7 +74,7 @@ nav .lang button[aria-pressed=true]{background:var(--moss);color:var(--onmoss)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px "DM Sans",sans-serif;text-decoration:none;border:2px solid var(--clay);background:var(--clay);color:var(--onclay);cursor:pointer;transition:transform .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px -8px var(--clay)}
 .btn.ghost{background:transparent;color:var(--moss);border-color:var(--moss)}
-.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible,nav .lang button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .scene{position:relative;height:clamp(300px,40vw,500px);margin-top:clamp(28px,4vw,48px);border-radius:140px 260px 160px 300px/110px 140px 180px 120px;overflow:hidden;background:#101B31;box-shadow:0 24px 60px -36px #101B31}
 .scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pulse{stroke-dasharray:8 150;animation:flow 6s linear infinite}
@@ -139,7 +150,7 @@ footer a{color:var(--ink)}
 footer a:hover{color:var(--clay)}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 @media(max-width:900px){.hero .top,.two{grid-template-columns:minmax(0,1fr)}.two{gap:28px}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
-@media(max-width:1160px){nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}.logo{font-size:clamp(13px,4vw,17px);letter-spacing:.14em;gap:clamp(6px,2vw,12px);white-space:nowrap;overflow:hidden}.logo svg{width:32px;height:32px;flex:none}nav .lang{order:1}.menu{display:grid;order:2}nav .links{order:3;grid-column:1/-1;display:none;width:100%;flex-direction:column;gap:0;padding:8px 0 6px;margin-top:8px;border-top:1px solid var(--line)}nav.open .links{display:flex}nav .links a{font-size:18px;padding:13px 4px;border-bottom:1px solid var(--line)}nav .links a:last-child{border-bottom:0}nav .lang button{min-width:40px}nav .links{align-items:stretch}.dd{border-bottom:1px solid var(--line)}.ddbtn{width:100%;justify-content:space-between;font-size:18px;padding:13px 4px;min-height:52px}.ddmenu{position:static;min-width:0;padding:0 0 8px 14px;background:none;border:0;border-radius:0;box-shadow:none}nav .ddmenu a{font-size:16px;padding:11px 10px;border-bottom:0!important}}
-@media(max-width:1160px){footer ul{gap:0}footer ul a{display:inline-block;padding:10px 0}.logo{min-height:44px}nav .lang button{min-height:40px}}
-@media(max-width:1160px){nav .links a.navcta{justify-content:center;margin:12px 0 4px;min-height:52px;font-size:18px;border-bottom:0}nav .links>a.here,.ddbtn.here,.ddbtn.current{box-shadow:none;font-weight:700}}
-@media(max-width:600px){.pillars,.row{grid-template-columns:minmax(0,1fr)}#q{max-width:none}.scene{border-radius:56px 100px 64px 120px/48px 64px 80px 56px}.sched li{gap:14px;padding:10px 16px 10px 10px;border-radius:60px 28px 28px 60px}.sched .d{width:76px;height:76px;font-size:18px}.sched .d small{font-size:12px}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1024px){nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.logo{font-size:clamp(13px,4vw,17px);letter-spacing:.14em;gap:clamp(6px,2vw,12px);white-space:nowrap;overflow:hidden}.logo svg{width:32px;height:32px;flex:none}.menu{display:grid;order:2}nav .links{order:3;grid-column:1/-1;display:none;width:100%;flex-direction:column;gap:0;padding:8px 0 6px;margin-top:8px;border-top:1px solid var(--line)}nav.open .links{display:flex}nav .links a{font-size:18px;padding:13px 4px;border-bottom:1px solid var(--line)}nav .links a:last-child{border-bottom:0}nav .links{align-items:stretch}.dd{border-bottom:1px solid var(--line)}.ddbtn{width:100%;justify-content:space-between;font-size:18px;padding:13px 4px;min-height:52px}.ddmenu{position:static;min-width:0;padding:0 0 8px 14px;background:none;border:0;border-radius:0;box-shadow:none}nav .ddmenu a{font-size:16px;padding:11px 10px;border-bottom:0!important}}
+@media(max-width:1024px){footer ul{gap:0}footer ul a{display:inline-block;padding:10px 0}.logo{min-height:44px}.lang button{min-height:40px}.tmail{display:none}}
+@media(max-width:1024px){nav .links a.navcta{justify-content:center;margin:12px 0 4px;min-height:52px;font-size:18px;border-bottom:0}nav .links>a.here,.ddbtn.here,.ddbtn.current{box-shadow:none;font-weight:700}}
+@media(max-width:600px){.tmsg .long{display:none}.tmsg .short{display:inline}.topbar{padding-top:4px;padding-bottom:4px}.pillars,.row{grid-template-columns:minmax(0,1fr)}#q{max-width:none}.scene{border-radius:56px 100px 64px 120px/48px 64px 80px 56px}.sched li{gap:14px;padding:10px 16px 10px 10px;border-radius:60px 28px 28px 60px}.sched .d{width:76px;height:76px;font-size:18px}.sched .d small{font-size:12px}footer .wrap{grid-template-columns:minmax(0,1fr)}}
