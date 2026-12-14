@@ -383,3 +383,178 @@ for m in MEDS:
     open(m['slug'] + '.html', 'w', encoding='utf-8').write(med_page(m))
 open('medicinas-ancestrales.html', 'w', encoding='utf-8').write(overview())
 print('written', [m['slug'] for m in MEDS] + ['medicinas-ancestrales'])
+
+# ---------- Resources page ----------
+# Each entry: (title, original title or None, by, year, description EN, description ES, tags EN, tags ES)
+# Add new entries to a list, or a new category to RES_CATS, and run this script again.
+RES_CATS = [
+ dict(id='books', name=('Books', 'Libros'), icon='book', items=[
+  ('Braiding Sweetgrass', 'Una trenza de hierba sagrada', 'Robin Wall Kimmerer', '2013',
+   'A Potawatomi botanist weaves Indigenous teachings and plant science into a call for reciprocity with the living world.',
+   'Una botánica potawatomi entrelaza enseñanzas indígenas y ciencia de las plantas en una invitación a la reciprocidad con el mundo vivo.',
+   ['Reciprocity', 'Plants'], ['Reciprocidad', 'Plantas']),
+  ('Sand Talk', None, 'Tyson Yunkaporta', '2019',
+   'An Aboriginal scholar shows how Indigenous ways of thinking, in patterns and relationships, can help us live well together.',
+   'Un académico aborigen muestra cómo las formas indígenas de pensar, en patrones y relaciones, pueden ayudarnos a vivir bien juntos.',
+   ['Indigenous thought'], ['Pensamiento indígena']),
+  ('The Cosmic Serpent', 'La serpiente cósmica', 'Jeremy Narby', '1995',
+   'An anthropologist’s account of his time with the Asháninka in the Peruvian Amazon and their knowledge of plants and ayahuasca.',
+   'El relato de un antropólogo sobre su tiempo con los asháninka en la Amazonía peruana y su conocimiento de las plantas y la ayahuasca.',
+   ['Ayahuasca', 'Amazon'], ['Ayahuasca', 'Amazonía']),
+  ('María Sabina: Her Life and Chants', 'Vida de María Sabina: la sabia de los hongos', 'Álvaro Estrada', '1977',
+   'The life of the Mazatec healer María Sabina, told in her own words, with the chants of her veladas.',
+   'La vida de la sabia mazateca María Sabina, contada con sus propias palabras, con los cantos de sus veladas.',
+   ['Niños Santos', 'Mazatec'], ['Niños Santos', 'Mazateco']),
+  ('Decolonizing Methodologies', 'A descolonizar las metodologías', 'Linda Tuhiwai Smith', '1999',
+   'A Māori scholar on how research has treated Indigenous peoples, and how to work with communities on their own terms.',
+   'Una académica maorí sobre cómo la investigación ha tratado a los pueblos indígenas, y cómo trabajar con las comunidades en sus propios términos.',
+   ['Ethics'], ['Ética']),
+ ]),
+ dict(id='music', name=('Music', 'Música'), icon='music', items=[
+  ('Lila Downs', None, 'Singer, Mexico', None,
+   'A singer from Oaxaca who sings in Spanish, English and Indigenous languages such as Mixtec and Zapotec.',
+   'Cantante de Oaxaca que canta en español, inglés y lenguas indígenas como el mixteco y el zapoteco.',
+   ['Oaxaca'], ['Oaxaca']),
+  ('Susana Baca', None, 'Singer, Peru', None,
+   'A singer and researcher who keeps alive the songs and rhythms of Afro-Peruvian communities.',
+   'Cantante e investigadora que mantiene vivos los cantos y ritmos de las comunidades afroperuanas.',
+   ['Peru'], ['Perú']),
+  ('Renata Flores', None, 'Singer, Peru', None,
+   'A young singer from Ayacucho who sings rap and pop in Quechua, bringing her language to new generations.',
+   'Una joven cantante de Ayacucho que canta rap y pop en quechua y acerca su lengua a nuevas generaciones.',
+   ['Quechua'], ['Quechua']),
+ ]),
+ dict(id='films', name=('Films', 'Películas'), icon='film', items=[
+  ('Embrace of the Serpent', 'El abrazo de la serpiente', 'Ciro Guerra', '2015',
+   'An Amazonian shaman, the last of his people, guides two scientists decades apart in search of a sacred plant.',
+   'Un chamán amazónico, el último de su pueblo, guía a dos científicos, con décadas de diferencia, en busca de una planta sagrada.',
+   ['Amazon', 'Colombia'], ['Amazonía', 'Colombia']),
+  ('Ixcanul', None, 'Jayro Bustamante', '2015',
+   'A young Kaqchikel Maya woman on the slopes of a volcano in Guatemala, told in her own language.',
+   'Una joven maya kaqchikel en las faldas de un volcán en Guatemala, contada en su propia lengua.',
+   ['Maya', 'Guatemala'], ['Maya', 'Guatemala']),
+  ('Birds of Passage', 'Pájaros de verano', 'Cristina Gallego and Ciro Guerra', '2018',
+   'A Wayuu family in Colombia and what happens to its traditions when the drug trade arrives.',
+   'Una familia wayuu en Colombia y lo que les pasa a sus tradiciones cuando llega el narcotráfico.',
+   ['Wayuu', 'Colombia'], ['Wayuu', 'Colombia']),
+ ]),
+ dict(id='handouts', name=('Handouts', 'Material descargable'), icon='doc', soon=True, items=[
+  ('Caring for ancestral knowledge', 'Cuidar el conocimiento ancestral', 'Conscientia', None,
+   'Our five agreements on one page: consent, attribution, reciprocity, not for sale, elders lead.',
+   'Nuestros cinco acuerdos en una página: consentimiento, atribución, reciprocidad, no está en venta, guían los mayores.',
+   ['Ethics'], ['Ética']),
+  ('Preparing for an online circle', 'Prepararte para un círculo en línea', 'Conscientia', None,
+   'What to expect, how to take part, and how to care for what is shared in the circle.',
+   'Qué esperar, cómo participar y cómo cuidar lo que se comparte en el círculo.',
+   ['Circles'], ['Círculos']),
+  ('Ancestral medicines: questions to ask first', 'Medicinas ancestrales: preguntas antes de participar', 'Conscientia', None,
+   'Questions to ask yourself, your doctor and a guide before taking part in any ceremony.',
+   'Preguntas para hacerte a ti, a tu médico y a quien guía antes de participar en cualquier ceremonia.',
+   ['Safety'], ['Seguridad']),
+ ]),
+]
+
+RES_ICONS = {
+ 'book': '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+ 'music': '<path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+ 'film': '<rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4" stroke="currentColor" stroke-width="1.8"/>',
+ 'doc': '<path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+}
+
+RES_CSS = '''<style>
+nav.jump{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border:0}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.jump a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.jump a:hover{border-color:var(--brand)}
+.jump svg,.rhead svg{width:18px;height:18px}
+.rhead{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.rhead .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--sage);color:var(--brand)}
+.rhead h2{margin:0}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.res{display:flex;flex-direction:column;gap:8px;padding:22px 24px;border:1px solid var(--line);border-radius:28px 28px 28px 10px;background:var(--card)}
+.res .meta{font-size:13.5px;font-weight:700;color:var(--sun)}
+.res h3{margin:0;font-size:21px;line-height:1.25}
+.res .orig{margin:0;font-size:14.5px;color:var(--soft);font-style:italic}
+.res p.d{margin:0;font-size:15.5px;color:var(--ink);flex:1}
+.res .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.res .tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sage);color:var(--ink)}
+.soon{align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:999px;border:1px dashed var(--brand);color:var(--brand)}
+section.rsec{scroll-margin-top:90px}
+</style>'''
+
+def resources():
+    es = dict(
+        resH='Resources', resSub='Books, music, films and handouts recommended by the network',
+        resIntro='Una selección para seguir aprendiendo sobre el conocimiento ancestral, con respeto por los pueblos que lo guardan. Cada recomendación viene de la red y se revisa antes de añadirla.',
+        resJump='Ir a una sección', soon='Próximamente', suggestH='¿Conoces algo que deberíamos compartir?',
+        suggestP='Recomienda un libro, una canción, una película o un material, sobre todo si viene de un pueblo indígena o lo cuenta en su propia voz.',
+        suggestBtn='Recomienda un recurso',
+        resNote='Las recomendaciones de esta primera versión son un punto de partida y la red las revisará.')
+    es['resH'] = 'Recursos'; es['resSub'] = 'Libros, música, películas y material descargable recomendados por la red'
+    jump = ''
+    secs = ''
+    for c in RES_CATS:
+        ic = f'<svg viewBox="0 0 24 24" aria-hidden="true">{RES_ICONS[c["icon"]]}</svg>'
+        k = 'cat_' + c['id']
+        es[k] = c['name'][1]
+        jump += f'<a href="#{c["id"]}">{ic}<span data-i18n="{k}">{E(c["name"][0])}</span></a>'
+        cards = ''
+        for n, (title, orig, by, year, den, des, ten, tes) in enumerate(c['items']):
+            kk = f'{c["id"]}{n}'
+            es[kk + 'd'] = des
+            meta = E(by) + (f' · {year}' if year else '')
+            if by.startswith(('Singer', 'Cantante')):
+                es[kk + 'b'] = {'Singer, Mexico': 'Cantante, México', 'Singer, Peru': 'Cantante, Perú'}[by]
+                meta = f'<span data-i18n="{kk}b">{E(by)}</span>'
+            tags = ''
+            for t_i, (a, b_) in enumerate(zip(ten, tes)):
+                es[f'{kk}t{t_i}'] = b_
+                tags += f'<span data-i18n="{kk}t{t_i}">{E(a)}</span>'
+            o = f'<p class="orig" lang="es">{E(orig)}</p>' if orig else ''
+            if c.get('soon'):
+                # our own handouts: the title is translated, there is no original title
+                es[kk + 'h'] = orig
+                h3 = f'<h3 data-i18n="{kk}h">{E(title)}</h3>'
+                o = ''
+            else:
+                h3 = f'<h3>{E(title)}</h3>'
+            soon = f'<span class="soon" data-i18n="soon">Coming soon</span>' if c.get('soon') else ''
+            cards += f'<article class="res"><span class="meta">{meta}</span>{h3}{o}<p class="d" data-i18n="{kk}d">{E(den)}</p><div class="tags">{tags}</div>{soon}</article>'
+        secs += f'''
+<section class="band rsec" id="{c["id"]}">
+  <div class="wrap">
+    <div class="rhead"><span class="ic">{ic}</span><h2 data-i18n="{k}">{E(c["name"][0])}</h2></div>
+    <div class="rgrid">{cards}</div>
+  </div>
+</section>'''
+    body = f'''
+<header class="band hero mhero" id="top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="resH">Resources</span></nav>
+    <div class="top">
+      <h1 data-i18n="resH">Resources</h1>
+      <div>
+        <p class="sub" data-i18n="resSub">Books, music, films and handouts recommended by the network</p>
+        <p data-i18n="resIntro">A selection to keep learning about ancestral knowledge, with respect for the peoples who keep it. Every recommendation comes from the network and is reviewed before it is added.</p>
+      </div>
+    </div>
+    <nav class="jump" aria-label="Sections" data-i18n-aria="resJump">{jump}</nav>
+  </div>
+</header>
+{secs}
+
+<section class="band">
+  <div class="wrap mrow">
+    <h2 data-i18n="suggestH">Know something we should share?</h2>
+    <div><p data-i18n="suggestP">Recommend a book, a song, a film or a handout, especially one made by an Indigenous people or told in their own voice.</p>
+    <div class="endcta"><a class="btn" href="index.html#share" data-i18n="suggestBtn">Recommend a resource</a></div>
+    <p class="note" style="margin-top:22px" data-i18n="resNote">The recommendations in this first version are a starting point, to be reviewed by the network.</p></div>
+  </div>
+</section>'''
+    search = ('The resources page of the Conscientia website: recommended books, music, films and handouts about ancestral knowledge, in sections with cards, in English and Spanish. '
+              'White page with midnight-blue accents.')
+    out = page('resources', ('Resources', 'Recursos'), 'Books, music, films and handouts recommended by the Conscientia network.', body, es, search)
+    return out.replace('</head>', RES_CSS + '\n</head>', 1)
+
+open('recursos.html', 'w', encoding='utf-8').write(resources())
+print('written recursos')

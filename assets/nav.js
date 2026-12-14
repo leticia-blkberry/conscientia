@@ -26,7 +26,7 @@
     for (const dd of dds) if (dd.classList.contains('open') && !dd.contains(e.target)) setDd(dd, false);
     if (nav.classList.contains('open') && !nav.contains(e.target)) setMenu(false);
   });
-  const mq = matchMedia('(min-width:1025px)');
+  const mq = matchMedia('(min-width:1131px)');
   if (mq.addEventListener) mq.addEventListener('change', () => setMenu(false));
 
   /* mark the current page */
