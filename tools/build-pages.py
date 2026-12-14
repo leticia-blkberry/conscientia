@@ -268,6 +268,8 @@ def page(slug, title, desc, body, es, search):
 {PAGE_CSS}
 </head>
 <body>{BODY_TOP}{body}
+</main>
+
 {FOOT}
 
 <script>window.PAGE_ES={json.dumps(es_all, ensure_ascii=False)};</script>
@@ -464,7 +466,7 @@ RES_ICONS = {
 RES_CSS = '''<style>
 nav.jump{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border:0}
 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.jump a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
 .jump a:hover{border-color:var(--brand)}
 .jump svg,.rhead svg{width:18px;height:18px}
 .rhead{display:flex;align-items:center;gap:12px;margin-bottom:22px}
@@ -558,3 +560,76 @@ def resources():
 
 open('recursos.html', 'w', encoding='utf-8').write(resources())
 print('written recursos')
+
+
+# ---------- Accessibility statement ----------
+A11Y = [
+ ('aH1', 'Our commitment', 'Nuestro compromiso', 'h2'),
+ ('aP1', 'Conscientia wants everyone to be able to take part in the network, including people who use screen readers, keyboards, magnification, voice control or other assistive technology. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, the standard used for the Americans with Disabilities Act (ADA) and many other accessibility laws.',
+  'Conscientia quiere que todas las personas puedan participar en la red, también quienes usan lectores de pantalla, teclado, ampliación, control por voz u otras tecnologías de apoyo. Buscamos cumplir las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2 en el nivel AA, el estándar que se usa para la Ley de Estadounidenses con Discapacidades (ADA) y muchas otras leyes de accesibilidad.', 'p'),
+ ('aH2', 'What we do', 'Qué hacemos', 'h2'),
+ ('aL', ['Every page works with a keyboard, with a visible focus outline and a "Skip to content" link.',
+         'Text and buttons meet the contrast levels of WCAG AA, in light and dark mode.',
+         'Pages have clear headings, landmarks and labels for screen readers, and announce the language in use (Spanish or English).',
+         'The site adapts to phones, tablets and zoom up to 400% without scrolling sideways.',
+         'Touch targets on phones are at least 44 pixels, and animations stop when your device asks for reduced motion.',
+         'Illustrations are decorative or have a text description.'],
+        ['Todas las páginas funcionan con teclado, con un contorno de foco visible y un enlace para saltar al contenido.',
+         'Los textos y botones cumplen los niveles de contraste de WCAG AA, en modo claro y oscuro.',
+         'Las páginas tienen encabezados, regiones y etiquetas claras para lectores de pantalla, e indican el idioma en uso (español o inglés).',
+         'El sitio se adapta a teléfonos, tabletas y ampliación de hasta 400 % sin desplazamiento horizontal.',
+         'En teléfonos, las zonas táctiles miden al menos 44 píxeles, y las animaciones se detienen cuando tu dispositivo pide reducir el movimiento.',
+         'Las ilustraciones son decorativas o tienen una descripción en texto.'], 'ul'),
+ ('aH3', 'How we check', 'Cómo lo comprobamos', 'h2'),
+ ('aP3', 'We test each page with automated tools (axe-core) and by hand: with the keyboard only, at small screen sizes, with larger text spacing and in both languages. Automated tests cannot find every problem, so we also welcome your feedback.',
+  'Revisamos cada página con herramientas automáticas (axe-core) y a mano: solo con teclado, en pantallas pequeñas, con mayor espaciado de texto y en los dos idiomas. Las pruebas automáticas no encuentran todos los problemas, así que también agradecemos tus comentarios.', 'p'),
+ ('aH4', 'Tell us about a barrier', 'Avísanos de una barrera', 'h2'),
+ ('aP4', 'If something on this site is hard to use, or you need information in another format, write to hola@conscientia.example. Tell us the page and what happened, and we will reply within five working days.',
+  'Si algo en este sitio es difícil de usar, o necesitas la información en otro formato, escribe a hola@conscientia.example. Cuéntanos la página y qué ocurrió, y te responderemos en un plazo de cinco días hábiles.', 'p'),
+ ('aP5', 'Last reviewed: December 2026.', 'Última revisión: diciembre de 2026.', 'note'),
+]
+
+def accessibility():
+    es = {'aTitle': 'Accesibilidad', 'aSub': 'Un sitio que todas las personas puedan usar'}
+    rows = ''
+    for k, en, esv, kind in A11Y:
+        if kind == 'ul':
+            items = ''
+            for n, (a, b_) in enumerate(zip(en, esv)):
+                es[f'{k}{n}'] = b_
+                items += f'<li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 10.2l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="{k}{n}">{E(a)}</span></li>'
+            rows += f'<ul class="alist">{items}</ul>'
+            continue
+        es[k] = esv
+        if kind == 'h2':
+            rows += f'<h2 data-i18n="{k}">{E(en)}</h2>'
+        elif kind == 'note':
+            rows += f'<p class="note" data-i18n="{k}">{E(en)}</p>'
+        else:
+            rows += f'<p data-i18n="{k}">{E(en)}</p>'
+    body = f'''
+<header class="band hero mhero" id="top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="aTitle">Accessibility</span></nav>
+    <div class="top"><h1 data-i18n="aTitle">Accessibility</h1><div><p class="sub" data-i18n="aSub">A site everyone can use</p></div></div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap prose">{rows}</div>
+</section>'''
+    css = '''<style>
+.prose{max-width:760px}
+.prose h2{font-size:clamp(24px,3vw,32px);margin:36px 0 12px}
+.prose h2:first-child{margin-top:0}
+.prose p{font-size:18px;line-height:1.65;margin:0 0 14px}
+.alist{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.alist li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:17px}
+.alist svg{width:20px;height:20px;margin-top:4px;color:var(--brand)}
+</style>'''
+    search = 'The accessibility statement of the Conscientia website: its WCAG 2.2 AA commitment, what the site does, how it is tested and how to report a barrier, in English and Spanish.'
+    out = page('accesibilidad', ('Accessibility', 'Accesibilidad'), 'How the Conscientia website works for everyone, and how to report an accessibility barrier.', body, es, search)
+    return out.replace('</head>', css + '\n</head>', 1)
+
+open('accesibilidad.html', 'w', encoding='utf-8').write(accessibility())
+print('written accesibilidad')

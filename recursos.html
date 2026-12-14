@@ -48,7 +48,7 @@
 <style>
 nav.jump{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border:0}
 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.jump a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
 .jump a:hover{border-color:var(--brand)}
 .jump svg,.rhead svg{width:18px;height:18px}
 .rhead{display:flex;align-items:center;gap:12px;margin-bottom:22px}
@@ -67,13 +67,14 @@ section.rsec{scroll-margin-top:90px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="cs" viewBox="243 93 514 514"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="500" cy="350" r="245" stroke-width="6" fill="none"/><circle cx="500" cy="245" r="165" stroke-width="5" fill="none"/><circle cx="605" cy="350" r="165" stroke-width="5" fill="none"/><circle cx="500" cy="455" r="165" stroke-width="5" fill="none"/><circle cx="395" cy="350" r="165" stroke-width="5" fill="none"/><circle cx="500" cy="350" r="112" stroke-width="4" fill="none"/><path d="M 500 105 V 595 M 255 350 H 745" stroke-width="4" fill="none"/><path d="M 673.24 523.24 L 579.20 429.20" stroke-width="3" fill="none"/><path d="M 326.76 523.24 L 420.80 429.20" stroke-width="3" fill="none"/><path d="M 326.76 176.76 L 420.80 270.80" stroke-width="3" fill="none"/><path d="M 673.24 176.76 L 579.20 270.80" stroke-width="3" fill="none"/><circle cx="500.00" cy="105.00" r="12" fill="currentColor"/><circle cx="673.24" cy="176.76" r="12" fill="currentColor"/><circle cx="745.00" cy="350.00" r="12" fill="currentColor"/><circle cx="673.24" cy="523.24" r="12" fill="currentColor"/><circle cx="500.00" cy="595.00" r="12" fill="currentColor"/><circle cx="326.76" cy="523.24" r="12" fill="currentColor"/><circle cx="255.00" cy="350.00" r="12" fill="currentColor"/><circle cx="326.76" cy="176.76" r="12" fill="currentColor"/><circle cx="500.00" cy="238.00" r="9" fill="currentColor"/><circle cx="612.00" cy="350.00" r="9" fill="currentColor"/><circle cx="500.00" cy="462.00" r="9" fill="currentColor"/><circle cx="388.00" cy="350.00" r="9" fill="currentColor"/><circle cx="588.39" cy="261.61" r="8" fill="currentColor"/><circle cx="588.39" cy="438.39" r="8" fill="currentColor"/><circle cx="411.61" cy="438.39" r="8" fill="currentColor"/><circle cx="411.61" cy="261.61" r="8" fill="currentColor"/><circle cx="500" cy="350" r="24" fill="currentColor"/></g></symbol><path id="wv" d="M0 44C220 92 420 4 720 34S1220 86 1440 18V80H0Z"/><g id="leaf"><path d="M17 2C18 12 22 16 32 17 22 18 18 22 17 32 16 22 12 18 2 17 12 16 16 12 17 2Z" fill="var(--gold)"/><circle cx="27" cy="6" r="2" fill="var(--sun)"/></g></defs></svg>
-<div class="topbar">
+<header class="topbar">
   <div class="wrap">
     <a class="tmsg" href="index.html#circles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><span class="long" data-i18n="fMoon">Online circles every new and full moon</span><span class="short" data-i18n="topShort">Circles every moon</span></a>
-    <div class="tright"><a class="tmail" href="mailto:hola@conscientia.example">hola@conscientia.example</a><div class="lang" role="group" aria-label="Language / Idioma" id="lang"><button type="button" data-l="es" lang="es" aria-pressed="false">ES</button><button type="button" data-l="en" lang="en" aria-pressed="true">EN</button></div></div>
+    <div class="tright"><a class="tmail" href="mailto:hola@conscientia.example">hola@conscientia.example</a><div class="lang" role="group" aria-label="Language / Idioma" id="lang"><button type="button" data-l="es" lang="es" aria-label="ES, Español" aria-pressed="false">ES</button><button type="button" data-l="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button></div></div>
   </div>
-</div>
+</header>
 <nav aria-label="Main">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Conscientia"><svg width="36" height="36" aria-hidden="true"><use href="#cs"/></svg><span>CONSCIENTIA</span></a>
@@ -84,6 +85,7 @@ section.rsec{scroll-margin-top:90px}
   </div>
 </nav>
 
+<main id="main" tabindex="-1">
 
 <header class="band hero mhero" id="top">
   <div class="wrap">
@@ -132,6 +134,8 @@ section.rsec{scroll-margin-top:90px}
     <p class="note" style="margin-top:22px" data-i18n="resNote">The recommendations in this first version are a starting point, to be reviewed by the network.</p></div>
   </div>
 </section>
+</main>
+
 <footer class="band">
   <div class="wrap">
     <div>
@@ -144,7 +148,7 @@ section.rsec{scroll-margin-top:90px}
     </div>
     <div>
       <h3 data-i18n="fContact">Contact</h3>
-      <ul><li>hola@conscientia.example</li><li data-i18n="fMoon">Online circles every new and full moon</li></ul>
+      <ul><li>hola@conscientia.example</li><li data-i18n="fMoon">Online circles every new and full moon</li><li><a href="accesibilidad.html" data-i18n="fA11y">Accessibility</a></li></ul>
     </div>
   </div>
 </footer>

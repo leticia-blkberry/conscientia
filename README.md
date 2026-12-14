@@ -18,6 +18,11 @@ All pages share a top bar with the ES/EN switch, `assets/site.css`, `assets/nav.
 **Resources** (`recursos.html`) lists recommended books, music, films and handouts. To add an
 entry or a new category (podcasts, for example), add it to `RES_CATS` in the build script.
 
+**Accessibility** (`accesibilidad.html`, linked in the footer) is the accessibility statement.
+The site aims at WCAG 2.2 AA (the standard used for the ADA): skip link, landmarks, keyboard
+menus, visible focus, AA contrast in light and dark mode, 44px touch targets on phones,
+reflow down to 320px and reduced motion. Re-check pages with axe-core after changes.
+
 These pages are written by `tools/build-pages.py`, which holds their text and copies
 the header and footer from `index.html`: edit the script and run it from the repository root
 (`python3 tools/build-pages.py`) rather than editing the pages by hand. Their text is
