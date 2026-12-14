@@ -1,0 +1,387 @@
+"""Generate the Medicinas Ancestrales pages for the Conscientia site.
+Run from the repository root: python3 genmed.py
+Header, footer, icons and favicons are copied from index.html so every page matches."""
+import re, random, html, json
+
+src = open('index.html', encoding='utf-8').read()
+FAV = '\n'.join(re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>', src))
+BODY_TOP = src[src.index('<body>') + len('<body>'):src.index('<header class="band hero')]
+FOOT = src[src.index('<footer class="band">'):src.index('</footer>') + len('</footer>')]
+# links in the shared header/footer point back to the home page
+def homeify(block):
+    block = re.sub(r'href="#(about|library|circles|ethics|share|join)"', r'href="index.html#\1"', block)
+    return block.replace('href="#top"', 'href="index.html"')
+BODY_TOP = homeify(BODY_TOP)
+FOOT = homeify(FOOT)
+
+E = html.escape
+
+# ---------- illustrations (logo palette: midnight, platinum blue) ----------
+def sky(seed, subject, vb="0 0 1200 520"):
+    par = "xMidYMax slice" if vb == "0 0 1200 520" else "xMidYMid slice"
+    rnd = random.Random(seed)
+    stars = ''.join(f'<circle cx="{rnd.random()*1200:.0f}" cy="{rnd.random()*300:.0f}" r="{0.5+rnd.random()*1.2:.1f}" fill="{"#C9D8F2" if rnd.random()<.4 else "#ffffff"}" opacity="{.35+rnd.random()*.6:.2f}"/>' for _ in range(170))
+    return (f'<svg viewBox="{vb}" preserveAspectRatio="{par}" aria-hidden="true">'
+            '<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101B31"/><stop offset=".65" stop-color="#2c426e"/><stop offset="1" stop-color="#8fa6d0"/></linearGradient>'
+            '<radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#C9D8F2" stop-opacity=".55"/><stop offset="1" stop-color="#C9D8F2" stop-opacity="0"/></radialGradient></defs>'
+            f'<rect width="1200" height="520" fill="url(#sk)"/>{stars}'
+            '<path d="M0 300C200 262 400 312 600 292S960 270 1200 296V520H0Z" fill="#3a5384"/>'
+            '<path d="M0 360C260 344 480 374 760 360S1100 346 1200 360V520H0Z" fill="#1b2d55"/>'
+            '<path d="M0 420C300 408 600 432 900 418S1150 412 1200 420V520H0Z" fill="#101B31"/>'
+            f'{subject}</svg>')
+
+def mushrooms():
+    out = '<ellipse cx="640" cy="330" rx="240" ry="150" fill="url(#gl)"/>'
+    for x, h, w, tilt in [(560, 150, 70, -8), (650, 210, 92, 4), (742, 130, 62, 10)]:
+        base = 372
+        top = base - h
+        out += (f'<g transform="rotate({tilt} {x} {base})">'
+                f'<path d="M{x-9} {base}C{x-12} {base-h*.5} {x-5} {top+30} {x-4} {top+14}L{x+4} {top+14}C{x+5} {top+30} {x+12} {base-h*.5} {x+9} {base}Z" fill="#e6ecf8"/>'
+                f'<path d="M{x+1} {base}C{x+4} {base-h*.5} {x+5} {top+30} {x+4} {top+14}L{x+4} {top+14}C{x+5} {top+30} {x+12} {base-h*.5} {x+9} {base}Z" fill="#b7c7e6"/>'
+                f'<path d="M{x-w/2} {top+22}C{x-w/2+4} {top-14} {x-10} {top-36} {x} {top-40}C{x+10} {top-36} {x+w/2-4} {top-14} {x+w/2} {top+22}C{x+w/4} {top+30} {x-w/4} {top+30} {x-w/2} {top+22}Z" fill="#C9D8F2"/>'
+                f'<path d="M{x+4} {top-38}C{x+16} {top-30} {x+w/2-4} {top-12} {x+w/2} {top+22}C{x+w/4} {top+28} {x+10} {top+28} {x+6} {top+27}C{x+12} {top+6} {x+10} {top-20} {x+4} {top-38}Z" fill="#8fa6d0"/>'
+                f'<circle cx="{x-w/6}" cy="{top-8}" r="3" fill="#ffffff" opacity=".8"/></g>')
+    blades = ''.join(f'<path d="M{x} 380q{(-1)**i*6} -18 {(-1)**i*3} -34" stroke="#5f7bab" stroke-width="3" fill="none" stroke-linecap="round"/>' for i, x in enumerate(range(500, 820, 22)))
+    return out + blades
+
+def vine():
+    out = '<ellipse cx="640" cy="260" rx="260" ry="200" fill="url(#gl)"/>'
+    a = 'M640 400C560 340 720 300 640 240S560 140 640 80S720 0 660 -20'
+    b = 'M640 400C720 340 560 300 640 240S720 140 640 80S560 0 620 -20'
+    out += f'<path d="{a}" stroke="#5f7bab" stroke-width="22" fill="none" stroke-linecap="round"/><path d="{b}" stroke="#8fa6d0" stroke-width="18" fill="none" stroke-linecap="round"/>'
+    out += f'<path d="{a}" stroke="#C9D8F2" stroke-width="3" fill="none" opacity=".5"/>'
+    leaves = [(600, 330, -40), (690, 300, 35), (595, 210, -30), (690, 180, 40), (600, 110, -35), (685, 60, 30), (560, 270, -60), (720, 250, 55)]
+    for x, y, r in leaves:
+        out += (f'<g transform="rotate({r} {x} {y})"><ellipse cx="{x}" cy="{y}" rx="16" ry="38" fill="#C9D8F2" opacity=".9"/>'
+                f'<path d="M{x} {y-34}V{y+34}" stroke="#5f7bab" stroke-width="2"/></g>')
+    return out
+
+def kuripe():
+    out = '<ellipse cx="640" cy="300" rx="260" ry="170" fill="url(#gl)"/>'
+    for x, y, r, s in [(520, 250, -25, 1.0), (760, 240, 28, 1.1), (640, 200, 0, 1.25)]:
+        out += (f'<g transform="rotate({r} {x} {y}) scale({s})" transform-origin="{x} {y}"><path d="M{x} {y-110}C{x+60} {y-60} {x+60} {y+60} {x} {y+110}C{x-60} {y+60} {x-60} {y-60} {x} {y-110}Z" fill="#24385f"/>'
+                f'<path d="M{x} {y-104}V{y+104}M{x} {y-50}l30 -26M{x} {y}l34 -24M{x} {y+50}l30 -22M{x} {y-50}l-30 -26M{x} {y}l-34 -24M{x} {y+50}l-30 -22" stroke="#3a5384" stroke-width="3" fill="none"/></g>')
+    # kuripe: V-shaped pipe
+    out += ('<path d="M560 330L640 380L740 300" stroke="#C9D8F2" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+            '<path d="M560 330L640 380L740 300" stroke="#ffffff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/>')
+    # small bowl with fine powder
+    out += '<path d="M470 392C470 420 560 420 560 392Z" fill="#8fa6d0"/><ellipse cx="515" cy="392" rx="45" ry="9" fill="#C9D8F2"/>'
+    rnd = random.Random(7)
+    out += ''.join(f'<circle cx="{490+rnd.random()*50:.1f}" cy="{388+rnd.random()*6:.1f}" r="1.6" fill="#5f7bab"/>' for _ in range(26))
+    return out
+
+def frog():
+    out = '<ellipse cx="640" cy="300" rx="270" ry="170" fill="url(#gl)"/>'
+    out += '<path d="M380 360C520 330 760 340 920 300" stroke="#1b2d55" stroke-width="24" fill="none" stroke-linecap="round"/>'
+    out += '<g transform="rotate(-18 900 300)"><ellipse cx="920" cy="270" rx="22" ry="54" fill="#3a5384"/></g><g transform="rotate(25 420 350)"><ellipse cx="410" cy="320" rx="20" ry="50" fill="#3a5384"/></g>'
+    # frog body (side view, sitting on the branch)
+    out += ('<path d="M560 330C548 280 590 238 650 236C700 234 740 262 752 300C760 326 742 344 712 346L600 348C578 348 564 342 560 330Z" fill="#8fa6d0"/>'
+            '<path d="M600 300C630 318 690 322 744 306C750 326 736 342 712 346L600 348C580 348 566 340 562 328C574 314 586 306 600 300Z" fill="#C9D8F2"/>'
+            '<path d="M690 330C716 312 752 316 760 340C744 350 718 350 690 346Z" fill="#5f7bab"/>'
+            '<path d="M604 344C590 360 574 364 560 362" stroke="#5f7bab" stroke-width="9" fill="none" stroke-linecap="round"/>'
+            '<path d="M736 344C752 358 770 360 786 356" stroke="#5f7bab" stroke-width="9" fill="none" stroke-linecap="round"/>'
+            '<circle cx="556" cy="362" r="7" fill="#C9D8F2"/><circle cx="790" cy="355" r="7" fill="#C9D8F2"/>'
+            '<circle cx="600" cy="262" r="20" fill="#8fa6d0"/><circle cx="600" cy="262" r="14" fill="#ffffff"/><ellipse cx="602" cy="263" rx="5" ry="9" fill="#101B31"/>'
+            '<path d="M566 296C580 304 596 304 610 298" stroke="#5f7bab" stroke-width="2.5" fill="none" stroke-linecap="round"/>')
+    return out
+
+ART = {'ninos-santos': mushrooms, 'ayahuasca': vine, 'rape': kuripe, 'kambo': frog}
+
+# ---------- content ----------
+COMMON_EN = dict(
+    home='Home', med='Ancestral medicines',
+    hOrigins='Where it comes from', hHonour='How it is honoured', hMeaning='What it means',
+    hCare='Care and safety', hRespect='Respect for its peoples', hOthers='Other ancestral medicines',
+    careIntro='Always talk to a doctor first, and take part only with experienced traditional guides from the lineage. This page does not explain how to prepare or dose it.',
+    ctaShare='Share a teaching', ctaAll='See all ancestral medicines', readMore='Read more',
+    sample='This page is an introduction written as an example. Before it is published, it should be reviewed with keepers of the tradition.')
+COMMON_ES = dict(
+    home='Inicio', med='Medicinas Ancestrales',
+    hOrigins='De dónde viene', hHonour='Cómo se honra', hMeaning='Qué significa',
+    hCare='Cuidado y seguridad', hRespect='Respeto a sus pueblos', hOthers='Otras medicinas ancestrales',
+    careIntro='Consulta siempre primero a un médico y participa solo con guías tradicionales experimentados del linaje. Esta página no explica cómo prepararla ni dosificarla.',
+    ctaShare='Comparte una enseñanza', ctaAll='Ver todas las medicinas ancestrales', readMore='Leer más',
+    sample='Esta página es una introducción escrita como ejemplo. Antes de publicarla, debe revisarse con guardianes de la tradición.')
+
+MEDS = [
+ dict(slug='ninos-santos', name=('Niños Santos', 'Niños Santos'),
+  sub=('The sacred mushrooms of the Mazatec people · Sierra Mazateca, Oaxaca, Mexico', 'Los hongos sagrados del pueblo mazateco · Sierra Mazateca, Oaxaca, México'),
+  short=('Sacred mushrooms honoured in night ceremonies by Mazatec healers.', 'Hongos sagrados honrados en ceremonias nocturnas por sabias y sabios mazatecos.'),
+  people=('Mazatec people · Oaxaca, Mexico', 'Pueblo mazateco · Oaxaca, México'),
+  intro=('In the mountains of Oaxaca, the Mazatec people call the sacred mushrooms Niños Santos, the holy children. For generations, wise women and men have sat with them through the night to heal, to listen and to find the causes of illness.',
+         'En las montañas de Oaxaca, el pueblo mazateco llama a los hongos sagrados Niños Santos. Por generaciones, mujeres y hombres sabios se han sentado con ellos durante la noche para sanar, escuchar y encontrar el origen de la enfermedad.'),
+  origins=('The mushrooms grow in the rainy season in the Sierra Mazateca. Mazatec healers, known as the wise ones, inherited their use from their elders, together with the songs, prayers and language that go with them. Other peoples of Mexico also keep mushroom traditions of their own.',
+           'Los hongos crecen en temporada de lluvias en la Sierra Mazateca. Las sabias y los sabios mazatecos heredaron su uso de sus mayores, junto con los cantos, los rezos y la lengua que los acompañan. Otros pueblos de México también guardan sus propias tradiciones con hongos.'),
+  honour=('The ceremony, called velada, takes place at night, in darkness and silence, inside the home. The healer leads with chants in the Mazatec language and prayers that weave together Indigenous and Catholic devotion, with candles, copal and flowers. Those who take part come with a clear question or a need for healing.',
+          'La ceremonia, llamada velada, se realiza de noche, en oscuridad y silencio, dentro de la casa. Quien guía canta en lengua mazateca y reza oraciones que unen la devoción indígena y la católica, con velas, copal y flores. Quienes participan llegan con una pregunta clara o una necesidad de sanación.'),
+  meaning=('The Niños Santos are understood as beings who speak, not as a substance. They are asked to show what is hidden: the cause of an illness, the way through a difficulty, the state of the family and the community.',
+           'Los Niños Santos se viven como seres que hablan, no como una sustancia. Se les pide que muestren lo oculto: la causa de una enfermedad, el camino ante una dificultad, el estado de la familia y de la comunidad.'),
+  care=(['The experience can be very intense, emotionally and mentally.',
+         'It is not suitable for people with a personal or family history of psychosis, schizophrenia or bipolar disorder.',
+         'It can interact with psychiatric medicines; combined with lithium it has been linked to seizures.',
+         'Psilocybin, its active compound, is illegal in many countries.'],
+        ['La experiencia puede ser muy intensa a nivel emocional y mental.',
+         'No es adecuada para personas con antecedentes personales o familiares de psicosis, esquizofrenia o trastorno bipolar.',
+         'Puede interactuar con medicamentos psiquiátricos; combinada con litio se ha asociado a convulsiones.',
+         'La psilocibina, su compuesto activo, es ilegal en muchos países.']),
+  respect=('Since the 1960s, visitors from around the world have come to Huautla de Jiménez in search of the mushrooms, often with little respect for the community. Honour the tradition by learning from Mazatec voices, supporting the community and never treating the ceremony as tourism.',
+           'Desde los años sesenta, visitantes de todo el mundo han llegado a Huautla de Jiménez buscando los hongos, muchas veces con poco respeto por la comunidad. Honra la tradición aprendiendo de voces mazatecas, apoyando a la comunidad y sin tratar nunca la ceremonia como turismo.')),
+ dict(slug='ayahuasca', name=('Ayahuasca', 'Ayahuasca'),
+  sub=('The vine of the soul · Amazon rainforest: Peru, Brazil, Colombia and Ecuador', 'La liana del alma · Selva amazónica: Perú, Brasil, Colombia y Ecuador'),
+  short=('A sacred brew of the Amazon, shared in night ceremonies with healing songs.', 'Una bebida sagrada de la Amazonía, compartida en ceremonias nocturnas con cantos de sanación.'),
+  people=('Shipibo-Konibo, Asháninka, Huni Kuin and other Amazonian peoples', 'Shipibo-konibo, asháninka, huni kuin y otros pueblos amazónicos'),
+  intro=('Ayahuasca, a Quechua word often translated as vine of the soul, is a sacred brew of the Amazon. Many peoples of the rainforest drink it in ceremony to heal, to see and to keep their relationship with the forest and its spirits.',
+         'Ayahuasca, palabra quechua que suele traducirse como liana del alma, es una bebida sagrada de la Amazonía. Muchos pueblos de la selva la beben en ceremonia para sanar, para ver y para cuidar su relación con el bosque y sus espíritus.'),
+  origins=('It is made from the ayahuasca vine together with the leaves of other plants, most often chacruna. Peoples such as the Shipibo-Konibo, Asháninka, Huni Kuin, Secoya and Cofán each hold their own ways and names for it. In Brazil, churches such as Santo Daime and the União do Vegetal also use it as a sacrament.',
+           'Se elabora con la liana de ayahuasca junto con hojas de otras plantas, casi siempre chacruna. Pueblos como los shipibo-konibo, asháninka, huni kuin, secoya y cofán tienen cada uno sus propias formas y nombres para ella. En Brasil, iglesias como el Santo Daime y la União do Vegetal también la usan como sacramento.'),
+  honour=('Ceremonies are held at night and guided by an experienced healer, who sings icaros, healing songs learned from the plants. Participants usually follow a dieta before and after: a time of simple food, rest and quiet that prepares body and mind.',
+          'Las ceremonias se hacen de noche y las guía un sanador o una sanadora con experiencia, que canta ícaros, cantos de sanación aprendidos de las plantas. Quienes participan suelen seguir una dieta antes y después: un tiempo de comida sencilla, descanso y silencio que prepara el cuerpo y la mente.'),
+  meaning=('Ayahuasca is known as a teacher plant and as la purga, the purge, because cleansing body and emotions is part of the work. For the Shipibo-Konibo, the songs carry kené, the sacred designs that bring harmony back to the person.',
+           'La ayahuasca se conoce como planta maestra y como la purga, porque limpiar el cuerpo y las emociones es parte del trabajo. Para los shipibo-konibo, los cantos llevan el kené, los diseños sagrados que devuelven la armonía a la persona.'),
+  care=(['It can interact dangerously with antidepressants and some other medicines, stimulants and foods; serotonin syndrome can be life-threatening.',
+         'It raises heart rate and blood pressure, so it is not suitable for people with heart conditions or high blood pressure.',
+         'It is not suitable for people with a history of psychosis or bipolar disorder.',
+         'Vomiting and strong emotions are common.',
+         'There have been abuses and accidents in unregulated retreats: go only with guides trusted by their own community.'],
+        ['Puede interactuar de forma peligrosa con antidepresivos y con algunos otros medicamentos, estimulantes y alimentos; el síndrome serotoninérgico puede poner en riesgo la vida.',
+         'Eleva el ritmo cardíaco y la presión arterial, por lo que no es adecuada para personas con problemas cardíacos o hipertensión.',
+         'No es adecuada para personas con antecedentes de psicosis o trastorno bipolar.',
+         'Es habitual vomitar y sentir emociones fuertes.',
+         'Ha habido abusos y accidentes en retiros sin regulación: acude solo con guías en quienes confíe su propia comunidad.']),
+  respect=('In 2008 Peru declared the traditional knowledge and use of ayahuasca by native Amazonian communities part of its national cultural heritage. Its legal status differs by country. Growing demand puts pressure on the vine and on communities: support Indigenous-led projects and ask how your participation gives back.',
+           'En 2008, Perú declaró patrimonio cultural de la nación los conocimientos y usos tradicionales de la ayahuasca de las comunidades nativas amazónicas. Su situación legal cambia según el país. La demanda creciente presiona a la liana y a las comunidades: apoya proyectos liderados por pueblos indígenas y pregunta cómo tu participación devuelve algo.')),
+ dict(slug='rape', name=('Rapé', 'Rapé'),
+  sub=('Sacred tobacco snuff · Acre, Brazil, and the western Amazon', 'Tabaco sagrado en polvo · Acre, Brasil, y la Amazonía occidental'),
+  short=('A sacred tobacco snuff, received with the breath for prayer and focus.', 'Un tabaco sagrado en polvo, recibido con el soplo para rezar y centrarse.'),
+  people=('Huni Kuin, Yawanawá and Noke Koî peoples · Acre, Brazil', 'Pueblos huni kuin, yawanawá y noke koî · Acre, Brasil'),
+  intro=('Rapé is a sacred snuff made from tobacco and the ashes of medicinal trees. For peoples of the western Amazon it is a prayer carried by the breath: it clears the mind, grounds the body and opens the moment for ceremony, work or the hunt.',
+         'El rapé es un polvo sagrado hecho de tabaco y de cenizas de árboles medicinales. Para los pueblos de la Amazonía occidental es un rezo que viaja con el soplo: aclara la mente, asienta el cuerpo y abre el momento para la ceremonia, el trabajo o la caza.'),
+  origins=('Peoples such as the Huni Kuin, Yawanawá and Noke Koî make their own rapé, each with its tobacco, its sacred ashes and its recipes. These are passed down within families and remain theirs.',
+           'Pueblos como los huni kuin, yawanawá y noke koî elaboran su propio rapé, cada uno con su tabaco, sus cenizas sagradas y sus recetas. Se transmiten dentro de las familias y siguen siendo suyas.'),
+  honour=('Rapé is shared in pairs with a tepi, a long pipe through which one person blows it gently into the other’s nose, or taken alone with a kuripe, a small V-shaped pipe. It is received with intention and in silence, often before ceremonies or important tasks.',
+          'El rapé se comparte en pareja con un tepi, una pipa larga con la que una persona lo sopla suavemente en la nariz de la otra, o se toma a solas con un kuripe, una pequeña pipa en forma de V. Se recibe con intención y en silencio, muchas veces antes de ceremonias o tareas importantes.'),
+  meaning=('Tobacco is a sacred plant across the Americas, a messenger between people and the spirit world. Sharing rapé is an act of trust and care between the one who blows and the one who receives.',
+           'El tabaco es una planta sagrada en toda América, mensajera entre las personas y el mundo espiritual. Compartir rapé es un acto de confianza y cuidado entre quien sopla y quien recibe.'),
+  care=(['Rapé contains a strong dose of nicotine: dizziness, nausea, vomiting and a racing heart are common.',
+         'Nicotine is addictive, and regular use can create dependence.',
+         'It is not suitable during pregnancy or for people with heart conditions or high blood pressure.',
+         'Products sold online vary widely and may be adulterated.'],
+        ['El rapé contiene una dosis fuerte de nicotina: es habitual sentir mareo, náuseas, vómito y el corazón acelerado.',
+         'La nicotina es adictiva y el uso frecuente puede crear dependencia.',
+         'No es adecuado durante el embarazo ni para personas con problemas cardíacos o hipertensión.',
+         'Los productos que se venden por internet varían mucho y pueden estar adulterados.']),
+  respect=('Rapé has become a product sold around the world, often without the consent of the peoples who make it. Learn from Indigenous makers and buy directly from them when they choose to share it. Tobacco and snuff are regulated differently in each country.',
+           'El rapé se ha convertido en un producto que se vende en todo el mundo, muchas veces sin el consentimiento de los pueblos que lo elaboran. Aprende de quienes lo hacen y compra directamente a ellos cuando decidan compartirlo. El tabaco y el rapé se regulan de forma distinta en cada país.')),
+ dict(slug='kambo', name=('Kambo', 'Kambo'),
+  sub=('The medicine of the giant leaf frog · Western Amazon, Peru and Brazil', 'La medicina de la rana mono gigante · Amazonía occidental, Perú y Brasil'),
+  short=('A strong purge from the giant leaf frog, kept by hunting peoples of the Amazon.', 'Una purga fuerte de la rana mono gigante, guardada por pueblos cazadores de la Amazonía.'),
+  people=('Matsés, Noke Koî, Yawanawá and Huni Kuin peoples', 'Pueblos matsés, noke koî, yawanawá y huni kuin'),
+  intro=('Kambo is the secretion of the giant leaf frog, a tree frog of the Amazon. Peoples of the western Amazon have used it for generations as a strong purge, to restore strength and sharpen the senses, especially for hunting.',
+         'El kambo es la secreción de la rana mono gigante, una rana arborícola de la Amazonía. Los pueblos de la Amazonía occidental la usan desde hace generaciones como una purga fuerte, para recuperar fuerza y agudizar los sentidos, sobre todo para la caza.'),
+  origins=('The Matsés, Noke Koî, Yawanawá and Huni Kuin are among the peoples who keep this tradition. The frog is gathered gently at dawn, the secretion is collected from its skin, and the frog is returned unharmed to the forest.',
+           'Los matsés, noke koî, yawanawá y huni kuin están entre los pueblos que guardan esta tradición. La rana se recoge con cuidado al amanecer, se toma la secreción de su piel y se devuelve sin daño al bosque.'),
+  honour=('A traditional healer makes a few tiny burns on the skin and applies the secretion to them. The effect is fast and intense, with heat, swelling and purging, and it usually passes within the hour. It is done in a calm place, with the healer present throughout.',
+          'Un sanador tradicional hace unas pocas quemaduras diminutas en la piel y aplica allí la secreción. El efecto es rápido e intenso, con calor, hinchazón y purga, y suele pasar en menos de una hora. Se hace en un lugar tranquilo, con quien guía presente todo el tiempo.'),
+  meaning=('Among the Matsés, kambo removes panema, a heaviness or bad luck that keeps a hunter from finding game. It is a medicine of strength, endurance and alertness, given within the life of the community.',
+           'Entre los matsés, el kambo quita la panema, un peso o mala suerte que impide al cazador encontrar presas. Es una medicina de fuerza, resistencia y atención, que se da dentro de la vida de la comunidad.'),
+  care=(['Kambo has caused serious harm, including deaths, especially outside traditional settings.',
+         'Dangerous effects include very low blood sodium from drinking large amounts of water, heart rhythm problems, liver damage and psychosis.',
+         'It is not suitable for people with heart conditions, low blood pressure, a history of stroke or seizures, or during pregnancy and breastfeeding.',
+         'Brazil’s health authority has banned advertising kambo as a medicine, because its benefits are not proven.'],
+        ['El kambo ha causado daños graves, incluso muertes, sobre todo fuera de contextos tradicionales.',
+         'Entre sus efectos peligrosos están el sodio muy bajo en sangre por beber mucha agua, alteraciones del ritmo cardíaco, daño hepático y psicosis.',
+         'No es adecuado para personas con problemas cardíacos, presión baja, antecedentes de derrame cerebral o convulsiones, ni durante el embarazo y la lactancia.',
+         'La autoridad sanitaria de Brasil prohibió anunciar el kambo como medicamento, porque sus beneficios no están demostrados.']),
+  respect=('Growing demand outside the Amazon puts pressure on the frogs and on the communities that care for them. Support Indigenous-led use, never buy the secretion online, and remember that the frog is a living relative, not a product.',
+           'La demanda creciente fuera de la Amazonía presiona a las ranas y a las comunidades que las cuidan. Apoya el uso liderado por pueblos indígenas, no compres nunca la secreción por internet y recuerda que la rana es un pariente vivo, no un producto.')),
+]
+
+OVERVIEW = dict(
+  title=('Ancestral medicines', 'Medicinas Ancestrales'),
+  sub=('Sacred medicines kept by Indigenous peoples of the Americas for generations', 'Medicinas sagradas que los pueblos indígenas de América guardan desde hace generaciones'),
+  intro=('These medicines are not substances to try: they are relationships, kept by peoples with their own languages, songs and rules. Here we share their cultural and spiritual context, with respect for those who keep them.',
+         'Estas medicinas no son sustancias para probar: son relaciones, guardadas por pueblos con sus propias lenguas, cantos y normas. Aquí compartimos su contexto cultural y espiritual, con respeto por quienes las cuidan.'),
+  warnH=('Ancestral medicines deserve deep respect and care.', 'Las medicinas ancestrales merecen profundo respeto y cuidado.'),
+  warnP=('This section shares their cultural and spiritual context, not how to prepare or dose them. They can carry real health risks, and their legal status differs from country to country. Talk to a doctor first, and take part only with experienced traditional guides from the lineage.',
+         'Esta sección comparte su contexto cultural y espiritual, no cómo prepararlas ni dosificarlas. Pueden conllevar riesgos reales para la salud y su situación legal cambia de un país a otro. Consulta primero a un médico y participa solo con guías tradicionales experimentados del linaje.'),
+  hList=('Four medicines, four peoples', 'Cuatro medicinas, cuatro pueblos'))
+
+PAGE_CSS = '''<style>
+/* medicine pages: same system as the home page, plus reading layout */
+.crumbs{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border:0;font-size:14px;color:var(--soft);margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px}
+.crumbs a{color:var(--soft)}
+.crumbs a:hover{color:var(--ink)}
+.mhero .top{align-items:end}
+.mhero h1{font-size:clamp(40px,7vw,76px)}
+.mhero .sub{font-weight:600;color:var(--ink);font-size:17px;margin:0 0 12px}
+.scene.med{height:clamp(240px,34vw,420px)}
+.rows{display:grid;gap:clamp(28px,4vw,48px)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 56px;align-items:start}
+.mrow h2{font-size:clamp(26px,3vw,34px);margin:0}
+.mrow p{margin:0;font-size:18px;line-height:1.65}
+.care{border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:28px;background:var(--sage);padding:clamp(22px,3.4vw,40px)}
+.care ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.care li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:17px}
+.care li svg{width:20px;height:20px;margin-top:4px}
+.care .intro{margin:0;font-weight:600;color:var(--ink);max-width:none}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.mcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:32px 32px 32px 10px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--card);transition:transform .25s}
+.mcard:hover{transform:translateY(-3px)}
+.mcard:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.mcard .art{position:relative;height:170px;background:#101B31}
+.mcard .art svg{position:absolute;inset:0;width:100%;height:100%}
+.mcard .txt{padding:18px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mcard h3{margin:0;font-size:22px}
+.mcard p{margin:0;font-size:15.5px;color:var(--soft);flex:1}
+.mcard .ppl{font-size:14px;font-weight:700;color:var(--sun)}
+.mcard .more{font-weight:700;font-size:15px;margin-top:6px}
+.endcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ddmenu a[aria-current=page]{background:var(--sage)}
+.ddbtn.current{color:var(--ink);font-weight:700}
+@media(prefers-reduced-motion:reduce){.mcard{transition:none}}
+@media(max-width:900px){.mrow{grid-template-columns:minmax(0,1fr);gap:10px}.mrow p{font-size:17px}}
+</style>'''
+
+ICON_DOT = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 5.5v5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="14.3" r="1.2" fill="currentColor"/></svg>'
+
+def t(key, en):  # element text with an i18n key
+    return f'<span data-i18n="{key}">{E(en)}</span>'
+
+def card(m, es, keybase):
+    return (f'<a class="mcard" href="{m["slug"]}.html"><div class="art">{sky(hash(m["slug"])%999, ART[m["slug"]](), "360 10 560 420")}</div>'
+            f'<div class="txt"><span class="ppl" data-i18n="{keybase}p">{E(m["people"][0])}</span><h3>{E(m["name"][0])}</h3><p data-i18n="{keybase}s">{E(m["short"][0])}</p><span class="more"><span data-i18n="readMore">{E(COMMON_EN["readMore"])}</span> <span aria-hidden="true">→</span></span></div></a>'), {
+            f'{keybase}p': m['people'][1], f'{keybase}s': m['short'][1]}
+
+def page(slug, title, desc, body, es, search):
+    es_all = dict(COMMON_ES); es_all.update(es)
+    return f'''<!DOCTYPE html>
+<html lang="en" data-title-en="{E(title[0])} · Conscientia" data-title-es="{E(title[1])} · Conscientia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title[0])} · Conscientia</title>
+<meta name="claude:search" content="{E(search)}">
+<meta name="description" content="{E(desc)}">
+{FAV}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+{PAGE_CSS}
+</head>
+<body>{BODY_TOP}{body}
+{FOOT}
+
+<script>window.PAGE_ES={json.dumps(es_all, ensure_ascii=False)};</script>
+<script src="assets/i18n.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>
+'''
+
+def crumbs(extra=None):
+    out = f'<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span>'
+    if extra:
+        out += f'<a href="medicinas-ancestrales.html">{t("med", "Ancestral medicines")}</a><span aria-hidden="true">›</span><span aria-current="page">{E(extra)}</span>'
+    else:
+        out += f'<span aria-current="page">{t("med", "Ancestral medicines")}</span>'
+    return out + '</nav>'
+
+def med_page(m):
+    es = {}
+    def x(key, pair):
+        es[key] = pair[1]
+        return E(pair[0])
+    care = ''.join(f'<li>{ICON_DOT}<span data-i18n="c{i}">{E(en)}</span></li>' for i, en in enumerate(m['care'][0]))
+    for i, v in enumerate(m['care'][1]): es[f'c{i}'] = v
+    others, more = '', {}
+    for o in MEDS:
+        if o is m: continue
+        c, k = card(o, None, 'o_' + o['slug'].replace('-', '_')); others += c; more.update(k)
+    es.update(more)
+    body = f'''
+<header class="band hero mhero" id="top">
+  <div class="wrap">
+    {crumbs(m['name'][0])}
+    <div class="top">
+      <h1>{E(m['name'][0])}</h1>
+      <div>
+        <p class="sub" data-i18n="sub">{x('sub', m['sub'])}</p>
+        <p data-i18n="intro">{x('intro', m['intro'])}</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap scene med">{sky(len(m['slug'])*31, ART[m['slug']]())}</div>
+</header>
+
+<section class="band">
+  <div class="wrap rows">
+    <div class="mrow"><h2 data-i18n="hOrigins">{E(COMMON_EN['hOrigins'])}</h2><p data-i18n="origins">{x('origins', m['origins'])}</p></div>
+    <div class="mrow"><h2 data-i18n="hHonour">{E(COMMON_EN['hHonour'])}</h2><p data-i18n="honour">{x('honour', m['honour'])}</p></div>
+    <div class="mrow"><h2 data-i18n="hMeaning">{E(COMMON_EN['hMeaning'])}</h2><p data-i18n="meaning">{x('meaning', m['meaning'])}</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap mrow">
+    <h2 data-i18n="hCare">{E(COMMON_EN['hCare'])}</h2>
+    <div class="care" role="note"><p class="intro" data-i18n="careIntro">{E(COMMON_EN['careIntro'])}</p><ul>{care}</ul></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap mrow">
+    <h2 data-i18n="hRespect">{E(COMMON_EN['hRespect'])}</h2>
+    <div><p data-i18n="respect">{x('respect', m['respect'])}</p>
+    <div class="endcta"><a class="btn" href="index.html#share" data-i18n="ctaShare">{E(COMMON_EN['ctaShare'])}</a><a class="btn ghost" href="medicinas-ancestrales.html" data-i18n="ctaAll">{E(COMMON_EN['ctaAll'])}</a></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 data-i18n="hOthers">{E(COMMON_EN['hOthers'])}</h2>
+    <div class="mcards" style="margin-top:22px">{others}</div>
+    <p class="note" style="margin-top:22px" data-i18n="sample">{E(COMMON_EN['sample'])}</p>
+  </div>
+</section>'''
+    search = (f'A page of the Conscientia website about {m["name"][0]}, {m["short"][0][0].lower()}{m["short"][0][1:]} '
+              'It explains where it comes from, how it is honoured, what it means, care and safety, and respect for its peoples, in English and Spanish. '
+              'White page with a midnight-blue night illustration in a pebble-shaped frame.')
+    return page(m['slug'], m['name'], m['short'][0], body, es, search)
+
+def overview():
+    es = {k: v[1] for k, v in OVERVIEW.items() if k != 'title'}
+    cards = ''
+    for m in MEDS:
+        c, k = card(m, None, 'm_' + m['slug'].replace('-', '_')); cards += c; es.update(k)
+    body = f'''
+<header class="band hero mhero" id="top">
+  <div class="wrap">
+    {crumbs()}
+    <div class="top">
+      <h1 data-i18n="med">{E(OVERVIEW['title'][0])}</h1>
+      <div>
+        <p class="sub" data-i18n="sub">{E(OVERVIEW['sub'][0])}</p>
+        <p data-i18n="intro">{E(OVERVIEW['intro'][0])}</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="care" role="note" style="margin-bottom:clamp(28px,4vw,44px)"><p class="intro"><span data-i18n="warnH">{E(OVERVIEW['warnH'][0])}</span></p><p style="margin:8px 0 0;max-width:none" data-i18n="warnP">{E(OVERVIEW['warnP'][0])}</p></div>
+    <h2 data-i18n="hList">{E(OVERVIEW['hList'][0])}</h2>
+    <div class="mcards" style="margin-top:22px">{cards}</div>
+    <div class="endcta"><a class="btn" href="index.html#share" data-i18n="ctaShare">{E(COMMON_EN['ctaShare'])}</a><a class="btn ghost" href="index.html#ethics" data-i18n="fEthics">Our ethics</a></div>
+    <p class="note" style="margin-top:22px" data-i18n="sample">{E(COMMON_EN['sample'])}</p>
+  </div>
+</section>'''
+    search = ('The ancestral medicines section of the Conscientia website: an overview of Niños Santos, ayahuasca, rapé and kambo, with a safety note and a card linking to each medicine’s own page, in English and Spanish. '
+              'White page with midnight-blue night illustrations in rounded cards.')
+    return page('medicinas-ancestrales', OVERVIEW['title'], OVERVIEW['intro'][0], body, es, search)
+
+for m in MEDS:
+    open(m['slug'] + '.html', 'w', encoding='utf-8').write(med_page(m))
+open('medicinas-ancestrales.html', 'w', encoding='utf-8').write(overview())
+print('written', [m['slug'] for m in MEDS] + ['medicinas-ancestrales'])

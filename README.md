@@ -2,13 +2,23 @@
 
 An international network of ancestral knowledge, for connection, sharing and spiritual evolution.
 
-A single-page static website (`index.html`, no build step) with:
+A static website (no build step). The home page, `index.html`, has:
 
 - **About**: the three pillars of the network (connection, sharing, spiritual evolution)
 - **Knowledge library**: teachings with their community of origin, filterable by theme and searchable
 - **Circles**: a moon-rhythm calendar of gatherings
 - **Ethics**: agreements for caring for ancestral knowledge (consent, attribution, reciprocity, not for sale, elders lead)
 - **Share a teaching** and **Join** forms
+
+**Ancestral medicines** (*Medicinas Ancestrales*) have their own pages, reached from the
+nav bar menu: `medicinas-ancestrales.html` (overview) and `ninos-santos.html`,
+`ayahuasca.html`, `rape.html` and `kambo.html`. Each page covers where the medicine comes
+from, how it is honoured, what it means, care and safety, and respect for its peoples.
+They share `assets/site.css`, `assets/nav.js` (menu) and `assets/i18n.js` (ES/EN switch).
+The pages are written by `tools/build-medicine-pages.py`, which holds their text and copies
+the header and footer from `index.html`: edit the script and run it from the repository root
+(`python3 tools/build-medicine-pages.py`) rather than editing the pages by hand. Their text is
+an example introduction and should be reviewed with keepers of each tradition.
 
 `404.html` is the page-not-found page: GitHub Pages shows it automatically for any
 missing address, and its links work whether the site is served at the domain root or
