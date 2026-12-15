@@ -1008,7 +1008,7 @@ def dieta():
     it = s_prep['items']
     paras = [x for x in it if not x.startswith('* ')]
     ready = [x[2:] for x in it if x.startswith('* ')]
-    out += f'<section class="band dz-prep"><div class="wrap"><h2 id="{prep_id}">{E(s_prep["h"])}</h2><div class="dz-prepw"><div>{"".join(P(x) for x in paras)}</div><ul class="dz-ready">'
+    out += f'<section class="band dz-prep"><div class="wrap"><h2 id="{prep_id}">{E(s_prep["h"])}</h2><div class="dz-prepw"><div>{"".join(P(x) for x in paras)}<figure class="dz-prepimg"><img src="assets/img/dieta-prep.jpg" alt="" width="720" height="900" loading="lazy" decoding="async"></figure></div><ul class="dz-ready">'
     out += ''.join(f'<li><span aria-hidden="true">{ico("seed")}</span>{E(x)}</li>' for x in ready)
     out += '</ul></div></div></section>'
 
@@ -1018,7 +1018,7 @@ def dieta():
             f'{"".join(P(x) for x in it[:-1])}<p class="closing">{E(it[-1])}</p></div></section>')
 
     es = {'resH': 'Recursos', 'dLang': 'Texto original en español.', 'dPdf': 'Descargar el PDF (estudiantes, en el portal)',
-          'dPrint': 'Imprimir', 'dBack': 'Volver a Recursos', 'dWeek': 'Los 7 días', 'dJump': 'En esta página', 'dPrev': 'Día anterior', 'dNext': 'Día siguiente', 'dTpl': 'Descargar la plantilla para escribir (PDF)', 'dTplH': 'Plantilla para escribir', 'dTplP': 'Imprímela y escribe tu afirmación cada día, con líneas numeradas del 1 al 21 y espacio para tus notas.', 'dTplB': 'Descargar PDF'}
+          'dBack': 'Volver a Recursos', 'dWeek': 'Los 7 días', 'dJump': 'En esta página', 'dPrev': 'Día anterior', 'dNext': 'Día siguiente', 'dTpl': 'Descargar la plantilla para escribir (PDF)', 'dTplH': 'Plantilla para escribir', 'dTplP': 'Imprímela y escribe tu afirmación cada día, con líneas numeradas del 1 al 21 y espacio para tus notas.', 'dTplB': 'Descargar PDF'}
     jump = ''.join(f'<a href="#{i}">{E(h)}</a>' for i, h in [(how_id, s_how['h']), (days_id, s_days['h']), (prep_id, s_prep['h']), (end_id, s_end['h'])])
     body = f"""
 <header class="band hero mhero dz-hero" id="top">
@@ -1029,16 +1029,14 @@ def dieta():
       <div>
         <p class="sub" lang="es">{E(lines[1])}</p>
         <p class="note dlang" data-i18n="dLang">The original text, in Spanish.</p>
-        <div class="dact"><a class="btn" href="assets/dieta-del-perdon-plantilla.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="dTpl">Download the writing template (PDF)</span></a><a class="btn ghost" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="dPdf">Download the PDF (students, in the portal)</span></a><button type="button" class="btn ghost" onclick="print()" data-i18n="dPrint">Print</button></div>
+        <div class="dact"><a class="btn" href="assets/dieta-del-perdon-plantilla.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="dTpl">Download the writing template (PDF)</span></a><a class="btn ghost" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="dPdf">Download the PDF (students, in the portal)</span></a></div>
       </div>
     </div>
     <nav class="jump dz-jump" aria-label="On this page" data-i18n-aria="dJump" lang="es">{jump}</nav>
   </div>
 </header>
 <div class="dieta" lang="es">{out}</div>
-<section class="band">
-  <div class="wrap"><a class="btn ghost" href="recursos.html#handouts" data-i18n="dBack">Back to Resources</a></div>
-</section>"""
+<div class="dz-endback"><a class="btn" href="recursos.html#handouts"><span aria-hidden="true">←</span> <span data-i18n="dBack">Back to Resources</span></a></div>"""
     css = """<style>
 .dieta p{font-size:18px;line-height:1.7;margin:0 0 12px}
 .dieta h2{font-size:clamp(28px,3.6vw,44px);margin:0 0 14px}
@@ -1090,6 +1088,8 @@ def dieta():
 .dz-aff .aff{font:600 13px "DM Sans",sans-serif!important;letter-spacing:.08em;color:var(--soft);margin:0 0 4px!important}
 .dz-aff blockquote{margin:0;font:italic 400 clamp(19px,2vw,23px)/1.5 Georgia,"DejaVu Serif",serif;color:var(--ink)}
 .dz-notes p{font-size:16.5px;color:var(--soft)}
+.dz-prepimg{margin:26px 0 0;border-radius:46% 54% 40% 60%/34% 38% 62% 66%;overflow:hidden;box-shadow:var(--shadow-md);max-width:360px;aspect-ratio:4/5}
+.dz-prepimg img{display:block;width:100%;height:100%;object-fit:cover}
 .dz-prepw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 56px;align-items:start}
 .dz-ready{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .dz-ready li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:20px;padding:16px 16px;font-size:16.5px;line-height:1.45;box-shadow:var(--shadow-sm)}
@@ -1097,6 +1097,11 @@ def dieta():
 .dz-ready li svg{width:22px;height:22px}
 .dz-end{background:#393D35;color:#E6E2D9;text-align:center;padding:clamp(64px,9vw,120px) max(5vw,16px)}
 .dz-end .wrap{max-width:760px}
+.dz-end{padding-bottom:clamp(36px,5vw,56px)}
+.dz-endback{background:#393D35;text-align:center;padding:0 max(5vw,16px) clamp(56px,8vw,100px)}
+.dz-endback .btn{background:#FAF8F3;color:#393D35;border-color:#FAF8F3}
+.dz-endback .btn:hover{background:#E6E2D9}
+.dz-endback .btn:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px}
 .dz-end h2{color:#FAF8F3}
 .dz-end .t2{color:#C9CDB0}
 .dz-end p{color:#E6E2D9}
@@ -1108,9 +1113,9 @@ def dieta():
 .dz-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .dz-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;box-shadow:var(--shadow-sm)}
 .dz-jump a:hover{border-color:var(--brand)}
-@media(max-width:900px){.dz-introw,.dz-prepw{grid-template-columns:minmax(0,1fr)}.dz-steps{grid-template-columns:minmax(0,1fr)}.dz-week ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.dz-prepimg{max-width:340px;margin:20px auto 0}.dz-introw,.dz-prepw{grid-template-columns:minmax(0,1fr)}.dz-steps{grid-template-columns:minmax(0,1fr)}.dz-week ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.dz-opts,.dz-ready{grid-template-columns:minmax(0,1fr)}.dz-week ol{grid-template-columns:repeat(2,minmax(0,1fr))}.dz-day{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:18px}.dz-dot,.dz-timeline::before{display:none}.dz-card{padding:20px 18px 8px;border-radius:24px}.dz-aff{padding:14px 16px;border-radius:18px}.dz-aff blockquote{font-size:18.5px}.dz-step{padding:22px 18px 10px}.dz-key{grid-template-columns:minmax(0,1fr)}.dz-ic{width:48px;height:48px}.dz-ic svg{width:24px;height:24px}}
-@media print{.topbar,body>nav,footer,.dact,.crumbs,.dz-jump,.dz-week,.band:last-of-type{display:none!important}.dz-photo,.dz-end{background:none!important;color:#000}.dz-photo *,.dz-end *{color:#000!important}.dz-step,.dz-card,.dz-ready li,.dz-key{box-shadow:none;border:1px solid #ccc}}
+@media print{.topbar,body>nav,footer,.dact,.crumbs,.dz-jump,.dz-week,.dz-endback{display:none!important}.dz-photo,.dz-end{background:none!important;color:#000}.dz-photo *,.dz-end *{color:#000!important}.dz-step,.dz-card,.dz-ready li,.dz-key{box-shadow:none;border:1px solid #ccc}}
 .dz-tl{scroll-margin-top:100px}
 .dz-tpl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;max-width:980px;margin:0 auto clamp(30px,5vw,48px);background:var(--card);border-radius:30px 30px 30px 10px;padding:18px 22px;box-shadow:var(--shadow-md)}
 .dz-tpic{display:grid;place-items:center;width:56px;height:56px;border-radius:55% 45% 52% 48%/46% 54% 46% 54%;background:#393D35;color:#FAF8F3}
