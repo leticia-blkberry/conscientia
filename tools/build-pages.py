@@ -495,6 +495,8 @@ nav.jump{position:static;z-index:auto;background:none;backdrop-filter:none;-webk
 section.rsec{scroll-margin-top:90px}
 </style>'''
 
+READ_ONLINE = {'La Dieta del Perdón': 'dieta-del-perdon.html'}
+
 def resources():
     es = dict(
         resH='Resources', resSub='Books, music, films and handouts recommended by the network',
@@ -535,7 +537,11 @@ def resources():
             else:
                 h3 = f'<h3>{E(title)}</h3>'
             soon = f'<a class="soon" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="soon">For students, in the portal</span></a>' if c.get('soon') else ''
-            cards += f'<article class="res"><span class="meta">{meta}</span>{h3}{o}<p class="d" data-i18n="{kk}d">{E(den)}</p><div class="tags">{tags}</div>{soon}</article>'
+            read = ''
+            if title in READ_ONLINE:
+                es['readOnline'] = 'Leer en línea'
+                read = f'<a class="soon readon" href="{READ_ONLINE[title]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c3-1 5.5-.6 8 1.2 2.5-1.8 5-2.2 8-1.2V19c-3-1-5.5-.6-8 1.2-2.5-1.8-5-2.2-8-1.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.7V20" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="readOnline">Read online</span></a>'
+            cards += f'<article class="res"><span class="meta">{meta}</span>{h3}{o}<p class="d" data-i18n="{kk}d">{E(den)}</p><div class="tags">{tags}</div>{read}{soon}</article>'
         secs += f'''
 <section class="band rsec" id="{c["id"]}">
   <div class="wrap">
@@ -646,6 +652,108 @@ def accessibility():
     return out.replace('</head>', css + '\n</head>', 1)
 
 open('accesibilidad.html', 'w', encoding='utf-8').write(accessibility())
+
+# ---------- La Dieta del Perdón: public reading page, text kept exactly as written (content/dieta-del-perdon.txt) ----------
+def slugify(s):
+    import unicodedata
+    s = unicodedata.normalize('NFD', s.lower())
+    s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+def dieta():
+    lines = open('content/dieta-del-perdon.txt', encoding='utf-8').read().split('\n')
+    h = ''
+    in_list = in_day = next_aff = False
+    used = set()
+    def uid(s):
+        base = slugify(s)[:40] or 'parte'; i = base; n = 2
+        while i in used: i = f'{base}-{n}'; n += 1
+        used.add(i); return i
+    for l in lines[2:]:
+        if not l.strip():
+            if in_list: h += '</ul>'; in_list = False
+            continue
+        if l.startswith('* '):
+            if not in_list: h += '<ul class="ready">'; in_list = True
+            h += f'<li>{E(l[2:])}</li>'; continue
+        if in_list: h += '</ul>'; in_list = False
+        if next_aff:
+            h += f'<blockquote>{E(l)}</blockquote>'; next_aff = False; continue
+        caps = l == l.upper() and re.search(r'[A-ZÁÉÍÓÚÑ]{3}', l)
+        if caps and ' | ' in l:
+            if in_day: h += '</section>'
+            d, t_ = l.split(' | ', 1)
+            h += f'<section class="day" id="{uid(d)}"><h3><span class="dname">{E(d)}</span><span class="sep" aria-hidden="true"> | </span><span class="dtitle">{E(t_)}</span></h3>'
+            in_day = True; continue
+        if caps:
+            if in_day: h += '</section>'; in_day = False
+            h += f'<h2 id="{uid(l)}">{E(l)}</h2>'; continue
+        if re.match(r'^\d\. ', l):
+            if in_day: h += '</section>'; in_day = False
+            h += f'<h3 class="step" id="{uid(l)}"><span class="n">{l[:2]}</span> {E(l[3:])}</h3>'; continue
+        if re.match(r'^Opción \d\. ', l):
+            h += f'<h4>{E(l)}</h4>'; continue
+        if l == 'Afirmación:':
+            h += f'<p class="aff">{E(l)}</p>'; next_aff = True; continue
+        if l.startswith('Importante:'):
+            h += f'<p class="warn"><strong>Importante:</strong>{E(l[11:])}</p>'; continue
+        h += f'<p>{E(l)}</p>'
+    if in_list: h += '</ul>'
+    if in_day: h += '</section>'
+    h = re.sub(r'<p>([^<]*)</p>$', r'<p class="closing">\1</p>', h)
+    es = {'resH': 'Recursos', 'dLang': 'Texto original en español.', 'dPdf': 'Descargar el PDF (estudiantes, en el portal)',
+          'dPrint': 'Imprimir', 'dBack': 'Volver a Recursos', 'dSkipDays': 'Ir a los 7 días'}
+    body = f"""
+<header class="band hero mhero" id="top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><a href="recursos.html#handouts"><span data-i18n="resH">Resources</span></a><span aria-hidden="true">›</span><span aria-current="page" lang="es">La Dieta del Perdón</span></nav>
+    <div class="top">
+      <h1 lang="es">{E(lines[0])}</h1>
+      <div>
+        <p class="sub" lang="es">{E(lines[1])}</p>
+        <p class="note dlang" data-i18n="dLang">The original text, in Spanish.</p>
+        <div class="dact"><a class="btn" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="dPdf">Download the PDF (students, in the portal)</span></a><button type="button" class="btn ghost" onclick="print()" data-i18n="dPrint">Print</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <article class="wrap dieta" lang="es">{h}</article>
+</section>
+
+<section class="band">
+  <div class="wrap"><a class="btn ghost" href="recursos.html#handouts" data-i18n="dBack">Back to Resources</a></div>
+</section>"""
+    css = """<style>
+.dieta{max-width:760px}
+.dieta p{font-size:18px;line-height:1.7;margin:0 0 12px}
+.dieta h2{font-size:clamp(22px,2.6vw,28px);letter-spacing:.04em;margin:48px 0 16px;padding-top:28px;border-top:1px solid var(--line)}
+.dieta>:first-child{margin-top:0}
+.dieta h3.step{display:flex;align-items:center;gap:12px;font-size:21px;margin:30px 0 10px}
+.dieta h3.step .n{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--moss);color:var(--onmoss);font:600 15px "DM Sans",sans-serif;box-shadow:var(--shadow-sm)}
+.dieta h4{font-size:18px;margin:20px 0 6px;color:var(--ink)}
+.dieta .day{background:var(--card);border-radius:28px;padding:26px clamp(20px,3vw,34px) 14px;margin:0 0 18px;box-shadow:var(--shadow-md)}
+.dieta .day h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:20px;margin:0 0 14px;letter-spacing:.02em}
+.dieta .dname{background:var(--moss);color:var(--onmoss);padding:4px 12px;border-radius:999px;font:600 13px "DM Sans",sans-serif;letter-spacing:.12em}
+.dieta .sep{display:none}
+.dieta .aff{font:600 13px "DM Sans",sans-serif;letter-spacing:.08em;color:var(--soft);margin:6px 0 4px}
+.dieta blockquote{margin:0 0 16px;padding:6px 0 6px 18px;border-left:3px solid #A5AA8C;font:italic 400 20px/1.55 Georgia,"DejaVu Serif",serif;color:var(--ink)}
+.dieta .warn{background:var(--card);border-left:4px solid var(--moss);padding:14px 18px;border-radius:14px;box-shadow:var(--shadow-sm)}
+.dieta ul.ready{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:10px}
+.dieta ul.ready li{position:relative;padding:14px 18px 14px 44px;background:var(--card);border-radius:18px;font-size:18px;box-shadow:var(--shadow-sm)}
+.dieta ul.ready li::before{content:"";position:absolute;left:18px;top:50%;width:10px;height:10px;translate:0 -50%;border-radius:50%;background:#A5AA8C;box-shadow:0 0 0 4px rgb(165 170 140 / .3)}
+.dieta p.closing{font:italic 400 clamp(22px,2.6vw,28px)/1.4 Georgia,"DejaVu Serif",serif;text-align:center;margin:40px 0 0;color:var(--moss)}
+.dlang{margin:14px 0 0}
+.dact{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.dact .btn svg{width:18px;height:18px;margin-right:8px;vertical-align:-3px}
+@media print{.topbar,body>nav,footer,.dact,.crumbs,.band:last-of-type{display:none!important}.dieta .day,.dieta ul.ready li,.dieta .warn{box-shadow:none;border:1px solid #ccc}}
+</style>"""
+    search = 'La Dieta del Perdón: a seven-day forgiveness practice of written affirmations, shared by Conscientia in Spanish, as preparation for a ceremony.'
+    out = page('dieta-del-perdon', ('La Dieta del Perdón', 'La Dieta del Perdón'), 'La Dieta del Perdón: siete días para liberar el pasado, reconciliarte contigo y abrirte al amor.', body, es, search)
+    return out.replace('</head>', css + '\n</head>', 1)
+
+open('dieta-del-perdon.html', 'w', encoding='utf-8').write(dieta())
 print('written accesibilidad')
 
 # ---------- Student portal (the page is public; its content is encrypted, see tools/portal.py) ----------
