@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1797368768">
+<link rel="stylesheet" href="assets/site.css?v=1797371497">
 <style>
 .crumbs{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border:0;font-size:14px;color:var(--soft);margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px}
 .crumbs a{color:var(--soft)}
@@ -53,13 +53,28 @@
 @media(max-width:900px){.mrow{grid-template-columns:minmax(0,1fr);gap:10px}.mrow p{font-size:17px}}
 </style>
 <style>
-.prose{max-width:760px}
-.prose h2{font-size:clamp(24px,3vw,32px);margin:36px 0 12px}
-.prose h2:first-child{margin-top:0}
-.prose p{font-size:18px;line-height:1.65;margin:0 0 14px}
-.alist{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
-.alist li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:17px}
-.alist svg{width:20px;height:20px;margin-top:4px;color:var(--brand)}
+.acommit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center;background:var(--card);border-radius:44px 44px 44px 14px;padding:clamp(24px,4vw,44px);box-shadow:var(--shadow-md)}
+.abadge{width:clamp(130px,16vw,170px);aspect-ratio:1;border-radius:55% 45% 52% 48%/46% 54% 46% 54%;background:#393D35;color:#FAF8F3;display:grid;place-items:center;align-content:center;gap:2px;text-align:center}
+.abadge svg{width:44px;height:44px;margin-bottom:4px}
+.abadge b{font:600 20px/1.1 Outfit,sans-serif}
+.abadge span{font:600 15px/1 "DM Sans",sans-serif;letter-spacing:.12em;color:#C9CDB0}
+.acommit h2,.ado h2,.acard h2{font-size:clamp(24px,3vw,32px);margin:0 0 12px}
+.acommit p.alead{font:500 clamp(18px,1.7vw,21px)/1.55 Outfit,sans-serif;color:var(--ink);margin:0;max-width:62ch}
+.ado{margin:clamp(40px,6vw,64px) 0}
+.atiles{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.atiles li{background:var(--card);border-radius:28px 28px 28px 10px;padding:22px 22px 20px;box-shadow:var(--shadow-md);font-size:16.5px;line-height:1.55;color:var(--ink)}
+.atiles .atico{display:block;width:52px;height:52px;padding:11px;border-radius:50%;background:var(--sage);color:var(--moss);margin-bottom:12px}
+.apair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px}
+.acard{background:var(--sage);border-radius:36px 36px 36px 12px;padding:clamp(24px,3.5vw,36px);box-shadow:var(--shadow-md)}
+.acard p{font-size:17px;line-height:1.65;margin:0 0 12px}
+.acard .amed{display:block;width:56px;height:56px;padding:12px;border-radius:50%;background:var(--card);color:var(--moss);margin-bottom:14px}
+.acard.dark{background:#393D35;color:#F1EEE7}
+.acard.dark h2{color:#FAF8F3}
+.acard.dark .t2{color:#C9CDB0}
+.acard.dark p{color:#F1EEE7}
+.acard.dark p.note{color:#D6D3C9}
+.acard.dark .amed{background:#4F5347;color:#FAF8F3}
+@media(max-width:640px){.acommit{grid-template-columns:minmax(0,1fr);justify-items:start}}
 </style>
 </head>
 <body>
@@ -91,7 +106,17 @@
 </header>
 
 <section class="band">
-  <div class="wrap prose"><h2 data-i18n="aH1">Our commitment</h2><p data-i18n="aP1">Conscientia wants everyone to be able to take part in the network, including people who use screen readers, keyboards, magnification, voice control or other assistive technology. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, the standard used for the Americans with Disabilities Act (ADA) and many other accessibility laws.</p><h2 data-i18n="aH2">What we do</h2><ul class="alist"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 10.2l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aL0">Every page works with a keyboard, with a visible focus outline and a &quot;Skip to content&quot; link.</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 10.2l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aL1">Text and buttons meet the contrast levels of WCAG AA, in light and dark mode.</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 10.2l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aL2">Pages have clear headings, landmarks and labels for screen readers, and announce the language in use (Spanish or English).</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 10.2l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aL3">The site adapts to phones, tablets and zoom up to 400% without scrolling sideways.</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 10.2l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aL4">Touch targets on phones are at least 44 pixels, and animations stop when your device asks for reduced motion.</span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 10.2l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aL5">Illustrations are decorative or have a text description.</span></li></ul><h2 data-i18n="aH3">How we check</h2><p data-i18n="aP3">We test each page with automated tools (axe-core) and by hand: with the keyboard only, at small screen sizes, with larger text spacing and in both languages. Automated tests cannot find every problem, so we also welcome your feedback.</p><h2 data-i18n="aH4">Tell us about a barrier</h2><p data-i18n="aP4">If something on this site is hard to use, or you need information in another format, write to hola@conscientia.example. Tell us the page and what happened, and we will reply within five working days.</p><p class="note" data-i18n="aP5">Last reviewed: December 2026.</p></div>
+  <div class="wrap">
+    <div class="acommit">
+      <div class="abadge" aria-hidden="true"><svg class="" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 16c5 2 10 3 15 3s10-1 15-3M24 19v9l-6 14M24 28l6 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>WCAG 2.2</b><span>AA</span></div>
+      <div><h2 data-i18n="aH1">Our commitment</h2><p class="alead" data-i18n="aP1">Conscientia wants everyone to be able to take part in the network, including people who use screen readers, keyboards, magnification, voice control or other assistive technology. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, the standard used for the Americans with Disabilities Act (ADA) and many other accessibility laws.</p></div>
+    </div>
+    <div class="ado"><h2 data-i18n="aH2">What we do</h2><ul class="atiles"><li><svg class="atico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="5" y="13" width="38" height="23" rx="5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 21h2M19 21h2M26 21h2M33 21h2M12 28h2M17 28h14M34 28h2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aL0">Every page works with a keyboard, with a visible focus outline and a &quot;Skip to content&quot; link.</span></li><li><svg class="atico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 8a16 16 0 0 1 0 32z" fill="currentColor"/></svg><span data-i18n="aL1">Text and buttons meet the contrast levels of WCAG AA, in light and dark mode.</span></li><li><svg class="atico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 11h6M19 11h21M8 24h6M19 24h21M8 37h6M19 37h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aL2">Pages have clear headings, landmarks and labels for screen readers, and announce the language in use (Spanish or English).</span></li><li><svg class="atico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="14" y="5" width="20" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 37h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aL3">The site adapts to phones, tablets and zoom up to 400% without scrolling sideways.</span></li><li><svg class="atico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M20 26V11a3 3 0 0 1 6 0v12l8 2a4 4 0 0 1 3 5l-2 9H20l-6-9a3 3 0 0 1 5-3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aL4">Touch targets on phones are at least 44 pixels, and animations stop when your device asks for reduced motion.</span></li><li><svg class="atico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="9" width="36" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="19" r="3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 35l11-10 8 7 5-4 10 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="aL5">Illustrations are decorative or have a text description.</span></li></ul></div>
+    <div class="apair">
+      <div class="acard"><svg class="amed" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="21" cy="21" r="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 30l11 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 data-i18n="aH3">How we check</h2><p data-i18n="aP3">We test each page with automated tools (axe-core) and by hand: with the keyboard only, at small screen sizes, with larger text spacing and in both languages. Automated tests cannot find every problem, so we also welcome your feedback.</p></div>
+      <div class="acard dark"><svg class="amed" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="5" y="11" width="38" height="27" rx="4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 14l17 13 17-13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 data-i18n="aH4">Tell us about a barrier</h2><p data-i18n="aP4">If something on this site is hard to use, or you need information in another format, write to hola@conscientia.example. Tell us the page and what happened, and we will reply within five working days.</p><p class="note" data-i18n="aP5">Last reviewed: December 2026.</p></div>
+    </div>
+  </div>
 </section>
 </main>
 
@@ -129,17 +154,17 @@
   aTitle: "Accesibilidad",
   aSub: "Un sitio que todas las personas puedan usar",
   aH1: "Nuestro compromiso",
-  aP1: "Conscientia quiere que todas las personas puedan participar en la red, también quienes usan lectores de pantalla, teclado, ampliación, control por voz u otras tecnologías de apoyo. Buscamos cumplir las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2 en el nivel AA, el estándar que se usa para la Ley de Estadounidenses con Discapacidades (ADA) y muchas otras leyes de accesibilidad.",
   aH2: "Qué hacemos",
+  aH3: "Cómo lo comprobamos",
+  aH4: "Avísanos de una barrera",
+  aP1: "Conscientia quiere que todas las personas puedan participar en la red, también quienes usan lectores de pantalla, teclado, ampliación, control por voz u otras tecnologías de apoyo. Buscamos cumplir las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2 en el nivel AA, el estándar que se usa para la Ley de Estadounidenses con Discapacidades (ADA) y muchas otras leyes de accesibilidad.",
   aL0: "Todas las páginas funcionan con teclado, con un contorno de foco visible y un enlace para saltar al contenido.",
   aL1: "Los textos y botones cumplen los niveles de contraste de WCAG AA, en modo claro y oscuro.",
   aL2: "Las páginas tienen encabezados, regiones y etiquetas claras para lectores de pantalla, e indican el idioma en uso (español o inglés).",
   aL3: "El sitio se adapta a teléfonos, tabletas y ampliación de hasta 400 % sin desplazamiento horizontal.",
   aL4: "En teléfonos, las zonas táctiles miden al menos 44 píxeles, y las animaciones se detienen cuando tu dispositivo pide reducir el movimiento.",
   aL5: "Las ilustraciones son decorativas o tienen una descripción en texto.",
-  aH3: "Cómo lo comprobamos",
   aP3: "Revisamos cada página con herramientas automáticas (axe-core) y a mano: solo con teclado, en pantallas pequeñas, con mayor espaciado de texto y en los dos idiomas. Las pruebas automáticas no encuentran todos los problemas, así que también agradecemos tus comentarios.",
-  aH4: "Avísanos de una barrera",
   aP4: "Si algo en este sitio es difícil de usar, o necesitas la información en otro formato, escribe a hola@conscientia.example. Cuéntanos la página y qué ocurrió, y te responderemos en un plazo de cinco días hábiles.",
   aP5: "Última revisión: diciembre de 2026."
 };</script>

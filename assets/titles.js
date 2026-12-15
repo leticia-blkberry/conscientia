@@ -5,7 +5,7 @@
   };
   var SEL = 'main h1, main h2, main h3, main h4, footer h3, .srch h2';
   var SKIP = '.n, .dname, .sr, svg, .srch-x';
-  var PLAIN = '.dz-wn, .dz-jump a';
+  var PLAIN = '.dz-wn, .dz-nl, .dz-jump a';
   function langOf(el) {
     var l = (el.closest('[lang]') || document.documentElement).getAttribute('lang') || 'en';
     return l.slice(0, 2) === 'es' ? 'es' : 'en';

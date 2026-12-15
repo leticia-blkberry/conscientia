@@ -292,3 +292,13 @@ h1 .t2,h2 .t2{color:#6A6E5A}
 .crumbs a{display:inline-flex;align-items:center;min-height:32px}
 .check input{flex:none;width:24px;height:24px;margin:0}
 @media(max-width:1130px){body>nav.open .links{flex-wrap:nowrap;max-height:calc(100dvh - 132px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px}
+.ethics ol{counter-reset:eth}
+.ethics li{position:relative;counter-increment:eth;padding-top:28px}
+.ethics li::after{content:"0" counter(eth);position:absolute;top:22px;right:26px;font:600 30px/1 Outfit,sans-serif;color:#C4C0B4}
+.ethics .eico{display:grid;place-items:center;width:64px;height:64px;margin-bottom:16px;border-radius:55% 45% 52% 48%/46% 54% 46% 54%;background:var(--sage);color:var(--moss)}
+.ethics li:nth-child(even) .eico{background:#393D35;color:#FAF8F3}
+.ethics .eico svg{width:30px;height:30px;margin:0}
+.owarn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:center}
+.owarn .owico{width:64px;height:64px;padding:14px;border-radius:50%;background:#393D35;color:#FAF8F3}
+@media(max-width:600px){.owarn{grid-template-columns:minmax(0,1fr)}}

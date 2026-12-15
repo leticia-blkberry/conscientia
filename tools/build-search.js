@@ -14,6 +14,7 @@ const PORT = 8000 + Math.floor(Math.random() * 900);
 
 function extract() {
   const main = document.querySelector('main') || document.body;
+  document.querySelectorAll('.tl-on .dz-day[hidden]').forEach(d => d.hidden = false);
   const isOverview = /medicinas-ancestrales/.test(location.pathname);
   // the "other medicines" cards on each medicine page repeat the overview, so they are left out there
   const skip = el => el.closest('script,style,svg,template,noscript,[aria-hidden="true"],[hidden],.optlabel,form,dialog') || (!isOverview && el.closest('.mcards'));

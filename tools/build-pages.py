@@ -293,13 +293,65 @@ def crumbs(extra=None):
         out += f'<span aria-current="page">{t("med", "Ancestral medicines")}</span>'
     return out + '</nav>'
 
+MI = {
+ 'origins': '<path d="M6 38l12-18 8 11 5-7 11 14z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="34" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/>',
+ 'honour': '<path d="M24 6c5 6 8 10 8 15a8 8 0 0 1-16 0c0-5 3-9 8-15z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 17c2 3 3 4.5 3 6.5a3 3 0 0 1-6 0c0-2 1-3.5 3-6.5z" fill="currentColor"/><path d="M15 34h18v8H15z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>',
+ 'meaning': '<path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="2" fill="currentColor"/>',
+ 'pulse': '<path d="M4 26h9l4-10 6 20 5-14 3 4h13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ 'shield': '<path d="M24 5l15 6v11c0 10-6.5 17-15 21-8.5-4-15-11-15-21V11z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 15v11M24 31v1" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+ 'pill': '<rect x="8" y="17" width="32" height="14" rx="7" transform="rotate(-35 24 24)" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M19 17l10 14" stroke="currentColor" stroke-width="2.4" transform="rotate(-2 24 24)"/>',
+ 'scale': '<path d="M24 8v32M14 40h20M10 14h28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M10 14l-5 11a5 5 0 0 0 10 0zM38 14l-5 11a5 5 0 0 0 10 0z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
+ 'heart': '<path d="M24 39S8 30 8 19a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 11-16 20-16 20z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>',
+ 'people': '<circle cx="17" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="32" cy="18" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7 38v-3a10 10 0 0 1 20 0v3M27 30a8 8 0 0 1 14 5v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ 'pin': '<path d="M24 43s13-12 13-23a13 13 0 0 0-26 0c0 11 13 23 13 23z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="20" r="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/>',
+ 'leaf': '<path d="M10 38C10 20 22 9 40 8c0 18-11 30-29 30z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 38l18-18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ 'quote': '<path d="M8 30c0-9 4-15 12-18l1 3c-4 2-6 5-6 8h5v11H8zM27 30c0-9 4-15 12-18l1 3c-4 2-6 5-6 8h5v11H27z" fill="currentColor"/>',
+ 'keyboard': '<rect x="5" y="13" width="38" height="23" rx="5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 21h2M19 21h2M26 21h2M33 21h2M12 28h2M17 28h14M34 28h2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+ 'contrast': '<circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 8a16 16 0 0 1 0 32z" fill="currentColor"/>',
+ 'outline': '<path d="M8 11h6M19 11h21M8 24h6M19 24h21M8 37h6M19 37h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+ 'phone': '<rect x="14" y="5" width="20" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 37h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+ 'touch': '<path d="M20 26V11a3 3 0 0 1 6 0v12l8 2a4 4 0 0 1 3 5l-2 9H20l-6-9a3 3 0 0 1 5-3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+ 'image': '<rect x="6" y="9" width="36" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="19" r="3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 35l11-10 8 7 5-4 10 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+ 'search': '<circle cx="21" cy="21" r="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 30l11 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+ 'mail': '<rect x="5" y="11" width="38" height="27" rx="4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 14l17 13 17-13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+ 'access': '<circle cx="24" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 16c5 2 10 3 15 3s10-1 15-3M24 19v9l-6 14M24 28l6 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+ 'tool': '<path d="M29 7a9 9 0 0 0-8 12L7 33a4 4 0 0 0 6 6l14-14a9 9 0 0 0 12-8l-6 3-5-5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+
+}
+CARE_ICONS = ['pulse', 'shield', 'pill', 'scale', 'heart']
+
+def svg48(k, cls=''):
+    return f'<svg class="{cls}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">{MI[k]}</svg>'
+
+def sentences(t):
+    s = re.split(r'(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])', t, maxsplit=1)
+    return (s[0], s[1] if len(s) > 1 else '')
+
 def med_page(m):
     es = {}
     def x(key, pair):
         es[key] = pair[1]
         return E(pair[0])
-    care = ''.join(f'<li>{ICON_DOT}<span data-i18n="c{i}">{E(en)}</span></li>' for i, en in enumerate(m['care'][0]))
-    for i, v in enumerate(m['care'][1]): es[f'c{i}'] = v
+    def two(key, pair):
+        a_en, b_en = sentences(pair[0]); a_es, b_es = sentences(pair[1])
+        es[key + 'A'] = a_es; es[key + 'B'] = b_es
+        return (f'<p class="mlead" data-i18n="{key}A">{E(a_en)}</p>' + (f'<p data-i18n="{key}B">{E(b_en)}</p>' if b_en else ''))
+    sub_en = m['sub'][0].split(' · '); sub_es = m['sub'][1].split(' · ')
+    chips = f'<li>{svg48("leaf")}<span data-i18n="subA">{E(sub_en[0])}</span></li>'
+    es['subA'] = sub_es[0]
+    if len(sub_en) > 1:
+        chips += f'<li>{svg48("pin")}<span data-i18n="subB">{E(" · ".join(sub_en[1:]))}</span></li>'
+        es['subB'] = ' · '.join(sub_es[1:])
+    chips += f'<li>{svg48("people")}<span data-i18n="ppl">{E(m["people"][0])}</span></li>'
+    es['ppl'] = m['people'][1]
+    journey = ''
+    for n, (k, hk) in enumerate([('origins', 'hOrigins'), ('honour', 'hHonour'), ('meaning', 'hMeaning')]):
+        journey += (f'<li class="mstep"><div class="mmed"><span class="mblob" aria-hidden="true"></span>{svg48(k, "mic")}<span class="mnum" aria-hidden="true">0{n + 1}</span></div>'
+                    f'<div class="mtext"><h2 data-i18n="{hk}">{E(COMMON_EN[hk])}</h2>{two(k, m[k])}</div></li>')
+    care = ''
+    for i, en in enumerate(m['care'][0]):
+        es[f'c{i}'] = m['care'][1][i]
+        care += f'<li><span class="cic">{svg48(CARE_ICONS[i % len(CARE_ICONS)])}</span><span data-i18n="c{i}">{E(en)}</span></li>'
     others, more = '', {}
     for o in MEDS:
         if o is m: continue
@@ -312,34 +364,31 @@ def med_page(m):
     <div class="top">
       <h1>{E(m['name'][0])}</h1>
       <div>
-        <p class="sub" data-i18n="sub">{x('sub', m['sub'])}</p>
-        <p data-i18n="intro">{x('intro', m['intro'])}</p>
+        <ul class="mchips">{chips}</ul>
+        {two('intro', m['intro'])}
       </div>
     </div>
   </div>
   <div class="wrap scene med">{sky(len(m['slug'])*31, ART[m['slug']]())}</div>
 </header>
 
-<section class="band">
-  <div class="wrap rows">
-    <div class="mrow"><h2 data-i18n="hOrigins">{E(COMMON_EN['hOrigins'])}</h2><p data-i18n="origins">{x('origins', m['origins'])}</p></div>
-    <div class="mrow"><h2 data-i18n="hHonour">{E(COMMON_EN['hHonour'])}</h2><p data-i18n="honour">{x('honour', m['honour'])}</p></div>
-    <div class="mrow"><h2 data-i18n="hMeaning">{E(COMMON_EN['hMeaning'])}</h2><p data-i18n="meaning">{x('meaning', m['meaning'])}</p></div>
+<section class="band mjourney">
+  <div class="wrap"><ol class="msteps">{journey}</ol></div>
+</section>
+
+<section class="band mcare">
+  <div class="wrap">
+    <div class="mcarehead"><span class="mcareic">{svg48('shield')}</span><div><h2 data-i18n="hCare">{E(COMMON_EN['hCare'])}</h2><p class="intro" data-i18n="careIntro">{E(COMMON_EN['careIntro'])}</p></div></div>
+    <ul class="mcarelist" role="list">{care}</ul>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap mrow">
-    <h2 data-i18n="hCare">{E(COMMON_EN['hCare'])}</h2>
-    <div class="care" role="note"><p class="intro" data-i18n="careIntro">{E(COMMON_EN['careIntro'])}</p><ul>{care}</ul></div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap mrow">
+<section class="mrespect">
+  <div class="wrap">
+    {svg48('quote', 'mq')}
     <h2 data-i18n="hRespect">{E(COMMON_EN['hRespect'])}</h2>
-    <div><p data-i18n="respect">{x('respect', m['respect'])}</p>
-    <div class="endcta"><a class="btn" href="index.html#share" data-i18n="ctaShare">{E(COMMON_EN['ctaShare'])}</a><a class="btn ghost" href="medicinas-ancestrales.html" data-i18n="ctaAll">{E(COMMON_EN['ctaAll'])}</a></div></div>
+    {two('respect', m['respect'])}
+    <div class="endcta"><a class="btn" href="index.html#share" data-i18n="ctaShare">{E(COMMON_EN['ctaShare'])}</a><a class="btn ghost" href="medicinas-ancestrales.html" data-i18n="ctaAll">{E(COMMON_EN['ctaAll'])}</a></div>
   </div>
 </section>
 
@@ -351,9 +400,51 @@ def med_page(m):
   </div>
 </section>'''
     search = (f'A page of the Conscientia website about {m["name"][0]}, {m["short"][0][0].lower()}{m["short"][0][1:]} '
-              'It explains where it comes from, how it is honoured, what it means, care and safety, and respect for its peoples, in English and Spanish. '
-              'White page with a midnight-blue night illustration in a pebble-shaped frame.')
-    return page(m['slug'], m['name'], m['short'][0], body, es, search)
+              'It explains where it comes from, how it is honoured, what it means, care and safety, and respect for its peoples, in English and Spanish.')
+    out = page(m['slug'], m['name'], m['short'][0], body, es, search)
+    return out.replace('</head>', MED_VIS_CSS + '\n</head>', 1)
+
+MED_VIS_CSS = """<style>
+.mchips{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.mchips li{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;border-radius:999px;background:var(--card);box-shadow:var(--shadow-sm);font-size:15px;font-weight:600;line-height:1.35;color:var(--ink)}
+.mchips svg{flex:none;width:28px;height:28px;padding:5px;border-radius:50%;background:var(--moss);color:#FAF8F3}
+.mhero p.mlead,.mlead{font:500 clamp(19px,1.9vw,23px)/1.45 Outfit,sans-serif;color:var(--ink);margin:0 0 10px}
+.mjourney{background:var(--sage)}
+.msteps{list-style:none;margin:0;padding:0;display:grid;gap:clamp(36px,6vw,72px);position:relative}
+.msteps::before{content:"";position:absolute;left:calc(clamp(110px,14vw,170px)/2);top:40px;bottom:40px;border-left:2px dashed #AAA99A}
+.mstep{position:relative;display:grid;grid-template-columns:clamp(110px,14vw,170px) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.mstep:nth-child(even) .mmed{order:0}
+.mmed{position:relative;display:grid;place-items:center;aspect-ratio:1}
+.mblob{position:absolute;inset:0;background:#A5AA8C;border-radius:58% 42% 52% 48% / 46% 56% 44% 54%;box-shadow:var(--shadow-md)}
+.mstep:nth-child(2) .mblob{background:#777B68;border-radius:44% 56% 47% 53% / 55% 43% 57% 45%}
+.mstep:nth-child(3) .mblob{background:#393D35;border-radius:52% 48% 60% 40% / 42% 58% 42% 58%}
+.mic{position:relative;width:46%;height:46%;color:#FAF8F3}
+.mnum{position:absolute;right:-4px;top:-4px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--card);color:var(--ink);font:600 14px "DM Sans",sans-serif;box-shadow:var(--shadow-sm)}
+.mtext{background:var(--card);border-radius:28px;padding:clamp(22px,3vw,36px);box-shadow:var(--shadow-md);max-width:820px}
+.mtext h2{font-size:clamp(26px,3vw,36px);margin:0 0 12px}
+.mtext p{font-size:17px;line-height:1.7;color:var(--soft);margin:0}
+.mtext p.mlead{font:500 clamp(19px,1.8vw,22px)/1.45 Outfit,sans-serif;color:var(--ink);margin-bottom:10px}
+.mcarehead{display:flex;gap:20px;align-items:center;margin-bottom:26px}
+.mcareic{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--moss);color:#FAF8F3;box-shadow:var(--shadow-md)}
+.mcareic svg{width:36px;height:36px}
+.mcarehead h2{margin:0 0 6px}
+.mcarehead .intro{margin:0;font-size:18px;color:var(--soft)}
+.mcarelist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.mcarelist li{display:flex;flex-direction:column;gap:14px;background:var(--card);border-radius:24px;padding:22px;box-shadow:var(--shadow-md);font-size:16.5px;line-height:1.55;border-top:4px solid #A5AA8C}
+.cic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#E9EAE0;color:var(--ink)}
+.cic svg{width:28px;height:28px}
+.mrespect{background:#393D35;color:#E6E2D9;padding:clamp(64px,9vw,110px) max(5vw,16px)}
+.mrespect .wrap{max-width:900px}
+.mrespect .mq{width:56px;height:56px;color:#A5AA8C;margin-bottom:10px}
+.mrespect h2{color:#FAF8F3}
+.mrespect .t2{color:#C9CDB0}
+.mrespect p{font-size:18px;line-height:1.7;color:#E6E2D9;margin:0}
+.mrespect p.mlead{font:italic 400 clamp(22px,2.6vw,30px)/1.45 Georgia,"DejaVu Serif",serif;color:#FAF8F3;margin:6px 0 16px}
+.mrespect .btn{background:#FAF8F3;color:#393D35}
+.mrespect .btn.ghost{background:transparent;color:#FAF8F3;box-shadow:inset 0 0 0 2px rgb(250 248 243 / .85)}
+.mrespect .btn:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px}
+@media(max-width:700px){.mstep{grid-template-columns:minmax(0,1fr);gap:16px}.mmed{width:110px}.msteps::before{display:none}}
+</style>"""
 
 def overview():
     es = {k: v[1] for k, v in OVERVIEW.items() if k != 'title'}
@@ -376,7 +467,7 @@ def overview():
 
 <section class="band">
   <div class="wrap">
-    <div class="care" role="note" style="margin-bottom:clamp(28px,4vw,44px)"><p class="intro"><span data-i18n="warnH">{E(OVERVIEW['warnH'][0])}</span></p><p style="margin:8px 0 0;max-width:none" data-i18n="warnP">{E(OVERVIEW['warnP'][0])}</p></div>
+    <div class="care owarn" role="note" style="margin-bottom:clamp(28px,4vw,44px)">{svg48('shield', 'owico')}<div><p class="intro"><span data-i18n="warnH">{E(OVERVIEW['warnH'][0])}</span></p><p style="margin:8px 0 0;max-width:none" data-i18n="warnP">{E(OVERVIEW['warnP'][0])}</p></div></div>
     <h2 data-i18n="hList">{E(OVERVIEW['hList'][0])}</h2>
     <div class="mcards" style="margin-top:22px">{cards}</div>
     <div class="endcta"><a class="btn" href="index.html#share" data-i18n="ctaShare">{E(COMMON_EN['ctaShare'])}</a><a class="btn ghost" href="index.html#ethics" data-i18n="fEthics">Our ethics</a></div>
@@ -612,22 +703,29 @@ A11Y = [
 
 def accessibility():
     es = {'aTitle': 'Accesibilidad', 'aSub': 'Un sitio que todas las personas puedan usar'}
-    rows = ''
+    groups = []
     for k, en, esv, kind in A11Y:
-        if kind == 'ul':
-            items = ''
-            for n, (a, b_) in enumerate(zip(en, esv)):
-                es[f'{k}{n}'] = b_
-                items += f'<li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 10.2l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="{k}{n}">{E(a)}</span></li>'
-            rows += f'<ul class="alist">{items}</ul>'
-            continue
-        es[k] = esv
         if kind == 'h2':
-            rows += f'<h2 data-i18n="{k}">{E(en)}</h2>'
-        elif kind == 'note':
-            rows += f'<p class="note" data-i18n="{k}">{E(en)}</p>'
+            groups.append({'h': (k, en, esv), 'items': []})
         else:
-            rows += f'<p data-i18n="{k}">{E(en)}</p>'
+            groups[-1]['items'].append((k, en, esv, kind))
+    LI = ['keyboard', 'contrast', 'outline', 'phone', 'touch', 'image']
+    def ptag(k, en, esv, cls=''):
+        es[k] = esv
+        c = f' class="{cls}"' if cls else ''
+        return f'<p{c} data-i18n="{k}">{E(en)}</p>'
+    g1, g2, g3, g4 = groups
+    es[g1['h'][0]] = g1['h'][2]; es[g2['h'][0]] = g2['h'][2]; es[g3['h'][0]] = g3['h'][2]; es[g4['h'][0]] = g4['h'][2]
+    c1 = ''.join(ptag(k, en, esv, 'alead') for k, en, esv, kind in g1['items'])
+    tiles = ''
+    for k, en, esv, kind in g2['items']:
+        for n, (a, b_) in enumerate(zip(en, esv)):
+            es[f'{k}{n}'] = b_
+            tiles += f'<li>{svg48(LI[n % len(LI)], "atico")}<span data-i18n="{k}{n}">{E(a)}</span></li>'
+    c3 = ''.join(ptag(k, en, esv) for k, en, esv, kind in g3['items'])
+    c4 = ''.join(ptag(k, en, esv, 'note' if kind == 'note' else '') for k, en, esv, kind in g4['items'])
+    def h2(g):
+        return f'<h2 data-i18n="{g["h"][0]}">{E(g["h"][1])}</h2>'
     body = f'''
 <header class="band hero mhero" id="top">
   <div class="wrap">
@@ -637,16 +735,41 @@ def accessibility():
 </header>
 
 <section class="band">
-  <div class="wrap prose">{rows}</div>
+  <div class="wrap">
+    <div class="acommit">
+      <div class="abadge" aria-hidden="true">{svg48('access')}<b>WCAG 2.2</b><span>AA</span></div>
+      <div>{h2(g1)}{c1}</div>
+    </div>
+    <div class="ado">{h2(g2)}<ul class="atiles">{tiles}</ul></div>
+    <div class="apair">
+      <div class="acard">{svg48('search', 'amed')}{h2(g3)}{c3}</div>
+      <div class="acard dark">{svg48('mail', 'amed')}{h2(g4)}{c4}</div>
+    </div>
+  </div>
 </section>'''
     css = '''<style>
-.prose{max-width:760px}
-.prose h2{font-size:clamp(24px,3vw,32px);margin:36px 0 12px}
-.prose h2:first-child{margin-top:0}
-.prose p{font-size:18px;line-height:1.65;margin:0 0 14px}
-.alist{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
-.alist li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:17px}
-.alist svg{width:20px;height:20px;margin-top:4px;color:var(--brand)}
+.acommit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center;background:var(--card);border-radius:44px 44px 44px 14px;padding:clamp(24px,4vw,44px);box-shadow:var(--shadow-md)}
+.abadge{width:clamp(130px,16vw,170px);aspect-ratio:1;border-radius:55% 45% 52% 48%/46% 54% 46% 54%;background:#393D35;color:#FAF8F3;display:grid;place-items:center;align-content:center;gap:2px;text-align:center}
+.abadge svg{width:44px;height:44px;margin-bottom:4px}
+.abadge b{font:600 20px/1.1 Outfit,sans-serif}
+.abadge span{font:600 15px/1 "DM Sans",sans-serif;letter-spacing:.12em;color:#C9CDB0}
+.acommit h2,.ado h2,.acard h2{font-size:clamp(24px,3vw,32px);margin:0 0 12px}
+.acommit p.alead{font:500 clamp(18px,1.7vw,21px)/1.55 Outfit,sans-serif;color:var(--ink);margin:0;max-width:62ch}
+.ado{margin:clamp(40px,6vw,64px) 0}
+.atiles{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.atiles li{background:var(--card);border-radius:28px 28px 28px 10px;padding:22px 22px 20px;box-shadow:var(--shadow-md);font-size:16.5px;line-height:1.55;color:var(--ink)}
+.atiles .atico{display:block;width:52px;height:52px;padding:11px;border-radius:50%;background:var(--sage);color:var(--moss);margin-bottom:12px}
+.apair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px}
+.acard{background:var(--sage);border-radius:36px 36px 36px 12px;padding:clamp(24px,3.5vw,36px);box-shadow:var(--shadow-md)}
+.acard p{font-size:17px;line-height:1.65;margin:0 0 12px}
+.acard .amed{display:block;width:56px;height:56px;padding:12px;border-radius:50%;background:var(--card);color:var(--moss);margin-bottom:14px}
+.acard.dark{background:#393D35;color:#F1EEE7}
+.acard.dark h2{color:#FAF8F3}
+.acard.dark .t2{color:#C9CDB0}
+.acard.dark p{color:#F1EEE7}
+.acard.dark p.note{color:#D6D3C9}
+.acard.dark .amed{background:#4F5347;color:#FAF8F3}
+@media(max-width:640px){.acommit{grid-template-columns:minmax(0,1fr);justify-items:start}}
 </style>'''
     search = 'The accessibility statement of the Conscientia website: its WCAG 2.2 AA commitment, what the site does, how it is tested and how to report a barrier, in English and Spanish.'
     out = page('accesibilidad', ('Accessibility', 'Accesibilidad'), 'How the Conscientia website works for everyone, and how to report an accessibility barrier.', body, es, search)
@@ -678,6 +801,34 @@ DI = {
 }
 STEP_ICONS = ['moment', 'write', 'listen', 'grow', 'fire']
 DAY_ICONS = ['history', 'love', 'parents', 'self', 'divine', 'roots', 'thanks']
+
+DZ_JS = r'''<script>
+(function(){
+var tl=document.querySelector('.dz-tl');if(!tl)return;
+var sec=tl.closest('.dz-days'),tabs=[].slice.call(tl.querySelectorAll('.dz-node')),panels=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'))});
+var pn=sec.querySelector('.dz-pn'),prev=pn.querySelector('.dz-prev'),next=pn.querySelector('.dz-next'),cn=pn.querySelector('.dz-cn'),fill=tl.querySelector('.dz-fill'),cur=-1;
+var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+tl.hidden=false;pn.hidden=false;sec.classList.add('tl-on');
+panels.forEach(function(p,i){p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',tabs[i].id);p.tabIndex=0});
+function sel(i,focus){
+if(i<0||i>=tabs.length||i===cur)return;
+var dir=i>cur?1:-1;cur=i;
+tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;t.classList.toggle('done',j<i);panels[j].hidden=!on});
+var p=panels[i];p.classList.remove('dz-in');p.style.setProperty('--dir',dir);void p.offsetWidth;p.classList.add('dz-in');
+fill.style.width=(i/(tabs.length-1)*100)+'%';cn.textContent=i+1;prev.disabled=i===0;next.disabled=i===tabs.length-1;
+if(focus)tabs[i].focus();
+}
+function show(){var r=tl.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)tl.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(i)})});
+tl.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowRight')n=(cur+1)%tabs.length;else if(k==='ArrowLeft')n=(cur-1+tabs.length)%tabs.length;else if(k==='Home')n=0;else if(k==='End')n=tabs.length-1;if(n!==null){e.preventDefault();sel(n,true)}});
+prev.addEventListener('click',function(){sel(cur-1);show();if(prev.disabled)next.focus()});
+next.addEventListener('click',function(){sel(cur+1);show();if(next.disabled)prev.focus()});
+function fromHash(scroll){var id=decodeURIComponent(location.hash.slice(1));for(var i=0;i<panels.length;i++)if(panels[i].id===id){sel(i);if(scroll)tl.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});return true}return false}
+document.querySelectorAll('.dz-week a').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);for(var i=0;i<panels.length;i++)if(panels[i].id===id){e.preventDefault();history.replaceState(null,'','#'+id);sel(i);tl.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});tabs[i].focus({preventScroll:true});return}})});
+window.addEventListener('hashchange',function(){fromHash(true)});
+if(!fromHash(true))sel(0);
+})();
+</script>'''
 
 def dieta():
     lines = [l for l in open('content/dieta-del-perdon.txt', encoding='utf-8').read().split('\n')]
@@ -758,16 +909,25 @@ def dieta():
         dd['id'] = did
         out += f'<li><a href="#{did}"><span class="dz-wic">{ico(DAY_ICONS[i])}</span><span class="dz-wn">{E(dd["name"])}</span></a></li>'
     out += '</ol></nav></div></section>'
-    out += '<section class="band dz-days"><div class="wrap"><ol class="dz-timeline">'
+    out += ('<section class="band dz-days"><div class="wrap"><div class="dz-tpl"><span class="dz-tpic" aria-hidden="true">' + ico('write') + '</span><div><p class="dz-tph" data-i18n="dTplH">Writing template</p>'
+            '<p class="dz-tpp" data-i18n="dTplP">Print it and write your affirmation each day, with lines numbered 1 to 21 and space for your notes.</p></div>'
+            '<a class="btn" href="assets/dieta-del-perdon-plantilla.pdf" download><span data-i18n="dTplB">Download PDF</span> <span aria-hidden="true">↓</span></a></div>')
+    out += '<div class="dz-tl" hidden><div class="dz-rail" role="tablist" aria-label="7" data-i18n-aria="dWeek"><span class="dz-track" aria-hidden="true"><span class="dz-fill"></span></span>'
+    for i, dd in enumerate(days):
+        out += (f'<button type="button" role="tab" class="dz-node" id="tab-{dd["id"]}" aria-controls="{dd["id"]}" aria-selected="false" tabindex="-1">'
+                f'<span class="dz-nic" aria-hidden="true">{ico(DAY_ICONS[i])}</span><span class="dz-nn">{i+1}</span><span class="dz-nl">{E(dd["name"])}</span></button>')
+    out += '</div></div><div class="dz-timeline">'
     for i, dd in enumerate(days):
         items = dd['items']
         assert items[0] == 'Afirmación:'
         aff, paras = items[1], items[2:]
-        out += (f'<li class="dz-day" id="{dd["id"]}"><span class="dz-dot" aria-hidden="true">{ico(DAY_ICONS[i])}</span><div class="dz-card">'
+        out += (f'<div class="dz-day" id="{dd["id"]}" data-n="{i+1}"><span class="dz-dot" aria-hidden="true">{ico(DAY_ICONS[i])}</span><div class="dz-card">'
                 f'<h3><span class="dname">{E(dd["name"])}</span><span class="sep" aria-hidden="true"> | </span><span class="dtitle">{E(dd["title"])}</span></h3>'
                 f'<div class="dz-aff"><p class="aff">Afirmación:</p><blockquote>{E(aff)}</blockquote></div>'
-                f'<div class="dz-notes">{"".join(P(x) for x in paras)}</div></div></li>')
-    out += '</ol></div></section>'
+                f'<div class="dz-notes">{"".join(P(x) for x in paras)}</div></div></div>')
+    out += ('</div><div class="dz-pn" hidden><button type="button" class="btn ghost dz-prev"><span aria-hidden="true">←</span> <span data-i18n="dPrev">Previous day</span></button>'
+            '<p class="dz-count" aria-live="polite"><b class="dz-cn">1</b> / 7</p>'
+            '<button type="button" class="btn dz-next"><span data-i18n="dNext">Next day</span> <span aria-hidden="true">→</span></button></div></div></section>')
 
     prep_id = uid(s_prep['h'])
     it = s_prep['items']
@@ -783,7 +943,7 @@ def dieta():
             f'{"".join(P(x) for x in it[:-1])}<p class="closing">{E(it[-1])}</p></div></section>')
 
     es = {'resH': 'Recursos', 'dLang': 'Texto original en español.', 'dPdf': 'Descargar el PDF (estudiantes, en el portal)',
-          'dPrint': 'Imprimir', 'dBack': 'Volver a Recursos', 'dWeek': 'Los 7 días', 'dJump': 'En esta página'}
+          'dPrint': 'Imprimir', 'dBack': 'Volver a Recursos', 'dWeek': 'Los 7 días', 'dJump': 'En esta página', 'dPrev': 'Día anterior', 'dNext': 'Día siguiente', 'dTpl': 'Descargar la plantilla para escribir (PDF)', 'dTplH': 'Plantilla para escribir', 'dTplP': 'Imprímela y escribe tu afirmación cada día, con líneas numeradas del 1 al 21 y espacio para tus notas.', 'dTplB': 'Descargar PDF'}
     jump = ''.join(f'<a href="#{i}">{E(h)}</a>' for i, h in [(how_id, s_how['h']), (days_id, s_days['h']), (prep_id, s_prep['h']), (end_id, s_end['h'])])
     body = f"""
 <header class="band hero mhero dz-hero" id="top">
@@ -794,7 +954,7 @@ def dieta():
       <div>
         <p class="sub" lang="es">{E(lines[1])}</p>
         <p class="note dlang" data-i18n="dLang">The original text, in Spanish.</p>
-        <div class="dact"><a class="btn" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="dPdf">Download the PDF (students, in the portal)</span></a><button type="button" class="btn ghost" onclick="print()" data-i18n="dPrint">Print</button></div>
+        <div class="dact"><a class="btn" href="assets/dieta-del-perdon-plantilla.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="dTpl">Download the writing template (PDF)</span></a><a class="btn ghost" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="dPdf">Download the PDF (students, in the portal)</span></a><button type="button" class="btn ghost" onclick="print()" data-i18n="dPrint">Print</button></div>
       </div>
     </div>
     <nav class="jump dz-jump" aria-label="On this page" data-i18n-aria="dJump" lang="es">{jump}</nav>
@@ -832,8 +992,8 @@ def dieta():
 .dz-ritual{border-left:3px solid #A5AA8C;padding-left:18px;margin:16px 0}
 .dz-ritual p{font-style:italic}
 .dz-warn{display:block;background:#393D35;color:#FAF8F3!important;border-radius:18px;padding:14px 18px!important;font-size:16px!important}
-.dz-photo{position:relative;isolation:isolate;color:#FAF8F3;padding:clamp(70px,10vw,130px) max(5vw,16px) clamp(40px,6vw,64px);background:#2B2E27 url(assets/video/forest.jpg) center/cover}
-.dz-photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(38 41 34 / .62),rgb(33 36 30 / .9))}
+.dz-photo{position:relative;isolation:isolate;color:#FAF8F3;padding:clamp(70px,10vw,130px) max(5vw,16px) clamp(40px,6vw,64px);background:#2B2E27 url(assets/img/dieta-week.jpg) center 70%/cover}
+.dz-photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(30 36 32 / .55),rgb(27 31 27 / .88))}
 .dz-photo h2{color:#FAF8F3}
 .dz-photo .t2{color:#C9CDB0}
 .dz-photo p{font-size:20px!important;color:#F1EEE7;max-width:60ch}
@@ -876,9 +1036,44 @@ def dieta():
 @media(max-width:900px){.dz-introw,.dz-prepw{grid-template-columns:minmax(0,1fr)}.dz-steps{grid-template-columns:minmax(0,1fr)}.dz-week ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.dz-opts,.dz-ready{grid-template-columns:minmax(0,1fr)}.dz-week ol{grid-template-columns:repeat(2,minmax(0,1fr))}.dz-day{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:18px}.dz-dot,.dz-timeline::before{display:none}.dz-card{padding:20px 18px 8px;border-radius:24px}.dz-aff{padding:14px 16px;border-radius:18px}.dz-aff blockquote{font-size:18.5px}.dz-step{padding:22px 18px 10px}.dz-key{grid-template-columns:minmax(0,1fr)}.dz-ic{width:48px;height:48px}.dz-ic svg{width:24px;height:24px}}
 @media print{.topbar,body>nav,footer,.dact,.crumbs,.dz-jump,.dz-week,.band:last-of-type{display:none!important}.dz-photo,.dz-end{background:none!important;color:#000}.dz-photo *,.dz-end *{color:#000!important}.dz-step,.dz-card,.dz-ready li,.dz-key{box-shadow:none;border:1px solid #ccc}}
+.dz-tl{scroll-margin-top:100px}
+.dz-tpl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;max-width:980px;margin:0 auto clamp(30px,5vw,48px);background:var(--card);border-radius:30px 30px 30px 10px;padding:18px 22px;box-shadow:var(--shadow-md)}
+.dz-tpic{display:grid;place-items:center;width:56px;height:56px;border-radius:55% 45% 52% 48%/46% 54% 46% 54%;background:#393D35;color:#FAF8F3}
+.dz-tpic svg{width:26px;height:26px}
+.dz-tph{margin:0;font:600 19px/1.3 Outfit,sans-serif;color:var(--ink)}
+.dz-tpp{margin:2px 0 0;font-size:15.5px!important;color:var(--soft)}
+@media(max-width:640px){.dz-tpl{grid-template-columns:auto minmax(0,1fr)}.dz-tpl .btn{grid-column:1/-1;justify-self:start}}
+.dz-tl[hidden],.dz-pn[hidden],.tl-on .dz-day[hidden]{display:none}
+.dz-rail{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-width:980px;margin:0 auto clamp(24px,4vw,40px)}
+.dz-track{position:absolute;left:calc(100% / 14);right:calc(100% / 14);top:31px;height:4px;border-radius:4px;background:#C4C0B4}
+.dz-fill{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#A5AA8C,#393D35);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.dz-node{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px;padding:0 2px 6px;background:none;border:0;border-radius:18px;cursor:pointer;color:var(--soft);font:600 14.5px "DM Sans",sans-serif}
+.dz-nic{display:grid;place-items:center;width:64px;height:64px;border-radius:55% 45% 52% 48%/46% 54% 46% 54%;background:var(--card);border:2px solid #C4C0B4;color:var(--moss);box-shadow:var(--shadow-md);transition:transform .45s cubic-bezier(.2,.7,.2,1),background-color .45s,color .45s,border-color .45s}
+.dz-nic svg{width:28px;height:28px}
+.dz-nn{position:absolute;top:-6px;left:calc(50% + 14px);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#FAF8F3;border:1px solid #A5AA8C;color:var(--ink);font:600 12px/1 Outfit,sans-serif}
+.dz-node:hover .dz-nic{transform:translateY(-3px)}
+.dz-node.done .dz-nic{background:#E6E2D9;border-color:#A5AA8C}
+.dz-node[aria-selected=true]{color:var(--ink)}
+.dz-node[aria-selected=true] .dz-nic{background:#393D35;border-color:#393D35;color:#FAF8F3;transform:scale(1.12)}
+.dz-node[aria-selected=true] .dz-nn{background:#393D35;border-color:#FAF8F3;color:#FAF8F3}
+.dz-node[aria-selected=true] .dz-nl{text-decoration:underline 2px;text-underline-offset:6px}
+.dz-node:focus-visible{outline:3px solid #393D35;outline-offset:4px}
+.tl-on .dz-timeline::before,.tl-on .dz-dot{display:none}
+.tl-on .dz-day{grid-template-columns:minmax(0,1fr);margin:0;scroll-margin-top:110px}
+.tl-on .dz-day:focus-visible{outline:3px solid #393D35;outline-offset:6px;border-radius:28px}
+.tl-on .dz-card{padding-top:clamp(24px,3vw,32px)}
+.dz-pn{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:880px;margin:22px auto 0}
+.dz-count{margin:0;font:500 16px Outfit,sans-serif;color:var(--soft)}
+.dz-cn{font-size:22px;color:var(--ink)}
+.dz-pn .btn:disabled{opacity:.45;cursor:default;box-shadow:none;transform:none}
+@media(prefers-reduced-motion:no-preference){.dz-in{animation:dzIn .6s cubic-bezier(.2,.7,.2,1)}@keyframes dzIn{from{opacity:0;transform:translateX(calc(var(--dir,1) * 34px))}}}
+@media(max-width:700px){.dz-nic{width:44px;height:44px}.dz-nic svg{width:21px;height:21px}.dz-track{top:21px}.dz-nn{width:20px;height:20px;font-size:11px;left:calc(50% + 8px);top:-7px}.dz-nl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.dz-node{padding-bottom:0}.dz-node[aria-selected=true] .dz-nic{transform:scale(1.08)}}
+@media(max-width:420px){.dz-nic{width:40px;height:40px}.dz-track{top:19px}.dz-pn .btn{padding-left:16px;padding-right:16px}.dz-pn [data-i18n]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.dz-pn .btn{min-width:52px;justify-content:center}}
+@media print{.dz-tl,.dz-pn{display:none!important}.tl-on .dz-day[hidden]{display:block!important}}
 </style>"""
     search = 'La Dieta del Perdón: a seven-day forgiveness practice of written affirmations, shared by Conscientia in Spanish, as preparation for a ceremony.'
     out_html = page('dieta-del-perdon', ('La Dieta del Perdón', 'La Dieta del Perdón'), 'La Dieta del Perdón: siete días para liberar el pasado, reconciliarte contigo y abrirte al amor.', body, es, search)
+    out_html = out_html.replace('</body>', DZ_JS + '\n</body>', 1)
     return out_html.replace('</head>', css + '\n</head>', 1)
 
 
