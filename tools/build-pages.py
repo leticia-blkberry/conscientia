@@ -509,7 +509,7 @@ RES_CATS = [
    'Una académica maorí sobre cómo la investigación ha tratado a los pueblos indígenas, y cómo trabajar con las comunidades en sus propios términos.',
    ['Ethics'], ['Ética']),
  ]),
- dict(id='music', name=('Music', 'Música'), icon='music', items=[
+ dict(id='music', name=('Medicine Music', 'Música Medicina'), icon='music', items=[
   ('Lila Downs', None, 'Singer, Mexico', None,
    'A singer from Oaxaca who sings in Spanish, English and Indigenous languages such as Mixtec and Zapotec.',
    'Cantante de Oaxaca que canta en español, inglés y lenguas indígenas como el mixteco y el zapoteco.',
@@ -548,6 +548,10 @@ RES_CATS = [
    'Seven days of written affirmations to let go of the past and open to love, as preparation for your ceremony.',
    'Siete días de afirmaciones escritas para liberar el pasado y abrirte al amor, como preparación para tu ceremonia.',
    ['Ceremony', 'Forgiveness'], ['Ceremonia', 'Perdón']),
+  ('Physical, mental and spiritual preparation', 'Preparación física, mental y espiritual', 'Conscientia · in Spanish', None,
+   'An information guide on Niños Santos (psilocybin mushrooms): food, rest, emotional and spiritual preparation, safety and integration.',
+   'Guía informativa sobre los Niños Santos (hongos con psilocibina): alimentación, descanso, preparación emocional y espiritual, seguridad e integración.',
+   ['Niños Santos', 'Safety'], ['Niños Santos', 'Seguridad']),
   ('Caring for ancestral knowledge', 'Cuidar el conocimiento ancestral', 'Conscientia', None,
    'Our six agreements on one page: consent, attribution, reciprocity, not for sale, elders lead, care for each other.',
    'Nuestros seis acuerdos en una página: consentimiento, atribución, reciprocidad, no está en venta, guían los mayores, cuidarnos mutuamente.',
@@ -571,7 +575,46 @@ RES_ICONS = {
  'doc': '<path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="1.8"/>',
 }
 
+RES_JS = r'''<script>
+(function(){
+var f=document.querySelector('.rfilter');if(!f)return;
+var jump=document.querySelector('nav.jump'),secs=[].slice.call(document.querySelectorAll('.rsec')),empty=document.querySelector('.fempty'),num=f.querySelector('.fnum');
+var cat='all',med='all';
+f.hidden=false;if(jump)jump.hidden=true;
+function apply(){
+var total=0;
+secs.forEach(function(s){
+var n=0;
+[].forEach.call(s.querySelectorAll('.res'),function(r){var ok=med==='all'||r.getAttribute('data-med')===med;r.hidden=!ok;if(ok)n++});
+var show=(cat==='all'||s.getAttribute('data-cat')===cat)&&n>0;s.hidden=!show;if(show)total+=n;
+});
+num.textContent=total;empty.hidden=total>0;
+f.querySelectorAll('[data-cat]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-cat')===cat?'true':'false')});
+f.querySelectorAll('[data-med]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-med')===med?'true':'false')});
+}
+f.addEventListener('click',function(e){var b=e.target.closest('.fchip');if(!b)return;if(b.hasAttribute('data-cat'))cat=b.getAttribute('data-cat');else med=b.getAttribute('data-med');apply()});
+empty.querySelector('.fclear').addEventListener('click',function(){cat='all';med='all';apply();f.querySelector('[data-cat="all"]').focus()});
+var h=location.hash.slice(1);if(h&&secs.some(function(s){return s.id===h}))cat=h;
+apply();
+})();
+</script>'''
+
 RES_CSS = '''<style>
+.rfilter{margin-top:28px;background:var(--card);border-radius:30px 30px 30px 10px;padding:20px 22px;box-shadow:var(--shadow-md);display:grid;gap:16px}
+.rfilter[hidden],.fempty[hidden],.rsec[hidden],.res[hidden],nav.jump[hidden]{display:none}
+.rfilter p.flabel{margin:0 0 8px;font:600 13px "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "DM Sans",sans-serif;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+.fchip svg{width:18px;height:18px}
+.fchip:hover{border-color:var(--moss)}
+.fchip[aria-pressed=true]{background:#393D35;border-color:#393D35;color:#FAF8F3}
+.fchip:focus-visible{outline:3px solid #393D35;outline-offset:3px}
+.fcount{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--sage);color:var(--ink);font-size:12.5px;font-weight:700}
+.fchip[aria-pressed=true] .fcount{background:#FAF8F3;color:#393D35}
+.rfilter p.fstatus{margin:0;font-size:15px;color:var(--soft)}
+.fstatus b{color:var(--ink)}
+.fempty-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--sage);border-radius:28px;padding:22px 26px}
+.fempty-in p{margin:0;font-size:18px}
 nav.jump{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border:0}
 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
@@ -595,17 +638,18 @@ section.rsec{scroll-margin-top:90px}
 </style>'''
 
 READ_ONLINE = {'La Dieta del Perdón': 'dieta-del-perdon.html'}
+MED_OF = {'The Cosmic Serpent': 'ayahuasca', 'María Sabina: Her Life and Chants': 'ninos-santos', 'Physical, mental and spiritual preparation': 'ninos-santos'}
 LISTEN = {'La Buena Plática': 'https://open.spotify.com/show/048nMXlfLoBewmcckhDoFn'}
 
 def resources():
     es = dict(
-        resH='Resources', resSub='Books, music, podcasts, films and handouts recommended by the network',
+        resH='Resources', resSub='Books, medicine music, podcasts, films and handouts recommended by the network',
         resIntro='Una selección para seguir aprendiendo sobre el conocimiento ancestral, con respeto por los pueblos que lo guardan. Cada recomendación viene de la red y se revisa antes de añadirla.',
         resJump='Ir a una sección', soon='Para estudiantes, en el portal', suggestH='¿Conoces algo que deberíamos compartir?',
         suggestP='Recomienda un libro, una canción, una película o un material, sobre todo si viene de un pueblo indígena o lo cuenta en su propia voz.',
         suggestBtn='Recomienda un recurso',
         resNote='Las recomendaciones de esta primera versión son un punto de partida y la red las revisará.')
-    es['resH'] = 'Recursos'; es['resSub'] = 'Libros, música, pódcasts, películas y material descargable recomendados por la red'
+    es['resH'] = 'Recursos'; es['resSub'] = 'Libros, música medicina, pódcasts, películas y material descargable recomendados por la red'
     jump = ''
     secs = ''
     for c in RES_CATS:
@@ -646,14 +690,29 @@ def resources():
                 es['newTab'] = '(se abre en una pestaña nueva)'
                 read = (f'<a class="soon readon listen" href="{LISTEN[title]}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 9.5c3-1 6.5-.7 9 .8M8 12.6c2.5-.7 5.3-.4 7.4.8M8.6 15.4c2-.5 4-.3 5.7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
                         f'<span data-i18n="listenSp">Listen on Spotify</span><span class="sr" data-i18n="newTab">(opens in a new tab)</span></a>')
-            cards += f'<article class="res"><span class="meta">{meta}</span>{h3}{o}<p class="d" data-i18n="{kk}d">{E(den)}</p><div class="tags">{tags}</div>{read}{soon}</article>'
+            med_attr = f' data-med="{MED_OF[title]}"' if title in MED_OF else ''
+            cards += f'<article class="res"{med_attr}><span class="meta">{meta}</span>{h3}{o}<p class="d" data-i18n="{kk}d">{E(den)}</p><div class="tags">{tags}</div>{read}{soon}</article>'
         secs += f'''
-<section class="band rsec" id="{c["id"]}">
+<section class="band rsec" id="{c["id"]}" data-cat="{c["id"]}">
   <div class="wrap">
     <div class="rhead"><span class="ic">{ic}</span><h2 data-i18n="{k}">{E(c["name"][0])}</h2></div>
     <div class="rgrid">{cards}</div>
   </div>
 </section>'''
+    es.update(fCat='Categoría', fMed='Tipo de medicina', fAll='Todo', fAllMed='Todas', fEmpty='Todavía no hay recursos para esta selección.', fClear='Ver todo', fShow='Mostrando', fRes='recursos')
+    catb = f'<button type="button" class="fchip" data-cat="all" aria-pressed="true"><span data-i18n="fAll">All</span></button>'
+    for c in RES_CATS:
+        ic = f'<svg viewBox="0 0 24 24" aria-hidden="true">{RES_ICONS[c["icon"]]}</svg>'
+        catb += f'<button type="button" class="fchip" data-cat="{c["id"]}" aria-pressed="false">{ic}<span data-i18n="cat_{c["id"]}">{E(c["name"][0])}</span></button>'
+    medb = f'<button type="button" class="fchip" data-med="all" aria-pressed="true"><span data-i18n="fAllMed">All</span></button>'
+    for m in MEDS:
+        n_m = sum(1 for c in RES_CATS for it in c['items'] if MED_OF.get(it[0]) == m['slug'])
+        medb += f'<button type="button" class="fchip" data-med="{m["slug"]}" aria-pressed="false"><span>{E(m["name"][0])}</span><span class="fcount" aria-hidden="true">{n_m}</span></button>'
+    rfilter = f'''<div class="rfilter" hidden>
+      <div class="fgroup" role="group" aria-labelledby="fCatL"><p class="flabel" id="fCatL" data-i18n="fCat">Category</p><div class="fchips">{catb}</div></div>
+      <div class="fgroup" role="group" aria-labelledby="fMedL"><p class="flabel" id="fMedL" data-i18n="fMed">Type of medicine</p><div class="fchips">{medb}</div></div>
+      <p class="fstatus" aria-live="polite"><span data-i18n="fShow">Showing</span> <b class="fnum"></b> <span data-i18n="fRes">resources</span></p>
+    </div>'''
     body = f'''
 <header class="band hero mhero" id="top">
   <div class="wrap">
@@ -661,14 +720,16 @@ def resources():
     <div class="top">
       <h1 data-i18n="resH">Resources</h1>
       <div>
-        <p class="sub" data-i18n="resSub">Books, music, podcasts, films and handouts recommended by the network</p>
+        <p class="sub" data-i18n="resSub">Books, medicine music, podcasts, films and handouts recommended by the network</p>
         <p data-i18n="resIntro">A selection to keep learning about ancestral knowledge, with respect for the peoples who keep it. Every recommendation comes from the network and is reviewed before it is added.</p>
       </div>
     </div>
     <nav class="jump" aria-label="Sections" data-i18n-aria="resJump">{jump}</nav>
+    {rfilter}
   </div>
 </header>
 {secs}
+<section class="band fempty" hidden><div class="wrap"><div class="fempty-in"><p data-i18n="fEmpty">There are no resources for this selection yet.</p><button type="button" class="btn ghost fclear" data-i18n="fClear">Show all</button></div></div></section>
 
 <section class="band">
   <div class="wrap mrow">
@@ -680,7 +741,8 @@ def resources():
 </section>'''
     search = ('The resources page of the Conscientia website: recommended books, music, films and handouts about ancestral knowledge, in sections with cards, in English and Spanish. '
               'White page with midnight-blue accents.')
-    out = page('resources', ('Resources', 'Recursos'), 'Books, music, podcasts, films and handouts recommended by the Conscientia network.', body, es, search)
+    out = page('resources', ('Resources', 'Recursos'), 'Books, medicine music, podcasts, films and handouts recommended by the Conscientia network.', body, es, search)
+    out = out.replace('</body>', RES_JS + '\n</body>', 1)
     return out.replace('</head>', RES_CSS + '\n</head>', 1)
 
 open('recursos.html', 'w', encoding='utf-8').write(resources())
