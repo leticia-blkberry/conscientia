@@ -553,8 +553,8 @@ RES_CATS = [
    'Guía informativa sobre los Niños Santos (hongos con psilocibina): alimentación, descanso, preparación emocional y espiritual, seguridad e integración.',
    ['Niños Santos', 'Safety'], ['Niños Santos', 'Seguridad']),
   ('Caring for ancestral knowledge', 'Cuidar el conocimiento ancestral', 'Conscientia', None,
-   'Our six agreements on one page: consent, attribution, reciprocity, not for sale, elders lead, care for each other.',
-   'Nuestros seis acuerdos en una página: consentimiento, atribución, reciprocidad, no está en venta, guían los mayores, cuidarnos mutuamente.',
+   'Our six agreements on one page: consent, attribution, reciprocity, honest exchange, elders lead, care for each other.',
+   'Nuestros seis acuerdos en una página: consentimiento, atribución, reciprocidad, intercambio honesto, guían los mayores, cuidarnos mutuamente.',
    ['Ethics'], ['Ética']),
   ('Preparing for an online circle', 'Prepararte para un círculo en línea', 'Conscientia', None,
    'What to expect, how to take part, and how to care for what is shared in the circle.',
@@ -645,7 +645,7 @@ def resources():
     es = dict(
         resH='Resources', resSub='Books, medicine music, podcasts, films and handouts recommended by the network',
         resIntro='Una selección para seguir aprendiendo sobre el conocimiento ancestral, con respeto por los pueblos que lo guardan. Cada recomendación viene de la red y se revisa antes de añadirla.',
-        resJump='Ir a una sección', soon='Para estudiantes, en el portal', suggestH='¿Conoces algo que deberíamos compartir?',
+        resJump='Ir a una sección', soon='Para estudiantes, en La Maloka', suggestH='¿Conoces algo que deberíamos compartir?',
         suggestP='Recomienda un libro, una canción, una película o un material, sobre todo si viene de un pueblo indígena o lo cuenta en su propia voz.',
         suggestBtn='Recomienda un recurso',
         resNote='Las recomendaciones de esta primera versión son un punto de partida y la red las revisará.')
@@ -680,7 +680,7 @@ def resources():
                 o = ''
             else:
                 h3 = f'<h3>{E(title)}</h3>'
-            soon = f'<a class="soon" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="soon">For students, in the portal</span></a>' if c.get('soon') else ''
+            soon = f'<a class="soon" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="soon">For students, in La Maloka</span></a>' if c.get('soon') else ''
             read = ''
             if title in READ_ONLINE:
                 es['readOnline'] = 'Leer en línea'
@@ -852,6 +852,115 @@ def accessibility():
 
 open('accesibilidad.html', 'w', encoding='utf-8').write(accessibility())
 
+# ---------- Practices page ----------
+PS = 'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"'
+PI = {
+ 'hands': f'<path d="M14 30c-3-3-5-7-5-11a5 5 0 0 1 9-3M34 30c3-3 5-7 5-11a5 5 0 0 0-9-3" {PS}/><path d="M24 14v4M24 24v.5M18 38c2-3 4-4 6-4s4 1 6 4" {PS}/><circle cx="24" cy="21" r="3" {PS}/>',
+ 'sound': f'<path d="M8 20v8M14 14v20M20 9v30M26 16v16M32 12v24M38 19v10" {PS}/>',
+ 'chakra': f'<circle cx="24" cy="8" r="3" {PS}/><circle cx="24" cy="17" r="3" {PS}/><circle cx="24" cy="26" r="3" {PS}/><circle cx="24" cy="35" r="3" {PS}/><path d="M24 11v3M24 20v3M24 29v3M14 42c3-3 6-4 10-4s7 1 10 4" {PS}/>',
+ 'energy': f'<path d="M26 5L12 27h11l-3 16 16-23H25z" {PS}/>',
+ 'lotus': f'<path d="M24 38c-6-4-9-10-9-16 4 1 7 4 9 8 2-4 5-7 9-8 0 6-3 12-9 16z" {PS}/><path d="M24 30c-2-6-2-13 0-20 2 7 2 14 0 20zM6 30c5-2 10-1 13 3M42 30c-5-2-10-1-13 3" {PS}/>',
+ 'present': f'<circle cx="24" cy="24" r="16" {PS}/><circle cx="24" cy="24" r="8" {PS}/><circle cx="24" cy="24" r="1.5" fill="currentColor"/>',
+ 'breath': f'<path d="M6 18h22a5 5 0 1 0-5-5M6 26h30a5 5 0 1 1-5 5M6 34h14" {PS}/>',
+ 'candle': f'<path d="M24 6c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z" {PS}/><rect x="18" y="22" width="12" height="20" rx="2" {PS}/>',
+ 'spiral': f'<path d="M24 24a3 3 0 1 1 3 3 6 6 0 1 1 6-6 9 9 0 1 1-9-9 12 12 0 1 1-12 12" {PS}/>',
+ 'eye': f'<path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z" {PS}/><circle cx="24" cy="24" r="6" {PS}/>',
+ 'root': f'<path d="M24 6v18M24 24c-6 0-10 4-12 10M24 24c6 0 10 4 12 10M24 24v18M16 40l-4 2M32 40l4 2" {PS}/><path d="M18 12c2-3 4-4 6-4s4 1 6 4" {PS}/>',
+}
+PRACTICES = [
+ dict(id='holistica', icon='energy', name=('Holistic & Energy Practices', 'Prácticas Holísticas y Energéticas'),
+      desc=('Practices focused on holistic well-being, energy and the mind-body connection.', 'Prácticas centradas en el bienestar holístico, la energía y la conexión mente-cuerpo.'),
+      items=[('hands', ('Reiki', 'Reiki'), ('Japanese energy healing practice', 'Práctica japonesa de sanación energética')),
+             ('sound', ('Sound healing', 'Sanación con sonido'), ('Vibrational and sound-based practices', 'Prácticas vibracionales y basadas en el sonido')),
+             ('chakra', ('Chakra practices', 'Prácticas de chakras'), ("Working with the body's energy centres", 'Trabajo con los centros de energía del cuerpo')),
+             ('energy', ('Energy work', 'Trabajo energético'), ("Practices that tend the body's subtle energy", 'Prácticas que cuidan la energía sutil del cuerpo'))]),
+ dict(id='conciencia', icon='eye', name=('Spirituality & Consciousness', 'Espiritualidad y Conciencia'),
+      desc=('Practices and philosophies exploring consciousness, self-awareness and spirituality.', 'Prácticas y filosofías que exploran la conciencia, el autoconocimiento y la espiritualidad.'),
+      items=[('lotus', ('Meditation', 'Meditación'), ('Consciousness and inner exploration', 'Conciencia y exploración interior')),
+             ('present', ('Mindfulness', 'Atención plena'), ('Present-moment awareness in daily life', 'Presencia en el momento, en la vida diaria')),
+             ('breath', ('Breathwork', 'Respiración consciente'), ('Conscious breathing to calm and awaken', 'Respirar con conciencia para calmar y despertar')),
+             ('candle', ('Contemplative practices', 'Prácticas contemplativas'), ('Silence, reflection and prayer', 'Silencio, reflexión y oración'))]),
+]
+
+def practicas():
+    es = {'pTitle': 'Prácticas', 'pSub': 'Prácticas holísticas, energéticas y de conciencia para el bienestar y la evolución espiritual',
+          'pIntro': 'Caminos para cuidar el cuerpo, la energía y la mente, que acompañan el conocimiento ancestral de la red.',
+          'pJump': 'Ir a una sección', 'pTradH': 'Sanación Tradicional', 'pTradP': 'Tradiciones de sanación indígenas y ancestrales',
+          'pTradL': 'Ver Medicinas Ancestrales', 'pNote': 'Esta página es una introducción. Cada práctica se ofrecerá con guías de la red.'}
+    jump, secs = '', ''
+    for c in PRACTICES:
+        ic = f'<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">{PI[c["icon"]]}</svg>'
+        es[c['id'] + 'H'] = c['name'][1]; es[c['id'] + 'D'] = c['desc'][1]
+        jump += f'<a href="#{c["id"]}">{ic}<span data-i18n="{c["id"]}H">{E(c["name"][0])}</span></a>'
+        cards = ''
+        for n, (ik, nm, ds) in enumerate(c['items']):
+            k = f'{c["id"]}{n}'
+            es[k + 'h'] = nm[1]; es[k + 'd'] = ds[1]
+            cards += (f'<li class="pr-card"><span class="pr-ic">{"<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\">" + PI[ik] + "</svg>"}</span>'
+                      f'<h3 data-i18n="{k}h">{E(nm[0])}</h3><p data-i18n="{k}d">{E(ds[0])}</p></li>')
+        secs += f'''
+<section class="band pr-sec" id="{c["id"]}">
+  <div class="wrap">
+    <div class="pr-head"><span class="pr-big">{ic}</span><div><h2 data-i18n="{c["id"]}H">{E(c["name"][0])}</h2><p data-i18n="{c["id"]}D">{E(c["desc"][0])}</p></div></div>
+    <ul class="pr-grid">{cards}</ul>
+  </div>
+</section>'''
+    root = f'<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">{PI["root"]}</svg>'
+    body = f'''
+<header class="band hero mhero" id="top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="pTitle">Practices</span></nav>
+    <div class="top">
+      <h1 data-i18n="pTitle">Practices</h1>
+      <div>
+        <p class="sub" data-i18n="pSub">Holistic, energy and consciousness practices for well-being and spiritual evolution</p>
+        <p data-i18n="pIntro">Ways of caring for body, energy and mind that walk alongside the ancestral knowledge of the network.</p>
+      </div>
+    </div>
+    <nav class="jump pr-jump" aria-label="Sections" data-i18n-aria="pJump">{jump}</nav>
+  </div>
+</header>
+{secs}
+<section class="band">
+  <div class="wrap">
+    <a class="pr-trad" href="medicinas-ancestrales.html"><span class="pr-big">{root}</span><span class="pr-tt"><span class="pr-th" data-i18n="pTradH">Traditional Healing</span><span class="pr-tp" data-i18n="pTradP">Indigenous and ancestral healing traditions</span></span><span class="pr-go"><span data-i18n="pTradL">See Ancestral medicines</span> <span aria-hidden="true">→</span></span></a>
+    <p class="note" style="margin-top:22px" data-i18n="pNote">This page is an introduction. Each practice will be offered with guides from the network.</p>
+  </div>
+</section>'''
+    css = """<style>
+nav.pr-jump{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border:0}
+.pr-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pr-jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;box-shadow:var(--shadow-sm)}
+.pr-jump svg{width:20px;height:20px}
+.pr-sec{scroll-margin-top:90px}
+.pr-sec:nth-of-type(even){background:var(--sage)}
+.pr-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:center;margin-bottom:clamp(24px,4vw,36px)}
+.pr-big{display:grid;place-items:center;width:clamp(64px,8vw,84px);aspect-ratio:1;border-radius:55% 45% 52% 48%/46% 54% 46% 54%;background:#393D35;color:#FAF8F3;flex:none}
+.pr-big svg{width:50%;height:50%}
+.pr-head h2{margin:0 0 6px}
+.pr-head p{margin:0;font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:60ch}
+.pr-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.pr-card{background:var(--card);border-radius:32px 32px 32px 10px;padding:26px 22px 22px;box-shadow:var(--shadow-md)}
+.pr-ic{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--sage);color:var(--moss);margin-bottom:16px}
+.pr-sec:nth-of-type(even) .pr-ic{background:#E9EAE0}
+.pr-ic svg{width:30px;height:30px}
+.pr-card h3{font-size:21px;margin:0 0 6px}
+.pr-card p{margin:0;font-size:16px;color:var(--soft)}
+.pr-trad{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:#393D35;color:#FAF8F3;border-radius:36px 36px 36px 12px;padding:clamp(20px,3vw,30px);text-decoration:none;box-shadow:var(--shadow-md)}
+.pr-trad .pr-big{background:#4F5347}
+.pr-th{display:block;font:600 clamp(21px,2.4vw,26px)/1.2 Outfit,sans-serif;color:#FAF8F3}
+.pr-tp{display:block;margin-top:4px;color:#E6E2D9;font-size:16.5px}
+.pr-go{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;background:#FAF8F3;color:#393D35;font-weight:600;font-size:15px;white-space:nowrap}
+.pr-trad:hover .pr-go{background:#E6E2D9}
+.pr-trad:focus-visible{outline:3px solid #393D35;outline-offset:4px}
+@media(max-width:640px){.pr-trad{grid-template-columns:auto minmax(0,1fr)}.pr-go{grid-column:1/-1;justify-self:start}.pr-head{grid-template-columns:minmax(0,1fr)}}
+</style>"""
+    search = 'The practices page of the Conscientia website: holistic and energy practices (Reiki, sound healing, chakra practices, energy work) and spirituality and consciousness practices (meditation, mindfulness, breathwork, contemplative practices), in English and Spanish.'
+    out = page('practicas', ('Practices', 'Prácticas'), 'Holistic, energy and consciousness practices shared by the Conscientia network: Reiki, sound healing, meditation, breathwork and more.', body, es, search)
+    return out.replace('</head>', css + '\n</head>', 1)
+
+open('practicas.html', 'w', encoding='utf-8').write(practicas())
+
 # ---------- La Dieta del Perdón: public reading page, text kept exactly as written (content/dieta-del-perdon.txt) ----------
 def slugify(s):
     import unicodedata
@@ -907,6 +1016,20 @@ if(!fromHash(true))sel(0);
 
 def dieta():
     lines = [l for l in open('content/dieta-del-perdon.txt', encoding='utf-8').read().split('\n')]
+    en_lines = open('content/dieta-del-perdon.en.txt', encoding='utf-8').read().split('\n')
+    assert len(en_lines) == len(lines)
+    TR = {}
+    for a_, b_ in zip(lines, en_lines):
+        TR.setdefault(a_.strip(), b_.strip())
+    dzes = {}
+    def K(es_text, en_text=None):
+        k = f'dz{len(dzes)}'
+        dzes[k] = es_text
+        return k, (en_text if en_text is not None else TR[es_text.strip()])
+    def T(tag, es_text, cls='', en_text=None, extra=''):
+        k, en = K(es_text, en_text)
+        c = f' class="{cls}"' if cls else ''
+        return f'<{tag}{c}{extra} data-i18n="{k}">{E(en)}</{tag}>'
     is_caps = lambda l: l == l.upper() and re.search(r'[A-ZÁÉÍÓÚÑ]{3}', l)
     ico = lambda k, cls='': f'<svg class="{cls}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">{DI[k]}</svg>'
     body_lines = [l for l in lines[2:]]
@@ -924,21 +1047,21 @@ def dieta():
         base = slugify(s)[:40] or 'parte'; i = base; n = 2
         while i in used: i = f'{base}-{n}'; n += 1
         used.add(i); return i
-    P = lambda l, cls='': f'<p class="{cls}">{E(l)}</p>' if cls else f'<p>{E(l)}</p>'
+    P = lambda l, cls='': T('p', l, cls)
 
     s_how, s_days, s_prep, s_end = sections
     out = ''
 
     out += '<section class="band dz-intro"><div class="wrap dz-introw">'
-    out += f'<p class="dz-lead">{E(intro[0])}</p><div class="dz-introc">'
+    out += T('p', intro[0], 'dz-lead') + '<div class="dz-introc">'
     for l in intro[1:-1]:
         out += P(l)
-    out += f'</div><figure class="dz-key"><span class="dz-keyic">{ico("seed")}</span><p>{E(intro[-1])}</p></figure>'
+    out += f'</div><figure class="dz-key"><span class="dz-keyic">{ico("seed")}</span>{T("p", intro[-1])}</figure>'
     out += '</div></section>'
 
     how_id = uid(s_how['h'])
     it = s_how['items']
-    out += f'<section class="band dz-how"><div class="wrap"><h2 id="{how_id}">{E(s_how["h"])}</h2><p class="dz-sub">{E(it[0])}</p><ol class="dz-steps">'
+    out += f'<section class="band dz-how"><div class="wrap">{T("h2", s_how["h"], extra=f' id="{how_id}"')}{T("p", it[0], "dz-sub")}<ol class="dz-steps">'
     steps, st = [], None
     for l in it[1:]:
         if re.match(r'^\d\. ', l):
@@ -955,17 +1078,20 @@ def dieta():
             imp = next(x for x in items if x.startswith('Importante:'))
             body += ''.join(P(x) for x in items[:o1])
             body += '<div class="dz-opts">'
-            body += f'<div class="dz-opt"><h4>{E(items[o1])}</h4>{P(items[o1 + 1])}</div>'
-            body += f'<div class="dz-opt"><h4>{E(items[o2])}</h4>{P(items[o2 + 1])}</div></div>'
+            body += f'<div class="dz-opt">{T("h4", items[o1])}{P(items[o1 + 1])}</div>'
+            body += f'<div class="dz-opt">{T("h4", items[o2])}{P(items[o2 + 1])}</div></div>'
             rest = [x for x in items[o2 + 2:] if x != imp]
             body += f'<div class="dz-ritual">{"".join(P(x) for x in rest)}</div>'
-            body += f'<p class="dz-warn"><strong>Importante:</strong>{E(imp[11:])}</p>'
+            imp_en = TR[imp.strip()]
+            ki, _ = K('Importante:', imp_en.split(':', 1)[0] + ':')
+            kr, _ = K(imp[11:], imp_en.split(':', 1)[1])
+            body += f'<p class="dz-warn"><strong data-i18n="{ki}">{E(imp_en.split(":", 1)[0])}:</strong><span data-i18n="{kr}">{E(imp_en.split(":", 1)[1])}</span></p>'
         else:
             first, more = s_['items'][0], s_['items'][1:]
             body += P(first, 'dz-first') + ''.join(P(x) for x in more)
         num, title = s_['h'][:2], s_['h'][3:]
         out += (f'<li class="dz-step{" dz-step-wide" if last else ""}" id="{uid(s_["h"])}"><div class="dz-stephead">'
-                f'<span class="dz-ic">{ico(STEP_ICONS[i])}</span><h3><span class="n">{num}</span> {E(title)}</h3></div>{body}</li>')
+                f'<span class="dz-ic">{ico(STEP_ICONS[i])}</span><h3><span class="n">{num}</span> {T("span", title, "st", TR[s_["h"].strip()][3:])}</h3></div>{body}</li>')
     out += '</ol></div></section>'
 
     days_id = uid(s_days['h'])
@@ -974,31 +1100,32 @@ def dieta():
     for l in it[1:]:
         if ' | ' in l and is_caps(l):
             name, title = l.split(' | ', 1)
-            d = {'name': name, 'title': title, 'items': []}; days.append(d)
+            en_name, en_title = TR[l.strip()].split(' | ', 1)
+            d = {'name': name, 'title': title, 'en_name': en_name, 'en_title': en_title, 'items': []}; days.append(d)
         else:
             d['items'].append(l)
-    out += (f'<section class="dz-photo" aria-labelledby="{days_id}"><div class="wrap"><h2 id="{days_id}">{E(s_days["h"])}</h2>'
-            f'<p>{E(it[0])}</p><nav class="dz-week" aria-label="7" data-i18n-aria="dWeek"><ol>')
+    out += (f'<section class="dz-photo" aria-labelledby="{days_id}"><div class="wrap">{T("h2", s_days["h"], extra=f' id="{days_id}"')}'
+            f'{T("p", it[0])}<nav class="dz-week" aria-label="7" data-i18n-aria="dWeek"><ol>')
     for i, dd in enumerate(days):
         did = uid(dd['name'])
         dd['id'] = did
-        out += f'<li><a href="#{did}"><span class="dz-wic">{ico(DAY_ICONS[i])}</span><span class="dz-wn">{E(dd["name"])}</span></a></li>'
+        out += f'<li><a href="#{did}"><span class="dz-wic">{ico(DAY_ICONS[i])}</span>{T("span", dd["name"], "dz-wn", dd["en_name"])}</a></li>'
     out += '</ol></nav></div></section>'
     out += ('<section class="band dz-days"><div class="wrap"><div class="dz-tpl"><span class="dz-tpic" aria-hidden="true">' + ico('write') + '</span><div><p class="dz-tph" data-i18n="dTplH">Writing template</p>'
             '<p class="dz-tpp" data-i18n="dTplP">Print it and write your affirmation each day, with lines numbered 1 to 21 and space for your notes.</p></div>'
-            '<a class="btn" href="assets/dieta-del-perdon-plantilla.pdf" download><span data-i18n="dTplB">Download PDF</span> <span aria-hidden="true">↓</span></a></div>')
+            '<a class="btn" href="portal.html#handouts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="dTplB">In La Maloka</span></a></div>')
     out += '<div class="dz-tl" hidden><div class="dz-rail" role="tablist" aria-label="7" data-i18n-aria="dWeek"><span class="dz-track" aria-hidden="true"><span class="dz-fill"></span></span>'
     for i, dd in enumerate(days):
         out += (f'<button type="button" role="tab" class="dz-node" id="tab-{dd["id"]}" aria-controls="{dd["id"]}" aria-selected="false" tabindex="-1">'
-                f'<span class="dz-nic" aria-hidden="true">{ico(DAY_ICONS[i])}</span><span class="dz-nn">{i+1}</span><span class="dz-nl">{E(dd["name"])}</span></button>')
+                f'<span class="dz-nic" aria-hidden="true">{ico(DAY_ICONS[i])}</span><span class="dz-nn">{i+1}</span>{T("span", dd["name"], "dz-nl", dd["en_name"])}</button>')
     out += '</div></div><div class="dz-timeline">'
     for i, dd in enumerate(days):
         items = dd['items']
         assert items[0] == 'Afirmación:'
         aff, paras = items[1], items[2:]
         out += (f'<div class="dz-day" id="{dd["id"]}" data-n="{i+1}"><span class="dz-dot" aria-hidden="true">{ico(DAY_ICONS[i])}</span><div class="dz-card">'
-                f'<h3><span class="dname">{E(dd["name"])}</span><span class="sep" aria-hidden="true"> | </span><span class="dtitle">{E(dd["title"])}</span></h3>'
-                f'<div class="dz-aff"><p class="aff">Afirmación:</p><blockquote>{E(aff)}</blockquote></div>'
+                f'<h3>{T("span", dd["name"], "dname", dd["en_name"])}<span class="sep" aria-hidden="true"> | </span>{T("span", dd["title"], "dtitle", dd["en_title"])}</h3>'
+                f'<div class="dz-aff">{T("p", "Afirmación:", "aff")}{T("blockquote", aff)}</div>'
                 f'<div class="dz-notes">{"".join(P(x) for x in paras)}</div></div></div>')
     out += ('</div><div class="dz-pn" hidden><button type="button" class="btn ghost dz-prev"><span aria-hidden="true">←</span> <span data-i18n="dPrev">Previous day</span></button>'
             '<p class="dz-count" aria-live="polite"><b class="dz-cn">1</b> / 7</p>'
@@ -1008,34 +1135,33 @@ def dieta():
     it = s_prep['items']
     paras = [x for x in it if not x.startswith('* ')]
     ready = [x[2:] for x in it if x.startswith('* ')]
-    out += f'<section class="band dz-prep"><div class="wrap"><h2 id="{prep_id}">{E(s_prep["h"])}</h2><div class="dz-prepw"><div>{"".join(P(x) for x in paras)}<figure class="dz-prepimg"><img src="assets/img/dieta-prep.jpg" alt="" width="720" height="900" loading="lazy" decoding="async"></figure></div><ul class="dz-ready">'
-    out += ''.join(f'<li><span aria-hidden="true">{ico("seed")}</span>{E(x)}</li>' for x in ready)
+    out += f'<section class="band dz-prep"><div class="wrap">{T("h2", s_prep["h"], extra=f' id="{prep_id}"')}<div class="dz-prepw"><div>{"".join(P(x) for x in paras)}<figure class="dz-prepimg"><img src="assets/img/dieta-prep.jpg?v=2" alt="" width="720" height="900" loading="lazy" decoding="async"></figure></div><ul class="dz-ready">'
+    out += ''.join(f'<li><span aria-hidden="true">{ico("seed")}</span>{T("span", x, en_text=TR["* " + x][2:])}</li>' for x in ready)
     out += '</ul></div></div></section>'
 
     end_id = uid(s_end['h'])
     it = s_end['items']
-    out += (f'<section class="dz-end" aria-labelledby="{end_id}"><div class="wrap"><svg class="dz-emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg><h2 id="{end_id}">{E(s_end["h"])}</h2>'
-            f'{"".join(P(x) for x in it[:-1])}<p class="closing">{E(it[-1])}</p></div></section>')
+    out += (f'<section class="dz-end" aria-labelledby="{end_id}"><div class="wrap"><svg class="dz-emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>{T("h2", s_end["h"], extra=f' id="{end_id}"')}'
+            f'{"".join(P(x) for x in it[:-1])}{T("p", it[-1], "closing")}</div></section>')
 
-    es = {'resH': 'Recursos', 'dLang': 'Texto original en español.', 'dPdf': 'Descargar el PDF (estudiantes, en el portal)',
-          'dBack': 'Volver a Recursos', 'dWeek': 'Los 7 días', 'dJump': 'En esta página', 'dPrev': 'Día anterior', 'dNext': 'Día siguiente', 'dTpl': 'Descargar la plantilla para escribir (PDF)', 'dTplH': 'Plantilla para escribir', 'dTplP': 'Imprímela y escribe tu afirmación cada día, con líneas numeradas del 1 al 21 y espacio para tus notas.', 'dTplB': 'Descargar PDF'}
-    jump = ''.join(f'<a href="#{i}">{E(h)}</a>' for i, h in [(how_id, s_how['h']), (days_id, s_days['h']), (prep_id, s_prep['h']), (end_id, s_end['h'])])
+    es = {'resH': 'Recursos', 'dLang': 'Texto original en español.', 'dSub': lines[1], 
+          'dBack': 'Volver a Recursos', 'dWeek': 'Los 7 días', 'dJump': 'En esta página', 'dPrev': 'Día anterior', 'dNext': 'Día siguiente', 'dTpl': 'Descargar la plantilla para escribir (en La Maloka)', 'dTplH': 'Plantilla para escribir', 'dTplP': 'Imprímela y escribe tu afirmación cada día, con líneas numeradas del 1 al 21 y espacio para tus notas.', 'dTplB': 'En La Maloka'}
+    es.update(dzes)
+    jump = ''.join(T('a', h, extra=f' href="#{i}"') for i, h in [(how_id, s_how['h']), (days_id, s_days['h']), (prep_id, s_prep['h']), (end_id, s_end['h'])])
+    es.update(dzes)
     body = f"""
-<header class="band hero mhero dz-hero" id="top">
-  <div class="wrap">
+<header class="fhero dz-fhero" id="top" aria-labelledby="dzH">
+  <svg class="emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>
+  <div class="in">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><a href="recursos.html#handouts"><span data-i18n="resH">Resources</span></a><span aria-hidden="true">›</span><span aria-current="page" lang="es">La Dieta del Perdón</span></nav>
-    <div class="top">
-      <h1 lang="es">{E(lines[0])}</h1>
-      <div>
-        <p class="sub" lang="es">{E(lines[1])}</p>
-        <p class="note dlang" data-i18n="dLang">The original text, in Spanish.</p>
-        <div class="dact"><a class="btn" href="assets/dieta-del-perdon-plantilla.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="dTpl">Download the writing template (PDF)</span></a><a class="btn ghost" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="dPdf">Download the PDF (students, in the portal)</span></a></div>
-      </div>
-    </div>
-    <nav class="jump dz-jump" aria-label="On this page" data-i18n-aria="dJump" lang="es">{jump}</nav>
+    <h1 id="dzH" lang="es">{E(lines[0])}</h1>
+    <p class="lede" data-i18n="dSub">{E(en_lines[1])}</p>
+    <p class="dlang" data-i18n="dLang">English translation. The original text is in Spanish.</p>
+    <div class="dact"><a class="btn" href="portal.html#handouts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="dTpl">Download the writing template (in La Maloka)</span></a></div>
   </div>
 </header>
-<div class="dieta" lang="es">{out}</div>
+<div class="dz-jumpbar"><div class="wrap"><nav class="jump dz-jump" aria-label="On this page" data-i18n-aria="dJump">{jump}</nav></div></div>
+<div class="dieta">{out}</div>
 <div class="dz-endback"><a class="btn" href="recursos.html#handouts"><span aria-hidden="true">←</span> <span data-i18n="dBack">Back to Resources</span></a></div>"""
     css = """<style>
 .dieta p{font-size:18px;line-height:1.7;margin:0 0 12px}
@@ -1093,7 +1219,8 @@ def dieta():
 .dz-prepw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 56px;align-items:start}
 .dz-ready{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .dz-ready li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:20px;padding:16px 16px;font-size:16.5px;line-height:1.45;box-shadow:var(--shadow-sm)}
-.dz-ready li span{flex:none;color:#6A6E5A}
+.dz-ready li>span:first-child{flex:none;color:#6A6E5A}
+.dz-ready li>span+span{flex:1;min-width:0}
 .dz-ready li svg{width:22px;height:22px}
 .dz-end{background:#393D35;color:#E6E2D9;text-align:center;padding:clamp(64px,9vw,120px) max(5vw,16px)}
 .dz-end .wrap{max-width:760px}
@@ -1108,6 +1235,15 @@ def dieta():
 .dz-end p.closing{font:italic 400 clamp(26px,3.4vw,38px)/1.35 Georgia,"DejaVu Serif",serif;color:#FAF8F3;margin:34px 0 0}
 .dz-emb{width:72px;height:72px;color:#C9CDB0;margin:0 auto 18px;display:block}
 .dlang{margin:14px 0 0}
+.dz-fhero{min-height:min(48vh,448px);background-image:url(assets/video/forest.jpg)}
+.dz-fhero .in{padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(30px,4vw,48px)}
+.dz-fhero h1{margin-bottom:12px}
+.dz-fhero .crumbs{margin-bottom:18px}
+.dz-fhero .crumbs,.dz-fhero .crumbs a,.dz-fhero .crumbs span{color:#F1EEE7}
+.dz-fhero .dlang{color:#E6E2D9;font-size:15px}
+.dz-fhero .dact .btn.ghost{background:transparent;color:#FAF8F3;box-shadow:inset 0 0 0 2px rgb(250 248 243 / .85);border-color:transparent}
+.dz-jumpbar{padding:22px max(5vw,16px) 4px}
+.dz-jumpbar .dz-jump{margin-top:0}
 .dact{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .dact .btn svg{width:18px;height:18px;margin-right:8px;vertical-align:-3px}
 .dz-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
@@ -1116,6 +1252,7 @@ def dieta():
 @media(max-width:900px){.dz-prepimg{max-width:340px;margin:20px auto 0}.dz-introw,.dz-prepw{grid-template-columns:minmax(0,1fr)}.dz-steps{grid-template-columns:minmax(0,1fr)}.dz-week ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.dz-opts,.dz-ready{grid-template-columns:minmax(0,1fr)}.dz-week ol{grid-template-columns:repeat(2,minmax(0,1fr))}.dz-day{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:18px}.dz-dot,.dz-timeline::before{display:none}.dz-card{padding:20px 18px 8px;border-radius:24px}.dz-aff{padding:14px 16px;border-radius:18px}.dz-aff blockquote{font-size:18.5px}.dz-step{padding:22px 18px 10px}.dz-key{grid-template-columns:minmax(0,1fr)}.dz-ic{width:48px;height:48px}.dz-ic svg{width:24px;height:24px}}
 @media print{.topbar,body>nav,footer,.dact,.crumbs,.dz-jump,.dz-week,.dz-endback{display:none!important}.dz-photo,.dz-end{background:none!important;color:#000}.dz-photo *,.dz-end *{color:#000!important}.dz-step,.dz-card,.dz-ready li,.dz-key{box-shadow:none;border:1px solid #ccc}}
+.dz-days{overflow-x:clip}
 .dz-tl{scroll-margin-top:100px}
 .dz-tpl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;max-width:980px;margin:0 auto clamp(30px,5vw,48px);background:var(--card);border-radius:30px 30px 30px 10px;padding:18px 22px;box-shadow:var(--shadow-md)}
 .dz-tpic{display:grid;place-items:center;width:56px;height:56px;border-radius:55% 45% 52% 48%/46% 54% 46% 54%;background:#393D35;color:#FAF8F3}
@@ -1203,19 +1340,19 @@ PORTAL_CSS = '''<style>
 </style>'''
 
 def portal():
-    es = dict(pTitle='Portal de estudiantes', pSub='Materiales del curso, material descargable, círculos y anuncios',
+    es = dict(pTitle='La Maloka', pSub='Materiales del curso, material descargable, círculos y anuncios',
               pIntro='Este espacio es solo para estudiantes inscritos. Entra con la contraseña que te dio tu guía.',
               lockH='Entrar', pwL='Contraseña', showPw='Mostrar contraseña', keep='Mantener la sesión en este dispositivo',
-              pwBtn='Entrar al portal', noPw='¿No tienes la contraseña? Pídela a tu guía o escribe a hola@conscientia.example.',
+              pwBtn='Entrar a La Maloka', noPw='¿No tienes la contraseña? Pídela a tu guía o escribe a hola@conscientia.example.',
               keepNote='No marques esta opción en una computadora compartida.',
-              signedIn='Sesión iniciada como estudiante.', signOut='Cerrar sesión', pJump='Secciones del portal',
+              signedIn='Sesión iniciada como estudiante.', signOut='Cerrar sesión', pJump='Secciones de La Maloka',
               jAnn='Anuncios', jCirc='Círculos', jCourse='Curso', jHand='Material descargable')
     body = f'''
 <header class="band hero mhero" id="top">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="pTitle">Student portal</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="pTitle">La Maloka</span></nav>
     <div class="top">
-      <h1 data-i18n="pTitle">Student portal</h1>
+      <h1 data-i18n="pTitle">La Maloka</h1>
       <div><p class="sub" data-i18n="pSub">Course materials, handouts, circles and announcements</p>
       <p data-i18n="pIntro">This space is for enrolled students only. Sign in with the password your guide gave you.</p></div>
     </div>
@@ -1233,7 +1370,7 @@ def portal():
         <label class="check"><input type="checkbox" id="keep" aria-describedby="keepNote"><span data-i18n="keep">Keep me signed in on this device</span></label>
         <p class="note" id="keepNote" style="margin:-8px 0 0" data-i18n="keepNote">Leave this unchecked on a shared computer.</p>
         <p id="lockMsg" role="status" aria-live="polite"></p>
-        <div><button class="btn" type="submit" id="pwBtn" data-i18n="pwBtn">Enter the portal</button></div>
+        <div><button class="btn" type="submit" id="pwBtn" data-i18n="pwBtn">Enter La Maloka</button></div>
       </form>
       <p class="note" style="margin:18px 0 0" data-i18n="noPw">Don’t have the password? Ask your guide or write to hola@conscientia.example.</p>
     </div>
@@ -1243,15 +1380,15 @@ def portal():
 <div id="portal" hidden>
   <section class="band" aria-labelledby="portalTitle">
     <div class="wrap">
-      <h2 id="portalTitle" tabindex="-1" class="sr" data-i18n="pTitle">Student portal</h2>
+      <h2 id="portalTitle" tabindex="-1" class="sr" data-i18n="pTitle">La Maloka</h2>
       <div class="pbar"><p class="who" data-i18n="signedIn">You are signed in as a student.</p><button type="button" class="btn ghost small" id="signOut" data-i18n="signOut">Sign out</button></div>
       <nav class="jump" aria-label="Portal sections" data-i18n-aria="pJump"><a href="#announcements" data-i18n="jAnn">Announcements</a><a href="#circles" data-i18n="jCirc">Circles</a><a href="#course" data-i18n="jCourse">Course</a><a href="#handouts" data-i18n="jHand">Handouts</a></nav>
     </div>
   </section>
   <div id="portalBody"></div>
 </div>'''
-    search = ('The password-protected student portal of the Conscientia website: a sign-in card, and after signing in, announcements, a circle schedule with call links, course modules and downloadable handouts, in English and Spanish.')
-    out = page('portal', ('Student portal', 'Portal de estudiantes'), 'The Conscientia student portal, for enrolled students.', body, es, search)
+    search = ('La Maloka, the password-protected student space of the Conscientia website: a sign-in card, and after signing in, announcements, a circle schedule with call links, course modules and downloadable handouts, in English and Spanish.')
+    out = page('portal', ('La Maloka', 'La Maloka'), 'La Maloka, the Conscientia space for enrolled students.', body, es, search)
     jump_css = RES_CSS  # same section buttons as the Resources page
     out = out.replace('</head>', jump_css + '\n' + PORTAL_CSS + '\n</head>', 1)
     return out.replace('<script src="assets/nav.js"></script>', '<script src="assets/nav.js"></script>\n<script src="assets/portal.js"></script>', 1)

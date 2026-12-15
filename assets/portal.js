@@ -96,7 +96,7 @@
       show(payload);
       $('portalTitle').focus();
     } catch (err) {
-      say(t('The portal could not be loaded. Check your connection and try again.', 'No se pudo cargar el portal. Revisa tu conexión e inténtalo de nuevo.'), true);
+      say(t('La Maloka could not be loaded. Check your connection and try again.', 'No se pudo cargar La Maloka. Revisa tu conexión e inténtalo de nuevo.'), true);
     } finally {
       btn.disabled = false;
       $('lockForm').removeAttribute('aria-busy');
@@ -168,7 +168,7 @@
     }
   })();
   if (!window.crypto || !crypto.subtle) {
-    say(t('This browser cannot open the portal. Please use an up-to-date browser.', 'Este navegador no puede abrir el portal. Usa un navegador actualizado.'), true);
+    say(t('This browser cannot open La Maloka. Please use an up-to-date browser.', 'Este navegador no puede abrir La Maloka. Usa un navegador actualizado.'), true);
     $('pwBtn').disabled = true;
   }
 }

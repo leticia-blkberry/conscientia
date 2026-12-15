@@ -39,9 +39,13 @@
   });
   const mq = matchMedia('(min-width:1131px)');
   if (mq.addEventListener) mq.addEventListener('change', () => setMenu(false));
-  const here = location.pathname.split('/').pop() || 'index.html';
+  const norm = s => {
+    s = (s || '').replace(/\.html$/, '');
+    return s === '' || s === 'index' || s === './' ? './' : s;
+  };
+  const here = norm(location.pathname.split('/').pop());
   for (const a of document.querySelectorAll('#navlinks a, .topbar a[href]')) {
-    if (a.getAttribute('href') !== here) continue;
+    if (norm(a.getAttribute('href')) !== here) continue;
     a.setAttribute('aria-current', 'page');
     const dd = a.closest('.dd');
     if (dd) btnOf(dd).classList.add('current');
@@ -75,11 +79,11 @@
     }).observe(top);
   }
   const OLD = {
-    medicinas: 'medicinas-ancestrales.html',
-    'medicinas-ninos-santos': 'ninos-santos.html',
-    'medicinas-ayahuasca': 'ayahuasca.html',
-    'medicinas-rape': 'rape.html',
-    'medicinas-kambo': 'kambo.html'
+    medicinas: 'medicinas-ancestrales',
+    'medicinas-ninos-santos': 'ninos-santos',
+    'medicinas-ayahuasca': 'ayahuasca',
+    'medicinas-rape': 'rape',
+    'medicinas-kambo': 'kambo'
   };
   const h = location.hash.slice(1);
   if (h in OLD) location.replace(OLD[h]);

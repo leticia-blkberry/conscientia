@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1797372979">
+<link rel="stylesheet" href="assets/site.css?v=1797376855">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -27,7 +27,7 @@
 <header class="topbar">
   <div class="wrap">
     <button type="button" class="tsearch" id="searchBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span data-i18n="srch">Search</span></button>
-    <div class="tright"><a class="tmail" href="mailto:hola@conscientia.example">hola@conscientia.example</a><a class="tportal" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="long" data-i18n="navPortal">Student portal</span><span class="short">Portal</span></a><div class="lang" role="group" aria-label="Language / Idioma" id="lang"><button type="button" data-l="es" lang="es" aria-label="ES, Español" aria-pressed="false">ES</button><button type="button" data-l="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button></div></div>
+    <div class="tright"><a class="tmail" href="mailto:hola@conscientia.example">hola@conscientia.example</a><a class="tportal" href="portal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="long" data-i18n="navPortal">La Maloka</span><span class="short">La Maloka</span></a><div class="lang" role="group" aria-label="Language / Idioma" id="lang"><button type="button" data-l="es" lang="es" aria-label="ES, Español" aria-pressed="false">ES</button><button type="button" data-l="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button></div></div>
   </div>
 </header>
 <nav aria-label="Main">
@@ -35,7 +35,7 @@
     <a class="logo" href="#top" aria-label="Conscientia"><svg width="36" height="36" aria-hidden="true"><use href="#cs"/></svg><span>CONSCIENTIA</span></a>
     <button type="button" class="menu" id="menuBtn" aria-expanded="false" aria-controls="navlinks" data-i18n-aria="menu" aria-label="Open menu"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <div class="links" id="navlinks">
-      <a href="#library" data-i18n="navLib">Knowledge</a><div class="dd" id="medDd"><button type="button" class="ddbtn" id="medBtn" aria-expanded="false" aria-controls="medMenu"><span data-i18n="navMed">Ancestral medicines</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddmenu" id="medMenu"><a href="medicinas-ancestrales.html" data-i18n="allMedNav">Overview</a><a href="ninos-santos.html">Niños Santos</a><a href="ayahuasca.html">Ayahuasca</a><a href="rape.html">Rapé</a><a href="kambo.html">Kambo</a></div></div><a href="#circles" data-i18n="navCircles">Events</a><a href="recursos.html" data-i18n="navRes">Resources</a><div class="dd" id="aboutDd"><button type="button" class="ddbtn" id="aboutBtn" aria-expanded="false" aria-controls="aboutMenu"><span data-i18n="navAbout">About</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddmenu" id="aboutMenu"><a href="#about" data-i18n="aboutWho">Who we are</a><a href="#ethics" data-i18n="fEthics">Our ethics</a></div></div><a href="#share" data-i18n="navShare">Share</a><a class="navcta" href="#join" data-i18n="navJoin">Join</a>
+      <a href="#library" data-i18n="navLib">Knowledge</a><div class="dd" id="medDd"><button type="button" class="ddbtn" id="medBtn" aria-expanded="false" aria-controls="medMenu"><span data-i18n="navMed">Ancestral medicines</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddmenu" id="medMenu"><a href="medicinas-ancestrales" data-i18n="allMedNav">Overview</a><a href="ninos-santos">Niños Santos</a><a href="ayahuasca">Ayahuasca</a><a href="rape">Rapé</a><a href="kambo">Kambo</a></div></div><div class="dd" id="pracDd"><button type="button" class="ddbtn" id="pracBtn" aria-expanded="false" aria-controls="pracMenu"><span data-i18n="navPrac">Practices</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddmenu" id="pracMenu"><a href="practicas" data-i18n="allPracNav">Overview</a><a href="practicas#holistica" data-i18n="pracHol">Holistic &amp; Energy</a><a href="practicas#conciencia" data-i18n="pracCon">Spirituality &amp; Consciousness</a></div></div><div class="dd" id="hubDd"><button type="button" class="ddbtn" id="hubBtn" aria-expanded="false" aria-controls="hubMenu"><span data-i18n="navHub">Portal</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddmenu" id="hubMenu"><a href="#circles" data-i18n="navCircles">Events</a><a href="recursos" data-i18n="navRes">Resources</a></div></div><div class="dd" id="aboutDd"><button type="button" class="ddbtn" id="aboutBtn" aria-expanded="false" aria-controls="aboutMenu"><span data-i18n="navAbout">About</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddmenu" id="aboutMenu"><a href="#about" data-i18n="aboutWho">Who we are</a><a href="#ethics" data-i18n="fEthics">Our ethics</a></div></div><a href="#share" data-i18n="navShare">Share</a><a class="navcta" href="#join" data-i18n="navJoin">Join</a>
     </div>
   </div>
 </nav>
@@ -109,7 +109,7 @@
       <li><span class="eico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 24.5l5.5 5.5L32.5 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 data-i18n="e1h">Consent first</h3><p data-i18n="e1">Only share what you have permission to share. Some teachings are closed or kept for initiates; we honour that silence.</p></li>
       <li><span class="eico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M24 43s13-12 13-23a13 13 0 0 0-26 0c0 11 13 23 13 23z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="20" r="4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 data-i18n="e2h">Name the source</h3><p data-i18n="e2">Every teaching carries the people, lineage and land it comes from. Nothing here is anonymous wisdom.</p></li>
       <li><span class="eico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M38 20a14 14 0 0 0-25-6M10 28a14 14 0 0 0 25 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 6v8h8M35 42v-8h-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 data-i18n="e3h">Reciprocity</h3><p data-i18n="e3">When you receive, give back: to the community of origin, to the elders, to the land. Members suggest how.</p></li>
-      <li><span class="eico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M7 25V9h16l18 18-14 14z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="17" r="2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40L40 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 data-i18n="e4h">Not for sale</h3><p data-i18n="e4">Sacred practices are not products. The network does not sell ceremonies, titles or certificates.</p></li>
+      <li><span class="eico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M7 25V9h16l18 18-14 14z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="17" r="2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40L40 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 data-i18n="e4h">Honest exchange</h3><p data-i18n="e4">Shamans, Reiki practitioners and therapists in the network may offer ceremonies, workshops and sessions. Prices are clear, and the exchange honours the sacredness of the practice.</p></li>
       <li><span class="eico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="17" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="18" r="4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 38v-3a10 10 0 0 1 20 0v3M27 38v-2a8 8 0 0 1 14-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 data-i18n="e5h">Elders lead</h3><p data-i18n="e5">Traditional keepers guide each circle. Their voice comes before any outside interpretation.</p></li>
       <li><span class="eico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M24 39S8 30 8 19a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 11-16 20-16 20z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 data-i18n="e6h">Care for each other</h3><p data-i18n="e6">Spiritual practice can be powerful. Go gently, look after your health, and ask a circle guide when unsure.</p></li>
     </ol>
@@ -171,11 +171,11 @@
     </div>
     <div>
       <h3 data-i18n="fExplore">Explore</h3>
-      <ul><li><a href="#library" data-i18n="libH">Knowledge library</a></li><li><a href="medicinas-ancestrales.html" data-i18n="navMed">Ancestral medicines</a></li><li><a href="#circles" data-i18n="navCircles">Events</a></li><li><a href="recursos.html" data-i18n="navRes">Resources</a></li><li><a href="portal.html" data-i18n="navPortal">Student portal</a></li><li><a href="#ethics" data-i18n="fEthics">Our ethics</a></li></ul>
+      <ul><li><a href="#library" data-i18n="libH">Knowledge library</a></li><li><a href="medicinas-ancestrales" data-i18n="navMed">Ancestral medicines</a></li><li><a href="practicas" data-i18n="navPrac">Practices</a></li><li><a href="#circles" data-i18n="navCircles">Events</a></li><li><a href="recursos" data-i18n="navRes">Resources</a></li><li><a href="portal" data-i18n="navPortal">La Maloka</a></li><li><a href="#ethics" data-i18n="fEthics">Our ethics</a></li></ul>
     </div>
     <div>
       <h3 data-i18n="fContact">Contact</h3>
-      <ul><li>hola@conscientia.example</li><li data-i18n="fMoon">Online circles every new and full moon</li><li><a href="accesibilidad.html" data-i18n="fA11y">Accessibility</a></li></ul>
+      <ul><li>hola@conscientia.example</li><li data-i18n="fMoon">Online circles every new and full moon</li><li><a href="accesibilidad" data-i18n="fA11y">Accessibility</a></li></ul>
     </div>
   </div>
 </footer>
@@ -193,6 +193,11 @@
     menu: 'Abrir menú',
     navMed: 'Medicinas Ancestrales',
     allMedNav: 'Presentación',
+    navPrac: 'Prácticas',
+    navHub: 'Portal',
+    allPracNav: 'Presentación',
+    pracHol: 'Holísticas y Energéticas',
+    pracCon: 'Espiritualidad y Conciencia',
     navAbout: 'Nosotros',
     navLib: 'Conocimiento',
     navCircles: 'Eventos',
@@ -203,7 +208,7 @@
     navRes: 'Recursos',
     skip: 'Saltar al contenido',
     fA11y: 'Accesibilidad',
-    navPortal: 'Portal de estudiantes',
+    navPortal: 'La Maloka',
     aboutWho: 'Quiénes somos',
     topShort: 'Círculos cada luna',
     h1: 'Una red internacional de conocimiento ancestral',
@@ -238,8 +243,8 @@
     e2: 'Cada enseñanza lleva el pueblo, el linaje y la tierra de donde proviene. Aquí nada es conocimiento anónimo.',
     e3h: 'Reciprocidad',
     e3: 'Cuando recibes, devuelve: a la comunidad de origen, a los mayores, a la tierra. Los miembros sugieren cómo.',
-    e4h: 'No está a la venta',
-    e4: 'Las prácticas sagradas no son productos. La red no vende ceremonias, títulos ni certificados.',
+    e4h: 'Intercambio honesto',
+    e4: 'Chamanes, reikistas y terapeutas de la red pueden ofrecer ceremonias, talleres y sesiones. Los precios son claros y el intercambio honra lo sagrado de la práctica.',
     e5h: 'Los mayores guían',
     e5: 'Guardianes tradicionales guían cada círculo. Su voz va antes que cualquier interpretación externa.',
     e6h: 'Cuidarnos mutuamente',

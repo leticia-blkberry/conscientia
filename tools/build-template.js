@@ -121,7 +121,10 @@ blockquote{margin:0;font:italic 13pt/1.45 Georgia,serif}
 </style></head><body>${pages}</body></html>`;
 
 (async () => {
-  const out = path.join(root, 'assets/dieta-del-perdon-plantilla.pdf');
+  const dir = path.join(root, 'portal-content/files');
+  if (!fs.existsSync(path.join(root, 'portal-content'))) { console.log('template skipped: portal-content/ is not here'); return; }
+  fs.mkdirSync(dir, { recursive: true });
+  const out = path.join(dir, 'plantilla-es.pdf');
   const b = await chromium.launch();
   const p = await b.newPage();
   await p.setContent(html, { waitUntil: 'networkidle' });

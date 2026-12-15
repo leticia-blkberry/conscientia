@@ -9,7 +9,7 @@ const fs = require('fs');
 
 // pages to index; the portal's private content is encrypted and is never indexed
 const PAGES = ['index.html', 'medicinas-ancestrales.html', 'ninos-santos.html', 'ayahuasca.html',
-  'rape.html', 'kambo.html', 'recursos.html', 'dieta-del-perdon.html', 'portal.html', 'accesibilidad.html'];
+  'rape.html', 'kambo.html', 'recursos.html', 'dieta-del-perdon.html', 'portal.html', 'accesibilidad.html', 'practicas.html'];
 const PORT = 8000 + Math.floor(Math.random() * 900);
 
 function extract() {
