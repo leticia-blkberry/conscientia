@@ -300,5 +300,10 @@ footer .flogo svg{filter:none}
 @keyframes fh-fade{from{opacity:0}}
 @keyframes fh-up{from{opacity:0;transform:translateY(30px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
 @media print{.mo .rv{opacity:1;transform:none;filter:none}}
-/* top bar now holds only search, email, portal and language: keep them to the right */
-.topbar .wrap{justify-content:flex-end}
+/* top bar: search in the left corner; email, portal and language on the right */
+.topbar .wrap{justify-content:space-between}
+.topbar .tsearch{margin-left:-4px}
+/* hero pause/play: icon only on screen; the label stays for screen readers and as a tooltip */
+.fhero .vidbtn{width:48px;height:48px;min-height:48px;padding:0;justify-content:center;border-radius:50%}
+.fhero .vidbtn svg{width:18px;height:18px}
+.fhero .vidbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
