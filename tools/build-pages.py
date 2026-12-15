@@ -1,7 +1,7 @@
 """Generate the Medicinas Ancestrales pages for the Conscientia site.
 Run from the repository root: python3 genmed.py
 Header, footer, icons and favicons are copied from index.html so every page matches."""
-import re, random, html, json
+import re, random, html, json, os
 
 src = open('index.html', encoding='utf-8').read()
 FAV = '\n'.join(re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>', src))
@@ -553,8 +553,8 @@ RES_CATS = [
    'Guía informativa sobre los Niños Santos (hongos con psilocibina): alimentación, descanso, preparación emocional y espiritual, seguridad e integración.',
    ['Niños Santos', 'Safety'], ['Niños Santos', 'Seguridad']),
   ('Caring for ancestral knowledge', 'Cuidar el conocimiento ancestral', 'Conscientia', None,
-   'Our six agreements on one page: consent, attribution, reciprocity, honest exchange, elders lead, care for each other.',
-   'Nuestros seis acuerdos en una página: consentimiento, atribución, reciprocidad, intercambio honesto, guían los mayores, cuidarnos mutuamente.',
+   'Our six agreements on one page: consent, attribution, reciprocity, meaningful connections, elders lead, care for each other.',
+   'Nuestros seis acuerdos en una página: consentimiento, atribución, reciprocidad, conexiones significativas, guían los mayores, cuidarnos mutuamente.',
    ['Ethics'], ['Ética']),
   ('Preparing for an online circle', 'Prepararte para un círculo en línea', 'Conscientia', None,
    'What to expect, how to take part, and how to care for what is shared in the circle.',
@@ -961,7 +961,7 @@ nav.pr-jump{position:static;z-index:auto;background:none;backdrop-filter:none;-w
 
 open('practicas.html', 'w', encoding='utf-8').write(practicas())
 
-# ---------- La Dieta del Perdón: public reading page, text kept exactly as written (content/dieta-del-perdon.txt) ----------
+# ---------- La Dieta del Perdón: protected reading page, text kept exactly as written (portal-content/dieta/, encrypted by tools/portal.py) ----------
 def slugify(s):
     import unicodedata
     s = unicodedata.normalize('NFD', s.lower())
@@ -988,6 +988,7 @@ DAY_ICONS = ['history', 'love', 'parents', 'self', 'divine', 'roots', 'thanks']
 
 DZ_JS = r'''<script>
 (function(){
+document.addEventListener('cs:unlocked',function(){
 var tl=document.querySelector('.dz-tl');if(!tl)return;
 var sec=tl.closest('.dz-days'),tabs=[].slice.call(tl.querySelectorAll('.dz-node')),panels=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'))});
 var pn=sec.querySelector('.dz-pn'),prev=pn.querySelector('.dz-prev'),next=pn.querySelector('.dz-next'),cn=pn.querySelector('.dz-cn'),fill=tl.querySelector('.dz-fill'),cur=-1;
@@ -1011,12 +1012,39 @@ function fromHash(scroll){var id=decodeURIComponent(location.hash.slice(1));for(
 document.querySelectorAll('.dz-week a').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);for(var i=0;i<panels.length;i++)if(panels[i].id===id){e.preventDefault();history.replaceState(null,'','#'+id);sel(i);tl.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});tabs[i].focus({preventScroll:true});return}})});
 window.addEventListener('hashchange',function(){fromHash(true)});
 if(!fromHash(true))sel(0);
+});
 })();
 </script>'''
 
+DZ_SRC = 'portal-content/dieta/'
+
+LOCK_ES = dict(lockH='Entrar', pwL='Contraseña', showPw='Mostrar contraseña', keep='Mantener la sesión en este dispositivo',
+               pwBtn='Entrar a La Maloka', noPw='¿No tienes la contraseña? Pídela a tu guía o escribe a hola@conscientia.example.',
+               keepNote='No marques esta opción en una computadora compartida.', signedIn='Sesión iniciada como estudiante.', signOut='Cerrar sesión')
+
+def lock_html():
+    return '''<section class="band" id="lock">
+  <div class="wrap">
+    <div class="lockcard">
+      <h2 data-i18n="lockH">Sign in</h2>
+      <form id="lockForm" novalidate>
+        <label class="f" for="pw"><span data-i18n="pwL">Password</span>
+          <input type="password" id="pw" name="password" autocomplete="current-password" aria-describedby="lockMsg" required></label>
+        <label class="check"><input type="checkbox" id="showPw"><span data-i18n="showPw">Show password</span></label>
+        <label class="check"><input type="checkbox" id="keep" aria-describedby="keepNote"><span data-i18n="keep">Keep me signed in on this device</span></label>
+        <p class="note" id="keepNote" style="margin:-8px 0 0" data-i18n="keepNote">Leave this unchecked on a shared computer.</p>
+        <p id="lockMsg" role="status" aria-live="polite"></p>
+        <div><button class="btn" type="submit" id="pwBtn" data-i18n="pwBtn">Enter La Maloka</button></div>
+      </form>
+      <p class="note" style="margin:18px 0 0" data-i18n="noPw">Don’t have the password? Ask your guide or write to hola@conscientia.example.</p>
+    </div>
+  </div>
+</section>'''
+
+
 def dieta():
-    lines = [l for l in open('content/dieta-del-perdon.txt', encoding='utf-8').read().split('\n')]
-    en_lines = open('content/dieta-del-perdon.en.txt', encoding='utf-8').read().split('\n')
+    lines = [l for l in open(DZ_SRC + 'dieta-del-perdon.txt', encoding='utf-8').read().split('\n')]
+    en_lines = open(DZ_SRC + 'dieta-del-perdon.en.txt', encoding='utf-8').read().split('\n')
     assert len(en_lines) == len(lines)
     TR = {}
     for a_, b_ in zip(lines, en_lines):
@@ -1135,9 +1163,9 @@ def dieta():
     it = s_prep['items']
     paras = [x for x in it if not x.startswith('* ')]
     ready = [x[2:] for x in it if x.startswith('* ')]
-    out += f'<section class="band dz-prep"><div class="wrap">{T("h2", s_prep["h"], extra=f' id="{prep_id}"')}<div class="dz-prepw"><div>{"".join(P(x) for x in paras)}<figure class="dz-prepimg"><img src="assets/img/dieta-prep.jpg?v=2" alt="" width="720" height="900" loading="lazy" decoding="async"></figure></div><ul class="dz-ready">'
+    out += f'<section class="band dz-prep"><div class="wrap"><div class="dz-prepw"><figure class="dz-prepimg"><img src="assets/img/dieta-prep.jpg?v=2" alt="" width="720" height="900" loading="lazy" decoding="async"></figure><div class="dz-prepr">{T("h2", s_prep["h"], extra=f' id="{prep_id}"')}{"".join(P(x) for x in paras)}<ul class="dz-ready">'
     out += ''.join(f'<li><span aria-hidden="true">{ico("seed")}</span>{T("span", x, en_text=TR["* " + x][2:])}</li>' for x in ready)
-    out += '</ul></div></div></section>'
+    out += '</ul></div></div></div></section>'
 
     end_id = uid(s_end['h'])
     it = s_end['items']
@@ -1149,19 +1177,34 @@ def dieta():
     es.update(dzes)
     jump = ''.join(T('a', h, extra=f' href="#{i}"') for i, h in [(how_id, s_how['h']), (days_id, s_days['h']), (prep_id, s_prep['h']), (end_id, s_end['h'])])
     es.update(dzes)
+    secret = f"""<div class="dz-jumpbar"><div class="wrap"><nav class="jump dz-jump" aria-label="On this page" data-i18n-aria="dJump">{jump}</nav></div></div>
+<div class="dieta">{out}</div>"""
+    secret_es = {k: v for k, v in es.items() if k in dzes or k in ('dWeek', 'dJump', 'dPrev', 'dNext', 'dTplH', 'dTplP', 'dTplB')}
+    import json as _j
+    secret = re.sub(r'href="index\.html', 'href="./', secret)
+    secret = re.sub(r'href="([a-z0-9-]+)\.html', r'href="\1', secret)
+    open('portal-content/dieta.html', 'w', encoding='utf-8').write(secret)
+    _j.dump(secret_es, open('portal-content/dieta-es.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    es = {k: v for k, v in es.items() if k not in secret_es}
+    es.update(LOCK_ES)
+    es.update(dSub='Una práctica de siete días para estudiantes de La Maloka', dLock='Este material es solo para estudiantes de La Maloka. Entra con tu contraseña para leerlo.')
+    es.pop('dLang', None)
     body = f"""
 <header class="fhero dz-fhero" id="top" aria-labelledby="dzH">
   <svg class="emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>
   <div class="in">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><a href="recursos.html#handouts"><span data-i18n="resH">Resources</span></a><span aria-hidden="true">›</span><span aria-current="page" lang="es">La Dieta del Perdón</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><a href="recursos.html#handouts"><span data-i18n="resH">Resources</span></a><span aria-hidden="true">›</span><span aria-current="page">La Dieta del Perdón</span></nav>
     <h1 id="dzH" lang="es">{E(lines[0])}</h1>
-    <p class="lede" data-i18n="dSub">{E(en_lines[1])}</p>
-    <p class="dlang" data-i18n="dLang">English translation. The original text is in Spanish.</p>
+    <p class="lede" data-i18n="dSub">A seven-day practice for La Maloka students</p>
     <div class="dact"><a class="btn" href="portal.html#handouts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="dTpl">Download the writing template (in La Maloka)</span></a></div>
   </div>
 </header>
-<div class="dz-jumpbar"><div class="wrap"><nav class="jump dz-jump" aria-label="On this page" data-i18n-aria="dJump">{jump}</nav></div></div>
-<div class="dieta">{out}</div>
+<div class="dz-lockwrap"><p class="dz-locknote" data-i18n="dLock">This material is for La Maloka students only. Sign in with your password to read it.</p></div>
+{lock_html()}
+<div id="portal" data-box="dieta.json" hidden>
+  <div class="wrap dz-pbarw"><h2 id="portalTitle" tabindex="-1" class="sr">La Dieta del Perdón</h2><div class="pbar"><p class="who" data-i18n="signedIn">You are signed in as a student.</p><button type="button" class="btn ghost small" id="signOut" data-i18n="signOut">Sign out</button></div></div>
+  <div id="portalBody"></div>
+</div>
 <div class="dz-endback"><a class="btn" href="recursos.html#handouts"><span aria-hidden="true">←</span> <span data-i18n="dBack">Back to Resources</span></a></div>"""
     css = """<style>
 .dieta p{font-size:18px;line-height:1.7;margin:0 0 12px}
@@ -1214,15 +1257,18 @@ def dieta():
 .dz-aff .aff{font:600 13px "DM Sans",sans-serif!important;letter-spacing:.08em;color:var(--soft);margin:0 0 4px!important}
 .dz-aff blockquote{margin:0;font:italic 400 clamp(19px,2vw,23px)/1.5 Georgia,"DejaVu Serif",serif;color:var(--ink)}
 .dz-notes p{font-size:16.5px;color:var(--soft)}
-.dz-prepimg{margin:26px 0 0;border-radius:46% 54% 40% 60%/34% 38% 62% 66%;overflow:hidden;box-shadow:var(--shadow-md);max-width:360px;aspect-ratio:4/5}
+.dz-prepimg{margin:0;border-radius:46% 54% 40% 60%/34% 38% 62% 66%;overflow:hidden;box-shadow:var(--shadow-md);width:100%;aspect-ratio:4/5;position:sticky;top:110px}
+.dz-prepr>p{max-width:60ch}
+.dz-prepr .dz-ready{margin-top:24px}
 .dz-prepimg img{display:block;width:100%;height:100%;object-fit:cover}
-.dz-prepw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 56px;align-items:start}
+.dz-prepw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px clamp(36px,5vw,72px);align-items:start}
 .dz-ready{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .dz-ready li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:20px;padding:16px 16px;font-size:16.5px;line-height:1.45;box-shadow:var(--shadow-sm)}
 .dz-ready li>span:first-child{flex:none;color:#6A6E5A}
 .dz-ready li>span+span{flex:1;min-width:0}
 .dz-ready li svg{width:22px;height:22px}
-.dz-end{background:#393D35;color:#E6E2D9;text-align:center;padding:clamp(64px,9vw,120px) max(5vw,16px)}
+.dz-end{background:linear-gradient(180deg,rgb(57 61 53 / .82) 0%,rgb(57 61 53 / .86) 55%,#393D35 100%),url(assets/img/dieta-end.jpg) center 40%/cover no-repeat #393D35;color:#E6E2D9;text-align:center;padding:clamp(64px,9vw,120px) max(5vw,16px)}
+.dz-end h2,.dz-end p{text-shadow:0 1px 18px rgb(0 0 0 / .35)}
 .dz-end .wrap{max-width:760px}
 .dz-end{padding-bottom:clamp(36px,5vw,56px)}
 .dz-endback{background:#393D35;text-align:center;padding:0 max(5vw,16px) clamp(56px,8vw,100px)}
@@ -1241,6 +1287,10 @@ def dieta():
 .dz-fhero .crumbs{margin-bottom:18px}
 .dz-fhero .crumbs,.dz-fhero .crumbs a,.dz-fhero .crumbs span{color:#F1EEE7}
 .dz-fhero .dlang{color:#E6E2D9;font-size:15px}
+.dz-lockwrap{padding:clamp(36px,5vw,56px) max(5vw,16px) 0;text-align:center}
+.dz-locknote{max-width:52ch;margin:0 auto;font-size:18px;color:var(--soft)}
+.dz-lockwrap+#lock{padding-top:24px}
+.dz-pbarw{padding-top:28px}
 .dz-fhero .dact .btn.ghost{background:transparent;color:#FAF8F3;box-shadow:inset 0 0 0 2px rgb(250 248 243 / .85);border-color:transparent}
 .dz-jumpbar{padding:22px max(5vw,16px) 4px}
 .dz-jumpbar .dz-jump{margin-top:0}
@@ -1249,7 +1299,7 @@ def dieta():
 .dz-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .dz-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;box-shadow:var(--shadow-sm)}
 .dz-jump a:hover{border-color:var(--brand)}
-@media(max-width:900px){.dz-prepimg{max-width:340px;margin:20px auto 0}.dz-introw,.dz-prepw{grid-template-columns:minmax(0,1fr)}.dz-steps{grid-template-columns:minmax(0,1fr)}.dz-week ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.dz-prepimg{max-width:420px;margin:0 auto;position:static}.dz-introw,.dz-prepw{grid-template-columns:minmax(0,1fr)}.dz-steps{grid-template-columns:minmax(0,1fr)}.dz-week ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.dz-opts,.dz-ready{grid-template-columns:minmax(0,1fr)}.dz-week ol{grid-template-columns:repeat(2,minmax(0,1fr))}.dz-day{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:18px}.dz-dot,.dz-timeline::before{display:none}.dz-card{padding:20px 18px 8px;border-radius:24px}.dz-aff{padding:14px 16px;border-radius:18px}.dz-aff blockquote{font-size:18.5px}.dz-step{padding:22px 18px 10px}.dz-key{grid-template-columns:minmax(0,1fr)}.dz-ic{width:48px;height:48px}.dz-ic svg{width:24px;height:24px}}
 @media print{.topbar,body>nav,footer,.dact,.crumbs,.dz-jump,.dz-week,.dz-endback{display:none!important}.dz-photo,.dz-end{background:none!important;color:#000}.dz-photo *,.dz-end *{color:#000!important}.dz-step,.dz-card,.dz-ready li,.dz-key{box-shadow:none;border:1px solid #ccc}}
 .dz-days{overflow-x:clip}
@@ -1288,13 +1338,13 @@ def dieta():
 @media(max-width:420px){.dz-nic{width:40px;height:40px}.dz-track{top:19px}.dz-pn .btn{padding-left:16px;padding-right:16px}.dz-pn [data-i18n]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.dz-pn .btn{min-width:52px;justify-content:center}}
 @media print{.dz-tl,.dz-pn{display:none!important}.tl-on .dz-day[hidden]{display:block!important}}
 </style>"""
-    search = 'La Dieta del Perdón: a seven-day forgiveness practice of written affirmations, shared by Conscientia in Spanish, as preparation for a ceremony.'
-    out_html = page('dieta-del-perdon', ('La Dieta del Perdón', 'La Dieta del Perdón'), 'La Dieta del Perdón: siete días para liberar el pasado, reconciliarte contigo y abrirte al amor.', body, es, search)
+    search = 'La Dieta del Perdón: a seven-day forgiveness practice for La Maloka students (password protected).'
+    out_html = page('dieta-del-perdon', ('La Dieta del Perdón', 'La Dieta del Perdón'), 'La Dieta del Perdón: material para estudiantes de La Maloka.', body, es, search)
     out_html = out_html.replace('</body>', DZ_JS + '\n</body>', 1)
-    return out_html.replace('</head>', css + '\n</head>', 1)
+    out_html = out_html.replace('<script src="assets/nav.js"></script>', '<script src="assets/nav.js"></script>\n<script src="assets/portal.js"></script>', 1)
+    return out_html.replace('</head>', PORTAL_CSS + '\n' + css + '\n</head>', 1)
 
 
-open('dieta-del-perdon.html', 'w', encoding='utf-8').write(dieta())
 print('written accesibilidad')
 
 # ---------- Student portal (the page is public; its content is encrypted, see tools/portal.py) ----------
@@ -1342,11 +1392,9 @@ PORTAL_CSS = '''<style>
 def portal():
     es = dict(pTitle='La Maloka', pSub='Materiales del curso, material descargable, círculos y anuncios',
               pIntro='Este espacio es solo para estudiantes inscritos. Entra con la contraseña que te dio tu guía.',
-              lockH='Entrar', pwL='Contraseña', showPw='Mostrar contraseña', keep='Mantener la sesión en este dispositivo',
-              pwBtn='Entrar a La Maloka', noPw='¿No tienes la contraseña? Pídela a tu guía o escribe a hola@conscientia.example.',
-              keepNote='No marques esta opción en una computadora compartida.',
-              signedIn='Sesión iniciada como estudiante.', signOut='Cerrar sesión', pJump='Secciones de La Maloka',
+              pJump='Secciones de La Maloka',
               jAnn='Anuncios', jCirc='Círculos', jCourse='Curso', jHand='Material descargable')
+    es.update(LOCK_ES)
     body = f'''
 <header class="band hero mhero" id="top">
   <div class="wrap">
@@ -1359,23 +1407,7 @@ def portal():
   </div>
 </header>
 
-<section class="band" id="lock">
-  <div class="wrap">
-    <div class="lockcard">
-      <h2 data-i18n="lockH">Sign in</h2>
-      <form id="lockForm" novalidate>
-        <label class="f" for="pw"><span data-i18n="pwL">Password</span>
-          <input type="password" id="pw" name="password" autocomplete="current-password" aria-describedby="lockMsg" required></label>
-        <label class="check"><input type="checkbox" id="showPw"><span data-i18n="showPw">Show password</span></label>
-        <label class="check"><input type="checkbox" id="keep" aria-describedby="keepNote"><span data-i18n="keep">Keep me signed in on this device</span></label>
-        <p class="note" id="keepNote" style="margin:-8px 0 0" data-i18n="keepNote">Leave this unchecked on a shared computer.</p>
-        <p id="lockMsg" role="status" aria-live="polite"></p>
-        <div><button class="btn" type="submit" id="pwBtn" data-i18n="pwBtn">Enter La Maloka</button></div>
-      </form>
-      <p class="note" style="margin:18px 0 0" data-i18n="noPw">Don’t have the password? Ask your guide or write to hola@conscientia.example.</p>
-    </div>
-  </div>
-</section>
+{lock_html()}
 
 <div id="portal" hidden>
   <section class="band" aria-labelledby="portalTitle">
@@ -1395,3 +1427,7 @@ def portal():
 
 open('portal.html', 'w', encoding='utf-8').write(portal())
 print('written portal')
+if os.path.exists(DZ_SRC + 'dieta-del-perdon.txt'):
+    open('dieta-del-perdon.html', 'w', encoding='utf-8').write(dieta())
+else:
+    print('dieta skipped: portal-content/dieta/ is not here')

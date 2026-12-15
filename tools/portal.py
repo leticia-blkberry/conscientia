@@ -6,6 +6,8 @@ plain text. Its source lives in portal-content/ (ignored by git):
 
   portal-content/content.html   the portal sections (HTML, with data-i18n keys)
   portal-content/es.json        Spanish text for those keys
+  portal-content/dieta/         La Dieta del Perdon source text (ES + EN); build-pages.py makes
+                                dieta.html + dieta-es.json from it, sealed here into dieta.json
   portal-content/files/         handouts; name them <key>-en.pdf and <key>-es.pdf,
                                 matching data-file="<key>" on a download button
 
@@ -86,6 +88,15 @@ def build():
     ct = aes.encrypt(iv, json.dumps(payload, ensure_ascii=False).encode('utf-8'), None)
     json.dump({'v': 1, 'kdf': 'PBKDF2-SHA256', 'iter': ITER, 'salt': b64(salt), 'iv': b64(iv), 'ct': b64(ct)},
               open(os.path.join(OUT, 'content.json'), 'w'))
+    dz = os.path.join(SRC, 'dieta.html')
+    if os.path.exists(dz):
+        src = {n: open(os.path.join(SRC, 'dieta', n), encoding='utf-8').read() for n in sorted(os.listdir(os.path.join(SRC, 'dieta')))}
+        body = {'html': open(dz, encoding='utf-8').read(), 'es': json.load(open(os.path.join(SRC, 'dieta-es.json'), encoding='utf-8')), 'src': src}
+        iv2 = secrets.token_bytes(12)
+        json.dump({'v': 1, 'kdf': 'PBKDF2-SHA256', 'iter': ITER, 'salt': b64(salt), 'iv': b64(iv2),
+                   'ct': b64(aes.encrypt(iv2, json.dumps(body, ensure_ascii=False).encode('utf-8'), None))},
+                  open(os.path.join(OUT, 'dieta.json'), 'w'))
+        print('Encrypted La Dieta del Perdon into', os.path.join(OUT, 'dieta.json'))
     print(f'Encrypted the portal and {sum(len(v) for v in files.values())} files into {OUT}/')
 
 
@@ -104,6 +115,15 @@ def extract():
         for lang, f in langs.items():
             blob = unb64(open(os.path.join(OUT, 'f', f['id'] + '.txt')).read())
             open(os.path.join(SRC, 'files', f['src']), 'wb').write(aes.decrypt(blob[:12], blob[12:], None))
+    dz = os.path.join(OUT, 'dieta.json')
+    if os.path.exists(dz):
+        b = json.load(open(dz))
+        body = json.loads(aes.decrypt(unb64(b['iv']), unb64(b['ct']), None))
+        os.makedirs(os.path.join(SRC, 'dieta'), exist_ok=True)
+        for n, txt in body.get('src', {}).items():
+            open(os.path.join(SRC, 'dieta', n), 'w', encoding='utf-8').write(txt)
+        open(os.path.join(SRC, 'dieta.html'), 'w', encoding='utf-8').write(body['html'])
+        json.dump(body['es'], open(os.path.join(SRC, 'dieta-es.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'Recovered the portal source into {SRC}/')
 
 

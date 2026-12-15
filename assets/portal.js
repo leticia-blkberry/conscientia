@@ -2,6 +2,7 @@
   const $ = id => document.getElementById(id);
   const BASE = 'assets/portal/';
   const KEY = 'cs-portal';
+  const BOX = $('portal').dataset.box || 'content.json';
   const enc = new TextEncoder, dec = new TextDecoder;
   const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
@@ -9,7 +10,7 @@
   let box = null, key = null, files = {};
   const load = async () => {
     if (!box) {
-      const r = await fetch(BASE + 'content.json', {
+      const r = await fetch(BASE + BOX, {
         cache: 'no-store'
       });
       if (!r.ok) throw new Error('missing');
@@ -42,6 +43,7 @@
     if (window.csI18n) csI18n.extend(payload.es);
     $('lock').hidden = true;
     $('portal').hidden = false;
+    document.dispatchEvent(new CustomEvent('cs:unlocked'));
   };
   const remember = async (k, keep) => {
     const raw = b64(await crypto.subtle.exportKey('raw', k));

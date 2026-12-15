@@ -3,7 +3,9 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const lines = fs.readFileSync(path.join(root, 'content/dieta-del-perdon.txt'), 'utf8').split('\n').map(s => s.trim());
+const SRC = path.join(root, 'portal-content/dieta/dieta-del-perdon.txt');
+if (!fs.existsSync(SRC)) { console.log('template skipped: portal-content/dieta/ is not here'); process.exit(0); }
+const lines = fs.readFileSync(SRC, 'utf8').split('\n').map(s => s.trim());
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const SMALL = new Set(['a', 'y', 'e', 'o', 'u', 'de', 'del', 'la', 'las', 'el', 'los', 'un', 'una', 'en', 'para', 'por', 'con']);
 const tc = s => s.toLowerCase().split(' ').map((w, i) => i && SMALL.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
