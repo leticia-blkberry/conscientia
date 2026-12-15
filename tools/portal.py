@@ -69,8 +69,8 @@ def build():
         fid = secrets.token_hex(12)  # random, so file names reveal nothing
         with open(os.path.join(fdir, name), 'rb') as fh:
             data = fh.read()
-        with open(os.path.join(OUT, 'f', fid + '.bin'), 'wb') as fh:
-            fh.write(seal(data))
+        with open(os.path.join(OUT, 'f', fid + '.txt'), 'w') as fh:  # base64 text: served everywhere
+            fh.write(b64(seal(data)))
         files.setdefault(key, {})[lang] = {
             'id': fid, 'src': name, 'type': 'application/pdf' if ext.lower() == '.pdf' else 'application/octet-stream',
             'name': NAMES.get(key, {}).get(lang, name)}
@@ -99,7 +99,7 @@ def extract():
     json.dump(payload['es'], open(os.path.join(SRC, 'es.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for key, langs in payload['files'].items():
         for lang, f in langs.items():
-            blob = open(os.path.join(OUT, 'f', f['id'] + '.bin'), 'rb').read()
+            blob = unb64(open(os.path.join(OUT, 'f', f['id'] + '.txt')).read())
             open(os.path.join(SRC, 'files', f['src']), 'wb').write(aes.decrypt(blob[:12], blob[12:], None))
     print(f'Recovered the portal source into {SRC}/')
 

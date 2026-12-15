@@ -99,7 +99,7 @@
     if (!f) return;
     btn.disabled = true; btn.setAttribute('aria-busy', 'true');
     try {
-      const blob = new Uint8Array(await (await fetch(BASE + 'f/' + f.id + '.bin')).arrayBuffer());
+      const blob = unb64((await (await fetch(BASE + 'f/' + f.id + '.txt')).text()).trim());
       const data = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: blob.slice(0, 12) }, key, blob.slice(12));
       const url = URL.createObjectURL(new Blob([data], { type: f.type }));
       const a = Object.assign(document.createElement('a'), { href: url, download: f.name });
