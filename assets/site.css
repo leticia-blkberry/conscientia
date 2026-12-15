@@ -4,8 +4,8 @@
    COLOUR earthy sage: stone #D9D5CB ground, off-white #FAF8F3 cards, deep olive #393D35 for text and actions, sage gray #AAA99A and sage #777B68 in illustrations; #4F5347/#55594C where small text needs AA contrast on stone; dark mode on #1E201B
    TYPE Outfit (round, modern) + DM Sans
    LAYOUT title across the top of the indigo band, wide pebble scene beneath; sections on white divided by fine lines, pale footer */
-:root{color-scheme:light dark;--bg:light-dark(#D9D5CB,#1E201B);--ink:light-dark(#393D35,#EDEAE2);--soft:light-dark(#4F5347,#B9B7AA);--sage:light-dark(#E6E2D9,#2A2D26);--moss:light-dark(#393D35,#D9D5CB);--onmoss:light-dark(#FAF8F3,#1E201B);--deep:var(--bg);--clay:light-dark(#393D35,#D9D5CB);--onclay:light-dark(#FAF8F3,#1E201B);--claytint:light-dark(#E6E2D9,#33362F);--sun:light-dark(#55594C,#D9D5CB);--suntint:light-dark(#E9E6DE,#393D35);--gold:light-dark(#393D35,#D9D5CB);--line:light-dark(#C2BEB3,#44483F);--card:light-dark(#FAF8F3,#2A2D26);--brand:light-dark(#393D35,#D9D5CB);--neb1:transparent;--neb2:transparent}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#D9D5CB,#1E201B);--ink:light-dark(#393D35,#EDEAE2);--soft:light-dark(#4F5347,#B9B7AA);--sage:light-dark(#E6E2D9,#2A2D26);--moss:light-dark(#393D35,#D9D5CB);--onmoss:light-dark(#FAF8F3,#1E201B);--deep:var(--bg);--clay:light-dark(#393D35,#D9D5CB);--onclay:light-dark(#FAF8F3,#1E201B);--claytint:light-dark(#E6E2D9,#33362F);--sun:light-dark(#55594C,#D9D5CB);--suntint:light-dark(#E9E6DE,#393D35);--gold:light-dark(#393D35,#D9D5CB);--line:light-dark(#C2BEB3,#44483F);--card:light-dark(#FAF8F3,#2A2D26);--brand:light-dark(#393D35,#D9D5CB);--neb1:transparent;--neb2:transparent}
+
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}

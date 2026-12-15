@@ -6,6 +6,7 @@ import re, random, html, json
 src = open('index.html', encoding='utf-8').read()
 FAV = '\n'.join(re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>', src))
 BODY_TOP = src[src.index('<body>') + len('<body>'):src.index('<header class="band hero')]
+CSS_HREF = re.search(r'href="(assets/site\.css[^"]*)"', src).group(1)  # same cache-busting version as the home page
 FOOT = src[src.index('<footer class="band">'):src.index('</footer>') + len('</footer>')]
 # links in the shared header/footer point back to the home page
 def homeify(block):
@@ -264,7 +265,7 @@ def page(slug, title, desc, body, es, search):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="{CSS_HREF}">
 {PAGE_CSS}
 </head>
 <body>{BODY_TOP}{body}
