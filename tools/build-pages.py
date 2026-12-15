@@ -258,6 +258,7 @@ def page(slug, title, desc, body, es, search):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>{E(title[0])} · Conscientia</title>
 <meta name="claude:search" content="{E(search)}">
 <meta name="description" content="{E(desc)}">
@@ -737,7 +738,7 @@ def portal():
     search = ('The password-protected student portal of the Conscientia website: a sign-in card, and after signing in, announcements, a circle schedule with call links, course modules and downloadable handouts, in English and Spanish.')
     out = page('portal', ('Student portal', 'Portal de estudiantes'), 'The Conscientia student portal, for enrolled students.', body, es, search)
     jump_css = RES_CSS  # same section buttons as the Resources page
-    out = out.replace('</head>', '<meta name="robots" content="noindex">\n' + jump_css + '\n' + PORTAL_CSS + '\n</head>', 1)
+    out = out.replace('</head>', jump_css + '\n' + PORTAL_CSS + '\n</head>', 1)
     return out.replace('<script src="assets/nav.js"></script>', '<script src="assets/nav.js"></script>\n<script src="assets/portal.js"></script>', 1)
 
 open('portal.html', 'w', encoding='utf-8').write(portal())

@@ -69,3 +69,9 @@ theme, even when a device is set to dark mode (the `light-dark()` values for dar
 for later). After changing `assets/site.css`, bump the `?v=` number on its link in
 `index.html` and run `tools/build-pages.py`, so browsers load the new file. The site favicons are redrawn from the symbol in these colours; the PNGs in
 `brand/` keep the original midnight and platinum colours.
+
+## Search engines
+
+Every page carries `<meta name="robots" content="noindex, nofollow">`, so search engines that respect it will not list the site or follow its links. The generators (`tools/build-pages.py`, `tools/build-hero-options.py`) add it to the pages they write; `index.html` and `404.html` have it by hand. Remove those tags when the site should become public.
+
+There is deliberately no `robots.txt` blocking crawlers: a crawler that is blocked never reads the `noindex` tag, and Google can then still list the bare address. (On a GitHub Pages project site a `robots.txt` in this folder would not be read anyway; only the one at the domain root counts.)

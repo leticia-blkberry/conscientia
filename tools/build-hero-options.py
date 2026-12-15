@@ -189,7 +189,6 @@ JS = r'''<script>
 out = t[:head_end] + CSS + t[head_end:m0] + BODY + t[m1:]
 out = re.sub(r'<title>[^<]*</title>', '<title>Hero options · Conscientia</title>', out, 1)
 out = re.sub(r'data-title-en="[^"]*" data-title-es="[^"]*"', 'data-title-en="Hero options · Conscientia" data-title-es="Opciones de portada · Conscientia"', out, 1)
-out = out.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)
 out = out.replace('<script src="assets/nav.js"></script>', '<script src="assets/nav.js"></script>\n' + JS, 1)
 open(root + '/hero-options.html', 'w', encoding='utf-8').write(out)
 print('ok', len(out))
