@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1797320079">
+<link rel="stylesheet" href="assets/site.css?v=1797320226">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -20,7 +20,7 @@
 <header class="topbar">
   <div class="wrap">
     <a class="tmsg" href="#circles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg><span class="long" data-i18n="fMoon">Online circles every new and full moon</span><span class="short" data-i18n="topShort">Circles every moon</span></a>
-    <div class="tright"><a class="tmail" href="mailto:hola@conscientia.example">hola@conscientia.example</a><a class="tportal" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="long" data-i18n="navPortal">Student portal</span><span class="short">Portal</span></a><div class="lang" role="group" aria-label="Language / Idioma" id="lang"><button type="button" data-l="es" lang="es" aria-label="ES, Español" aria-pressed="false">ES</button><button type="button" data-l="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button></div></div>
+    <div class="tright"><button type="button" class="tsearch" id="searchBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span data-i18n="srch">Search</span></button><a class="tmail" href="mailto:hola@conscientia.example">hola@conscientia.example</a><a class="tportal" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="long" data-i18n="navPortal">Student portal</span><span class="short">Portal</span></a><div class="lang" role="group" aria-label="Language / Idioma" id="lang"><button type="button" data-l="es" lang="es" aria-label="ES, Español" aria-pressed="false">ES</button><button type="button" data-l="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button></div></div>
   </div>
 </header>
 <nav aria-label="Main">
@@ -185,7 +185,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Spanish text for every element marked data-i18n; English stays in the HTML */
 const ES={
- menu:'Abrir menú',navMed:'Medicinas Ancestrales',allMedNav:'Presentación',navAbout:'Nosotros',navLib:'Conocimiento',navCircles:'Eventos',navEthics:'Ética',navShare:'Compartir',navJoin:'Únete',navRes:'Recursos',skip:'Saltar al contenido',fA11y:'Accesibilidad',navPortal:'Portal de estudiantes',aboutWho:'Quiénes somos',topShort:'Círculos cada luna',
+ menu:'Abrir menú',navMed:'Medicinas Ancestrales',allMedNav:'Presentación',navAbout:'Nosotros',navLib:'Conocimiento',navCircles:'Eventos',srch:'Buscar',navEthics:'Ética',navShare:'Compartir',navJoin:'Únete',navRes:'Recursos',skip:'Saltar al contenido',fA11y:'Accesibilidad',navPortal:'Portal de estudiantes',aboutWho:'Quiénes somos',topShort:'Círculos cada luna',
  h1:'Una red internacional de conocimiento ancestral',
  lede:'Conscientia une a guardianes, aprendices y comunidades de todo el mundo para compartir la sabiduría de nuestros ancestros, con respeto, reciprocidad y cuidado por el camino espiritual de cada persona.',
  ctaJoin:'Únete a la red',ctaExplore:'Explorar conocimiento',
@@ -366,5 +366,6 @@ $('joinForm').addEventListener('submit',e=>{
 }
 </script>
 <script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
 </body>
 </html>

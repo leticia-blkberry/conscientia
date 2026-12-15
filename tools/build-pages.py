@@ -277,6 +277,7 @@ def page(slug, title, desc, body, es, search):
 <script>window.PAGE_ES={json.dumps(es_all, ensure_ascii=False)};</script>
 <script src="assets/i18n.js"></script>
 <script src="assets/nav.js"></script>
+<script src="assets/search.js"></script>
 </body>
 </html>
 '''

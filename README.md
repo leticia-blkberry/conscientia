@@ -75,3 +75,13 @@ for later). After changing `assets/site.css`, bump the `?v=` number on its link 
 Every page carries `<meta name="robots" content="noindex, nofollow">`, so search engines that respect it will not list the site or follow its links. The generators (`tools/build-pages.py`, `tools/build-hero-options.py`) add it to the pages they write; `index.html` and `404.html` have it by hand. Remove those tags when the site should become public.
 
 There is deliberately no `robots.txt` blocking crawlers: a crawler that is blocked never reads the `noindex` tag, and Google can then still list the bare address. (On a GitHub Pages project site a `robots.txt` in this folder would not be read anyway; only the one at the domain root counts.)
+
+## Site search
+
+The **Search** button in the top bar (or the `/` key) opens a search box that looks through every public page in the current language, ignoring accents and capitals. It reads `assets/search.json`. After changing any page text, rebuild that index:
+
+```
+node tools/build-search.js
+```
+
+It needs Node and Playwright, because it opens each page in a headless browser in English and Spanish. The portal's private content is encrypted and is never indexed.
