@@ -230,3 +230,33 @@ footer .flogo svg{filter:none}
 .srch-x2{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:var(--soft)}
 .srch mark{background:#E1E3CF;color:var(--ink);border-radius:3px;padding:0 1px;box-shadow:inset 0 -2px 0 #A5AA8C}
 @media(max-width:600px){.srch{margin-top:12px;max-height:calc(100dvh - 24px);border-radius:20px}.srch-head{padding-left:18px}.srch-form{padding:12px 18px 0}.srch-status{margin:10px 18px 6px}.srch-list{padding:0 6px 12px}}
+/* home hero, "Immersive forest": full-width forest video under a deep moss shade, the emblem turning
+   slowly in the canopy. The photo stands in when the video cannot play. Text is light on a scrim
+   of at least 55% #262922, so it stays readable over the brightest sky. */
+.hero{position:relative;isolation:isolate;min-height:min(86vh,800px);display:flex;align-items:flex-end;overflow:hidden;padding:0;background:#2B2E27 url(video/forest.jpg) center/cover;color:#FAF8F3}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgb(38 41 34 / .55) 0%,rgb(38 41 34 / .62) 35%,rgb(38 41 34 / .82) 70%,rgb(33 36 30 / .95) 100%),
+             linear-gradient(90deg,rgb(38 41 34 / .55) 0%,rgb(38 41 34 / .15) 60%,transparent 100%)}
+.hero .emb{position:absolute;right:max(5vw,16px);top:50%;width:min(36vw,440px);aspect-ratio:1;translate:0 -58%;color:#FAF8F3;opacity:.16;z-index:-1;animation:herospin 160s linear infinite;filter:none}
+@keyframes herospin{to{rotate:360deg}}
+.hero .in{width:100%;max-width:1200px;margin:0 auto;padding:clamp(96px,12vw,150px) max(5vw,16px) 40px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E6E2D9}
+.hero .eyebrow svg{width:20px;height:20px}
+.hero h1{font-size:clamp(40px,6.6vw,88px);font-weight:500;color:#FAF8F3;max-width:14ch;margin:18px 0 20px;text-shadow:0 2px 24px rgb(0 0 0 / .25)}
+.hero h1 em{font-style:normal;font-weight:400;color:#E6E2D9}
+.hero p.lede{font-size:clamp(17px,1.6vw,20px);line-height:1.6;max-width:56ch;color:#F1EEE7;margin:0}
+.hero .btns{margin-top:28px}
+.hero .btn{background:#FAF8F3;color:#393D35}
+.hero .btn:hover{background:#fff}
+.hero .btn.ghost{background:transparent;color:#FAF8F3;box-shadow:inset 0 0 0 2px rgb(250 248 243 / .85)}
+.hero .btn.ghost:hover{background:rgb(250 248 243 / .12)}
+.hero .btn:focus-visible,.hero a:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px}
+.hero .strip{display:flex;flex-wrap:wrap;gap:10px 28px;margin:44px 0 0;padding:22px 0 0;list-style:none;border-top:1px solid rgb(250 248 243 / .28);font-size:15px;color:#E6E2D9}
+.hero .strip li{display:inline-flex;align-items:center;gap:10px}
+.hero .strip li::before{content:"";width:8px;height:8px;border-radius:50%;background:#A5AA8C;box-shadow:0 0 0 4px rgb(165 170 140 / .25)}
+.hero .vidbtn{top:22px;bottom:auto;right:max(5vw,16px);z-index:2;background:rgb(250 248 243 / .92);color:#393D35}
+.hero .vidbtn:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px;box-shadow:0 0 0 6px #393D35}
+@media(max-width:900px){.hero .emb{top:22%;width:70vw;opacity:.12}}
+@media(max-width:560px){.hero{min-height:auto}.hero .strip{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.hero .emb{animation:none}}

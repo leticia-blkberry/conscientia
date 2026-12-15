@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1797320226">
+<link rel="stylesheet" href="assets/site.css?v=1797320557">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -34,20 +34,16 @@
 </nav>
 
 <main id="main" tabindex="-1">
-<header class="band hero sage" id="top">
-  <div class="wrap top">
-    <h1 data-i18n="h1">An international network of ancestral knowledge</h1>
-    <div>
-      <p data-i18n="lede">Conscientia connects keepers, learners and communities across the world to share the wisdom of our ancestors, with respect, reciprocity and care for each other's spiritual path.</p>
-      <div class="btns"><a class="btn" href="#join" data-i18n="ctaJoin">Join the network</a><a class="btn ghost" href="#library" data-i18n="ctaExplore">Explore knowledge</a></div>
-    </div>
-  </div>
-  <div class="wrap scenebox">
-    <div class="scene" id="sceneBox" role="img" data-i18n-aria="scene" aria-label="A great tree at dusk whose roots spread underground, linking glowing points of light that stand for communities">
-      <svg id="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"></svg>
-      <video id="sceneVid" muted loop playsinline preload="auto" poster="assets/video/forest.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/forest.mp4" type="video/mp4"></video>
-    </div>
-    <button type="button" class="vidbtn" id="vidBtn" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span data-i18n="vidPause">Pause video</span></button>
+<header class="hero" id="top" aria-labelledby="heroH">
+  <video id="sceneVid" muted loop playsinline preload="auto" poster="assets/video/forest.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/forest.mp4" type="video/mp4"></video>
+  <svg class="emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>
+  <button type="button" class="vidbtn" id="vidBtn" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span data-i18n="vidPause">Pause video</span></button>
+  <div class="in">
+    <span class="eyebrow"><svg aria-hidden="true" focusable="false"><use href="#cs"/></svg><span data-i18n="hEye">International network · since the roots</span></span>
+    <h1 id="heroH"><span data-i18n="hA1">Remember</span> <em data-i18n="hA2">what the forest knows</em></h1>
+    <p class="lede" data-i18n="lede">Conscientia connects keepers, learners and communities across the world to share the wisdom of our ancestors, with respect, reciprocity and care for each other's spiritual path.</p>
+    <div class="btns"><a class="btn" href="#join" data-i18n="ctaJoin">Join the network</a><a class="btn ghost" href="#library" data-i18n="ctaExplore">Explore knowledge</a></div>
+    <ul class="strip"><li data-i18n="s1">Online circles every new and full moon</li><li data-i18n="s2">In Spanish and English</li><li data-i18n="s3">Free membership, guided by elders</li></ul>
   </div>
 </header>
 
@@ -189,7 +185,7 @@ const ES={
  h1:'Una red internacional de conocimiento ancestral',
  lede:'Conscientia une a guardianes, aprendices y comunidades de todo el mundo para compartir la sabiduría de nuestros ancestros, con respeto, reciprocidad y cuidado por el camino espiritual de cada persona.',
  ctaJoin:'Únete a la red',ctaExplore:'Explorar conocimiento',
- sceneVid:'Vista hacia arriba en un bosque de árboles altos, con el sol entre las copas',vidPause:'Pausar video',vidPlay:'Reproducir video',
+ sceneVid:'Vista hacia arriba en un bosque de árboles altos, con el sol entre las copas',vidPause:'Pausar video',hEye:'Red internacional · desde las raíces',hA1:'Recuerda',hA2:'lo que el bosque sabe',s1:'Círculos en línea cada luna nueva y llena',s2:'En español e inglés',s3:'Membresía gratuita, guiada por los mayores',vidPlay:'Reproducir video',
  scene:'Un gran árbol al atardecer cuyas raíces se extienden bajo la tierra, uniendo puntos de luz que representan a las comunidades',
  whyH:'Por qué nos reunimos',
  whyP:'Cada cultura ha guardado su conocimiento en cantos, plantas, relatos, ceremonias y oficios. Mucho de ello vive solo en la memoria de los mayores. Somos un lugar de encuentro donde esas raíces vivas se reconocen, para que la sabiduría siga fluyendo hacia las nuevas generaciones.',
@@ -291,63 +287,15 @@ $('q').addEventListener('input',render);
 
 /* hero video: plays muted in a loop once the file loads; the illustration stays if it does not.
    It never starts on its own when the device asks for reduced motion, and it can always be paused. */
-{const v=$('sceneVid'),box=$('sceneBox'),vb=$('vidBtn');
+{const v=$('sceneVid'),vb=$('vidBtn');
  const still=matchMedia('(prefers-reduced-motion: reduce)');
  const label=()=>{const sp=vb.querySelector('span');const on=!v.paused;sp.dataset.i18n=on?'vidPause':'vidPlay';sp.dataset.en=on?'Pause video':'Play video';vb.classList.toggle('paused',!on);apply()};
- const ready=()=>{if(box.classList.contains('hasvid'))return;box.classList.add('hasvid');box.dataset.i18nAria='sceneVid';box.dataset.enAria='Looking up through a forest of tall trees, with sunlight shining through the canopy';vb.hidden=false;
-   if(!still.matches)v.play().catch(()=>{}).finally(label);else label()};
+ const ready=()=>{if(!vb.hidden)return;vb.hidden=false;if(!still.matches)v.play().catch(()=>{}).finally(label);else label()};
  v.addEventListener('loadeddata',ready);if(v.readyState>=2)ready();
  const gone=()=>{v.remove();vb.remove()};v.querySelector('source').addEventListener('error',gone);if(v.networkState===3)gone();
  v.addEventListener('play',label);v.addEventListener('pause',label);
  vb.addEventListener('click',()=>{v.paused?v.play().catch(()=>{}):v.pause()});}
 apply();
-
-/* hero scene: a tree under the galaxy, its roots carrying starlight to communities */
-const s=$('scene');let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const f1=n=>n.toFixed(1);
-const blob=(cx,cy,r,v,sy=.86,n=9)=>{const p=[];for(let i=0;i<n;i++){const a=i/n*2*Math.PI;const rr=r*(1-v/2+rnd()*v);p.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*sy])}
-  const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let m=mid(p[n-1],p[0]),d=`M${f1(m[0])} ${f1(m[1])}`;
-  for(let i=0;i<n;i++){const mm=mid(p[i],p[(i+1)%n]);d+=`Q${f1(p[i][0])} ${f1(p[i][1])} ${f1(mm[0])} ${f1(mm[1])}`}return d+'Z'};
-const G=340,TX=760;let roots='',pulses='',nodes='',canopy='',hi='',stars='',neb='',spiral='',cons='';
-/* Milky Way: nebula clouds and dense stars along a diagonal band */
-const NC=['#D9D5CB','#8E907F','#C4C1B5','#777B68'];
-for(let i=0;i<14;i++){const t=i/13,x=-40+t*1280,y=40+t*190+(rnd()-.5)*60;neb+=`<path d="${blob(x,y,70+rnd()*90,.5,.55)}" fill="${NC[i%4]}" opacity="${f1(.12+rnd()*.12)}"/>`}
-for(let i=0;i<260;i++){const band=i<150;const t=rnd();const x=band?t*1200:rnd()*1200;const y=band?40+t*190+(rnd()-.5)*110:rnd()*(G-20);
-  const r=rnd()<.08?1.9:.5+rnd()*1.1;const c=rnd()<.35?'#D9D5CB':'#FAF8F3';stars+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${c}" opacity="${f1(.45+rnd()*.55)}"/>`}
-/* spiral galaxy */
-const GX=270,GY=150;
-for(let arm=0;arm<2;arm++)for(let i=0;i<90;i++){const t=i/90,a=arm*Math.PI+t*3.4*Math.PI,r=8+t*110;
-  const x=GX+Math.cos(a)*r+(rnd()-.5)*12,y=GY+Math.sin(a)*r*.45+(rnd()-.5)*7;
-  spiral+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(.6+rnd()*1.6*(1-t*.6))}" fill="${t<.3?'#FAF8F3':'#D9D5CB'}" opacity="${f1(.5+rnd()*.5)}"/>`}
-/* a small constellation */
-const CS=[[930,70],[990,110],[1060,92],[1110,140],[1040,170]];
-cons=`<path d="M${CS.map(p=>p.join(' ')).join('L')}" stroke="#D9D5CB" stroke-width="1" fill="none" opacity=".5"/>`+CS.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#FAF8F3"/>`).join('');
-/* roots and communities */
-const pts=[];
-for(let i=0;i<15;i++){pts.push([40+i*80+rnd()*40,G+55+rnd()*120])}
-pts.forEach(([x,y],i)=>{
-  const mx=(TX+x)/2,my=G+(y-G)*.25+12;
-  const d=`M${TX} ${G+6}Q${f1(mx)} ${f1(my)} ${f1(x)} ${f1(y)}`;
-  roots+=`<path d="${d}" stroke="#777B68" stroke-width="${f1(4-Math.abs(x-TX)/400)}" fill="none" stroke-linecap="round"/>`;
-  pulses+=`<path class="pulse" d="${d}" stroke="#D9D5CB" stroke-width="3.5" fill="none" stroke-linecap="round" style="animation-delay:-${f1(rnd()*6)}s"/>`;
-  if(i&&i%2)roots+=`<path d="M${f1(pts[i-1][0])} ${f1(pts[i-1][1])}Q${f1((x+pts[i-1][0])/2)} ${f1(Math.max(y,pts[i-1][1])+34)} ${f1(x)} ${f1(y)}" stroke="#D9D5CB" stroke-width="1.4" fill="none" stroke-dasharray="2 6" stroke-linecap="round" opacity=".7"/>`;
-  nodes+=`<circle class="glow" cx="${f1(x)}" cy="${f1(y)}" r="17" fill="#D9D5CB" opacity=".3" style="animation-delay:-${f1(rnd()*4)}s"/><circle cx="${f1(x)}" cy="${f1(y)}" r="6" fill="#FAF8F3"/>`;
-});
-const C=[[760,150,120,'#3F4339'],[655,200,88,'#43473D'],[870,195,92,'#43473D'],[715,90,80,'#4A4E43'],[815,95,84,'#4A4E43'],[760,215,100,'#3F4339']];
-C.forEach(([x,y,r,c])=>{canopy+=`<path d="${blob(x,y,r,.22)}" fill="${c}" stroke="#D9D5CB" stroke-width="1.5" stroke-opacity=".45"/>`});
-C.slice(1).forEach(([x,y,r])=>{hi+=`<path d="${blob(x-r*.22,y-r*.28,r*.5,.3)}" fill="#777B68" opacity=".45"/>`});
-s.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#393D35"/><stop offset=".6" stop-color="#555948"/><stop offset="1" stop-color="#AAA99A"/></linearGradient><linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#393D35"/><stop offset="1" stop-color="#1E201B"/></linearGradient><radialGradient id="core" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FAF8F3"/><stop offset=".35" stop-color="#D9D5CB" stop-opacity=".55"/><stop offset="1" stop-color="#D9D5CB" stop-opacity="0"/></radialGradient><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="28"/></filter></defs>
-<rect width="1200" height="520" fill="url(#sky)"/><g filter="url(#soft)">${neb}</g>
-<ellipse cx="${GX}" cy="${GY}" rx="150" ry="70" fill="url(#core)"/>${stars}${spiral}${cons}
-<path d="M0 270C160 220 330 250 470 280S760 240 920 262 1120 250 1200 236V360H0Z" fill="#62665A"/>
-<path d="M0 300C200 270 400 312 600 296S960 280 1200 300V360H0Z" fill="#474B41"/>
-<path d="M0 ${G}C260 ${G-16} 480 ${G+14} 760 ${G}S1100 ${G-14} 1200 ${G}V520H0Z" fill="url(#soil)"/>
-<path d="M0 ${G}C260 ${G-16} 480 ${G+14} 760 ${G}S1100 ${G-14} 1200 ${G}" fill="none" stroke="#D9D5CB" stroke-width="3" stroke-linecap="round" opacity=".9"/>
-${roots}${pulses}${nodes}
-<path d="M740 ${G+6}C746 280 738 240 734 200C744 190 776 190 786 200C782 240 774 280 780 ${G+6}Z" fill="#43473D"/>
-<path d="M762 ${G+6}C764 280 762 240 762 196C772 194 780 196 786 200C782 240 774 280 780 ${G+6}Z" fill="#393D35"/>
-<path d="M752 250C730 232 712 222 694 214M770 236C792 220 812 210 832 206" stroke="#43473D" stroke-width="11" stroke-linecap="round" fill="none"/>
-${canopy}${hi}`;
 
 const stamp=()=>new Date().toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric'});
 $('shareForm').addEventListener('submit',e=>{

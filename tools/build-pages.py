@@ -5,7 +5,7 @@ import re, random, html, json
 
 src = open('index.html', encoding='utf-8').read()
 FAV = '\n'.join(re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>', src))
-BODY_TOP = src[src.index('<body>') + len('<body>'):src.index('<header class="band hero')]
+BODY_TOP = src[src.index('<body>') + len('<body>'):src.index('<header class="hero"')]
 CSS_HREF = re.search(r'href="(assets/site\.css[^"]*)"', src).group(1)  # same cache-busting version as the home page
 FOOT = src[src.index('<footer class="band">'):src.index('</footer>') + len('</footer>')]
 # links in the shared header/footer point back to the home page
