@@ -442,9 +442,13 @@ RES_CATS = [
    ['Wayuu', 'Colombia'], ['Wayuu', 'Colombia']),
  ]),
  dict(id='handouts', name=('Handouts', 'Material descargable'), icon='doc', soon=True, items=[
+  ('La Dieta del Perdón', 'La Dieta del Perdón', 'Conscientia · in Spanish', None,
+   'Seven days of written affirmations to let go of the past and open to love, as preparation for your ceremony.',
+   'Siete días de afirmaciones escritas para liberar el pasado y abrirte al amor, como preparación para tu ceremonia.',
+   ['Ceremony', 'Forgiveness'], ['Ceremonia', 'Perdón']),
   ('Caring for ancestral knowledge', 'Cuidar el conocimiento ancestral', 'Conscientia', None,
-   'Our five agreements on one page: consent, attribution, reciprocity, not for sale, elders lead.',
-   'Nuestros cinco acuerdos en una página: consentimiento, atribución, reciprocidad, no está en venta, guían los mayores.',
+   'Our six agreements on one page: consent, attribution, reciprocity, not for sale, elders lead, care for each other.',
+   'Nuestros seis acuerdos en una página: consentimiento, atribución, reciprocidad, no está en venta, guían los mayores, cuidarnos mutuamente.',
    ['Ethics'], ['Ética']),
   ('Preparing for an online circle', 'Prepararte para un círculo en línea', 'Conscientia', None,
    'What to expect, how to take part, and how to care for what is shared in the circle.',
@@ -508,6 +512,9 @@ def resources():
             kk = f'{c["id"]}{n}'
             es[kk + 'd'] = des
             meta = E(by) + (f' · {year}' if year else '')
+            if by == 'Conscientia · in Spanish':
+                es[kk + 'b'] = 'Conscientia · en español'
+                meta = f'<span data-i18n="{kk}b">{E(by)}</span>'
             if by.startswith(('Singer', 'Cantante')):
                 es[kk + 'b'] = {'Singer, Mexico': 'Cantante, México', 'Singer, Peru': 'Cantante, Perú'}[by]
                 meta = f'<span data-i18n="{kk}b">{E(by)}</span>'

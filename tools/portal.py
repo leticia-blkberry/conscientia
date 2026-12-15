@@ -32,6 +32,7 @@ ITER = 600_000
 NAMES = {  # download names for handouts; anything else keeps its own file name
     'agreements': {'en': 'Conscientia - Caring for ancestral knowledge.pdf', 'es': 'Conscientia - Cuidar el conocimiento ancestral.pdf'},
     'circle': {'en': 'Conscientia - Preparing for an online circle.pdf', 'es': 'Conscientia - Prepararte para un circulo en linea.pdf'},
+    'perdon': {'en': 'Conscientia - La Dieta del Perdon.pdf', 'es': 'Conscientia - La Dieta del Perdon.pdf'},
     'medicines': {'en': 'Conscientia - Ancestral medicines, questions to ask first.pdf', 'es': 'Conscientia - Medicinas ancestrales, preguntas antes de participar.pdf'},
 }
 b64 = lambda b: base64.b64encode(b).decode()
