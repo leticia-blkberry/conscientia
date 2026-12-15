@@ -191,7 +191,10 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .btn,nav .links a.navcta,.menu,.vidbtn,.soon,.lang button[aria-pressed=true],.dd .ddbtn:focus-visible{box-shadow:var(--shadow-sm)}
 .btn:hover,nav .links a.navcta:hover,.soon:hover,.vidbtn:hover{box-shadow:var(--shadow-md)}
 .btn:active,nav .links a.navcta:active{box-shadow:0 1px 2px rgb(57 61 53 / .18)}
-/* footer: sage green #A5AA8C; text darkened to keep AA contrast on it */
-footer{background:#A5AA8C;color:#2E312A;border-top-color:#8E937A}
-footer h3,footer a,footer .flogo{color:#262922}
-footer a:hover{color:#000}
+/* footer: deep moss #393D35 with light text (off-white 10.9:1, stone 8.4:1) */
+footer{background:#393D35;color:#D9D5CB;border-top:0}
+footer h3,footer a,footer .flogo{color:#FAF8F3}
+footer a{text-decoration-color:rgb(250 248 243 / .55)}
+footer a:hover{color:#fff;text-decoration-color:#fff}
+footer a:focus-visible{outline-color:#FAF8F3}
+footer .flogo svg{filter:none}
