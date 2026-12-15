@@ -93,3 +93,9 @@ It needs Node and Playwright, because it opens each page in a headless browser i
 ## Motion
 
 `assets/motion.js` and the "motion" block at the end of `assets/site.css`: pages dissolve into each other (cross-document view transitions, in browsers that support them), the home hero opens like a film, and sections drift into focus as they scroll into view. A line in each page's `<head>` turns this on only when the device does not ask for reduced motion; with reduced motion, everything appears at once.
+
+## Building
+
+Run `tools/build.sh` after any change. It regenerates the pages, rebuilds the search index and then strips every comment from the HTML, CSS and JavaScript the browser loads (`tools/strip-comments.js`, which needs Node with `terser` available, e.g. `npm i -g terser`). The site's own code is kept comment-free.
+
+Titles are shown in Title Case with a two-colour accent by `assets/titles.js`.

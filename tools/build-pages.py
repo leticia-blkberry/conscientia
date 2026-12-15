@@ -280,6 +280,7 @@ def page(slug, title, desc, body, es, search):
 <script src="assets/nav.js"></script>
 <script src="assets/search.js"></script>
 <script src="assets/motion.js"></script>
+<script src="assets/titles.js"></script>
 </body>
 </html>
 '''
@@ -660,51 +661,132 @@ def slugify(s):
     s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
 
+DI = {
+ 'moment': '<circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 15v9l6 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ 'write': '<path d="M12 36l3-10 17-17a3.5 3.5 0 0 1 5 5L20 31z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M28 13l5 5M12 36h24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ 'listen': '<path d="M24 38s-13-7.5-13-17a7 7 0 0 1 13-3.6A7 7 0 0 1 37 21c0 9.5-13 17-13 17z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 24h4l2-4 3 8 2-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+ 'grow': '<path d="M24 40V22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 26c-8 0-12-5-12-12 8 0 12 5 12 12zM24 22c0-6 4-10 11-10 0 6-4 10-11 10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 40h20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ 'fire': '<path d="M24 41c-7 0-12-5-12-11 0-8 8-11 7-19 6 3 9 8 8 13 2-1 3-3 3-5 4 3 6 7 6 11 0 6-5 11-12 11z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 41c-3 0-5-2-5-5 0-4 5-5 5-9 3 2 5 5 5 9 0 3-2 5-5 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ 'history': '<path d="M14 10h17a4 4 0 0 1 4 4v24H18a4 4 0 0 1-4-4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 18h10M19 24h10M19 30h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ 'love': '<path d="M19 33s-10-6-10-13a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M31 37s-6-3.8-6-8.3a3.6 3.6 0 0 1 6-2 3.6 3.6 0 0 1 6 2c0 4.5-6 8.3-6 8.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ 'parents': '<circle cx="17" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="31" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M9 38v-6a8 8 0 0 1 16 0M23 38v-6a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>',
+ 'self': '<circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M24 31s-7-4.2-7-9a3.8 3.8 0 0 1 7-2 3.8 3.8 0 0 1 7 2c0 4.8-7 9-7 9z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>',
+ 'divine': '<circle cx="24" cy="24" r="6.5" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M24 8v5M24 35v5M8 24h5M35 24h5M12.7 12.7l3.5 3.5M31.8 31.8l3.5 3.5M12.7 35.3l3.5-3.5M31.8 16.2l3.5-3.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>',
+ 'roots': '<path d="M24 26V10" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M24 18c-5 0-8-3-8-8 5 0 8 3 8 8zM24 15c4 0 7-3 7-7-4 0-7 3-7 7z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M8 26h32M24 26c0 6-6 7-10 12M24 26c0 6 6 7 10 12M24 26v13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>',
+ 'thanks': '<path d="M8 30c4-1 8 0 11 3l5 4 5-4c3-3 7-4 11-3" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 10v4M14 14l2.5 3M34 14l-2.5 3" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M17 27a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>',
+ 'seed': '<path d="M24 6c1 10 5 14 15 15-10 1-14 5-15 15-1-10-5-14-15-15 10-1 14-5 15-15z" fill="currentColor"/>',
+}
+STEP_ICONS = ['moment', 'write', 'listen', 'grow', 'fire']
+DAY_ICONS = ['history', 'love', 'parents', 'self', 'divine', 'roots', 'thanks']
+
 def dieta():
-    lines = open('content/dieta-del-perdon.txt', encoding='utf-8').read().split('\n')
-    h = ''
-    in_list = in_day = next_aff = False
+    lines = [l for l in open('content/dieta-del-perdon.txt', encoding='utf-8').read().split('\n')]
+    is_caps = lambda l: l == l.upper() and re.search(r'[A-ZÁÉÍÓÚÑ]{3}', l)
+    ico = lambda k, cls='': f'<svg class="{cls}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">{DI[k]}</svg>'
+    body_lines = [l for l in lines[2:]]
+    intro, sections, cur = [], [], None
+    for l in body_lines:
+        if not l.strip():
+            continue
+        if is_caps(l) and ' | ' not in l:
+            cur = {'h': l, 'items': []}
+            sections.append(cur)
+            continue
+        (cur['items'] if cur else intro).append(l)
     used = set()
     def uid(s):
         base = slugify(s)[:40] or 'parte'; i = base; n = 2
         while i in used: i = f'{base}-{n}'; n += 1
         used.add(i); return i
-    for l in lines[2:]:
-        if not l.strip():
-            if in_list: h += '</ul>'; in_list = False
-            continue
-        if l.startswith('* '):
-            if not in_list: h += '<ul class="ready">'; in_list = True
-            h += f'<li>{E(l[2:])}</li>'; continue
-        if in_list: h += '</ul>'; in_list = False
-        if next_aff:
-            h += f'<blockquote>{E(l)}</blockquote>'; next_aff = False; continue
-        caps = l == l.upper() and re.search(r'[A-ZÁÉÍÓÚÑ]{3}', l)
-        if caps and ' | ' in l:
-            if in_day: h += '</section>'
-            d, t_ = l.split(' | ', 1)
-            h += f'<section class="day" id="{uid(d)}"><h3><span class="dname">{E(d)}</span><span class="sep" aria-hidden="true"> | </span><span class="dtitle">{E(t_)}</span></h3>'
-            in_day = True; continue
-        if caps:
-            if in_day: h += '</section>'; in_day = False
-            h += f'<h2 id="{uid(l)}">{E(l)}</h2>'; continue
+    P = lambda l, cls='': f'<p class="{cls}">{E(l)}</p>' if cls else f'<p>{E(l)}</p>'
+
+    s_how, s_days, s_prep, s_end = sections
+    out = ''
+
+    out += '<section class="band dz-intro"><div class="wrap dz-introw">'
+    out += f'<p class="dz-lead">{E(intro[0])}</p><div class="dz-introc">'
+    for l in intro[1:-1]:
+        out += P(l)
+    out += f'</div><figure class="dz-key"><span class="dz-keyic">{ico("seed")}</span><p>{E(intro[-1])}</p></figure>'
+    out += '</div></section>'
+
+    how_id = uid(s_how['h'])
+    it = s_how['items']
+    out += f'<section class="band dz-how"><div class="wrap"><h2 id="{how_id}">{E(s_how["h"])}</h2><p class="dz-sub">{E(it[0])}</p><ol class="dz-steps">'
+    steps, st = [], None
+    for l in it[1:]:
         if re.match(r'^\d\. ', l):
-            if in_day: h += '</section>'; in_day = False
-            h += f'<h3 class="step" id="{uid(l)}"><span class="n">{l[:2]}</span> {E(l[3:])}</h3>'; continue
-        if re.match(r'^Opción \d\. ', l):
-            h += f'<h4>{E(l)}</h4>'; continue
-        if l == 'Afirmación:':
-            h += f'<p class="aff">{E(l)}</p>'; next_aff = True; continue
-        if l.startswith('Importante:'):
-            h += f'<p class="warn"><strong>Importante:</strong>{E(l[11:])}</p>'; continue
-        h += f'<p>{E(l)}</p>'
-    if in_list: h += '</ul>'
-    if in_day: h += '</section>'
-    h = re.sub(r'<p>([^<]*)</p>$', r'<p class="closing">\1</p>', h)
+            st = {'h': l, 'items': []}; steps.append(st)
+        else:
+            st['items'].append(l)
+    for i, s_ in enumerate(steps):
+        last = i == len(steps) - 1
+        body = ''
+        if last:
+            items = s_['items']
+            o1 = items.index(next(x for x in items if x.startswith('Opción 1.')))
+            o2 = items.index(next(x for x in items if x.startswith('Opción 2.')))
+            imp = next(x for x in items if x.startswith('Importante:'))
+            body += ''.join(P(x) for x in items[:o1])
+            body += '<div class="dz-opts">'
+            body += f'<div class="dz-opt"><h4>{E(items[o1])}</h4>{P(items[o1 + 1])}</div>'
+            body += f'<div class="dz-opt"><h4>{E(items[o2])}</h4>{P(items[o2 + 1])}</div></div>'
+            rest = [x for x in items[o2 + 2:] if x != imp]
+            body += f'<div class="dz-ritual">{"".join(P(x) for x in rest)}</div>'
+            body += f'<p class="dz-warn"><strong>Importante:</strong>{E(imp[11:])}</p>'
+        else:
+            first, more = s_['items'][0], s_['items'][1:]
+            body += P(first, 'dz-first') + ''.join(P(x) for x in more)
+        num, title = s_['h'][:2], s_['h'][3:]
+        out += (f'<li class="dz-step{" dz-step-wide" if last else ""}" id="{uid(s_["h"])}"><div class="dz-stephead">'
+                f'<span class="dz-ic">{ico(STEP_ICONS[i])}</span><h3><span class="n">{num}</span> {E(title)}</h3></div>{body}</li>')
+    out += '</ol></div></section>'
+
+    days_id = uid(s_days['h'])
+    it = s_days['items']
+    days, d = [], None
+    for l in it[1:]:
+        if ' | ' in l and is_caps(l):
+            name, title = l.split(' | ', 1)
+            d = {'name': name, 'title': title, 'items': []}; days.append(d)
+        else:
+            d['items'].append(l)
+    out += (f'<section class="dz-photo" aria-labelledby="{days_id}"><div class="wrap"><h2 id="{days_id}">{E(s_days["h"])}</h2>'
+            f'<p>{E(it[0])}</p><nav class="dz-week" aria-label="7" data-i18n-aria="dWeek"><ol>')
+    for i, dd in enumerate(days):
+        did = uid(dd['name'])
+        dd['id'] = did
+        out += f'<li><a href="#{did}"><span class="dz-wic">{ico(DAY_ICONS[i])}</span><span class="dz-wn">{E(dd["name"])}</span></a></li>'
+    out += '</ol></nav></div></section>'
+    out += '<section class="band dz-days"><div class="wrap"><ol class="dz-timeline">'
+    for i, dd in enumerate(days):
+        items = dd['items']
+        assert items[0] == 'Afirmación:'
+        aff, paras = items[1], items[2:]
+        out += (f'<li class="dz-day" id="{dd["id"]}"><span class="dz-dot" aria-hidden="true">{ico(DAY_ICONS[i])}</span><div class="dz-card">'
+                f'<h3><span class="dname">{E(dd["name"])}</span><span class="sep" aria-hidden="true"> | </span><span class="dtitle">{E(dd["title"])}</span></h3>'
+                f'<div class="dz-aff"><p class="aff">Afirmación:</p><blockquote>{E(aff)}</blockquote></div>'
+                f'<div class="dz-notes">{"".join(P(x) for x in paras)}</div></div></li>')
+    out += '</ol></div></section>'
+
+    prep_id = uid(s_prep['h'])
+    it = s_prep['items']
+    paras = [x for x in it if not x.startswith('* ')]
+    ready = [x[2:] for x in it if x.startswith('* ')]
+    out += f'<section class="band dz-prep"><div class="wrap"><h2 id="{prep_id}">{E(s_prep["h"])}</h2><div class="dz-prepw"><div>{"".join(P(x) for x in paras)}</div><ul class="dz-ready">'
+    out += ''.join(f'<li><span aria-hidden="true">{ico("seed")}</span>{E(x)}</li>' for x in ready)
+    out += '</ul></div></div></section>'
+
+    end_id = uid(s_end['h'])
+    it = s_end['items']
+    out += (f'<section class="dz-end" aria-labelledby="{end_id}"><div class="wrap"><svg class="dz-emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg><h2 id="{end_id}">{E(s_end["h"])}</h2>'
+            f'{"".join(P(x) for x in it[:-1])}<p class="closing">{E(it[-1])}</p></div></section>')
+
     es = {'resH': 'Recursos', 'dLang': 'Texto original en español.', 'dPdf': 'Descargar el PDF (estudiantes, en el portal)',
-          'dPrint': 'Imprimir', 'dBack': 'Volver a Recursos', 'dSkipDays': 'Ir a los 7 días'}
+          'dPrint': 'Imprimir', 'dBack': 'Volver a Recursos', 'dWeek': 'Los 7 días', 'dJump': 'En esta página'}
+    jump = ''.join(f'<a href="#{i}">{E(h)}</a>' for i, h in [(how_id, s_how['h']), (days_id, s_days['h']), (prep_id, s_prep['h']), (end_id, s_end['h'])])
     body = f"""
-<header class="band hero mhero" id="top">
+<header class="band hero mhero dz-hero" id="top">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><a href="recursos.html#handouts"><span data-i18n="resH">Resources</span></a><span aria-hidden="true">›</span><span aria-current="page" lang="es">La Dieta del Perdón</span></nav>
     <div class="top">
@@ -715,43 +797,90 @@ def dieta():
         <div class="dact"><a class="btn" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="dPdf">Download the PDF (students, in the portal)</span></a><button type="button" class="btn ghost" onclick="print()" data-i18n="dPrint">Print</button></div>
       </div>
     </div>
+    <nav class="jump dz-jump" aria-label="On this page" data-i18n-aria="dJump" lang="es">{jump}</nav>
   </div>
 </header>
-
-<section class="band">
-  <article class="wrap dieta" lang="es">{h}</article>
-</section>
-
+<div class="dieta" lang="es">{out}</div>
 <section class="band">
   <div class="wrap"><a class="btn ghost" href="recursos.html#handouts" data-i18n="dBack">Back to Resources</a></div>
 </section>"""
     css = """<style>
-.dieta{max-width:760px}
 .dieta p{font-size:18px;line-height:1.7;margin:0 0 12px}
-.dieta h2{font-size:clamp(22px,2.6vw,28px);letter-spacing:.04em;margin:48px 0 16px;padding-top:28px;border-top:1px solid var(--line)}
-.dieta>:first-child{margin-top:0}
-.dieta h3.step{display:flex;align-items:center;gap:12px;font-size:21px;margin:30px 0 10px}
-.dieta h3.step .n{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--moss);color:var(--onmoss);font:600 15px "DM Sans",sans-serif;box-shadow:var(--shadow-sm)}
-.dieta h4{font-size:18px;margin:20px 0 6px;color:var(--ink)}
-.dieta .day{background:var(--card);border-radius:28px;padding:26px clamp(20px,3vw,34px) 14px;margin:0 0 18px;box-shadow:var(--shadow-md)}
-.dieta .day h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:20px;margin:0 0 14px;letter-spacing:.02em}
-.dieta .dname{background:var(--moss);color:var(--onmoss);padding:4px 12px;border-radius:999px;font:600 13px "DM Sans",sans-serif;letter-spacing:.12em}
-.dieta .sep{display:none}
-.dieta .aff{font:600 13px "DM Sans",sans-serif;letter-spacing:.08em;color:var(--soft);margin:6px 0 4px}
-.dieta blockquote{margin:0 0 16px;padding:6px 0 6px 18px;border-left:3px solid #A5AA8C;font:italic 400 20px/1.55 Georgia,"DejaVu Serif",serif;color:var(--ink)}
-.dieta .warn{background:var(--card);border-left:4px solid var(--moss);padding:14px 18px;border-radius:14px;box-shadow:var(--shadow-sm)}
-.dieta ul.ready{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:10px}
-.dieta ul.ready li{position:relative;padding:14px 18px 14px 44px;background:var(--card);border-radius:18px;font-size:18px;box-shadow:var(--shadow-sm)}
-.dieta ul.ready li::before{content:"";position:absolute;left:18px;top:50%;width:10px;height:10px;translate:0 -50%;border-radius:50%;background:#A5AA8C;box-shadow:0 0 0 4px rgb(165 170 140 / .3)}
-.dieta p.closing{font:italic 400 clamp(22px,2.6vw,28px)/1.4 Georgia,"DejaVu Serif",serif;text-align:center;margin:40px 0 0;color:var(--moss)}
+.dieta h2{font-size:clamp(28px,3.6vw,44px);margin:0 0 14px}
+.dz-sub{font-size:20px!important;color:var(--soft);max-width:60ch;margin-bottom:34px!important}
+.dz-introw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 64px;align-items:start}
+.dz-lead{font:400 clamp(22px,2.4vw,28px)/1.5 Outfit,sans-serif!important;color:var(--ink);margin:0!important}
+.dz-introc p{color:var(--soft)}
+.dz-key{grid-column:1/-1;margin:8px 0 0;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:center;background:var(--moss);color:var(--onmoss);border-radius:28px;padding:26px clamp(22px,4vw,44px);box-shadow:var(--shadow-md)}
+.dz-key p{margin:0!important;font:italic 400 clamp(19px,2vw,23px)/1.55 Georgia,"DejaVu Serif",serif!important;color:var(--onmoss)}
+.dz-keyic{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgb(250 248 243 / .12);color:#C9CDB0}
+.dz-keyic svg{width:28px;height:28px}
+.dz-how{background:var(--sage)}
+.dz-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.dz-step{background:var(--card);border-radius:28px;padding:26px clamp(20px,3vw,32px) 16px;box-shadow:var(--shadow-md)}
+.dz-step p{font-size:16.5px;color:var(--soft)}
+.dz-step p.dz-first{font-size:18px;color:var(--ink)}
+.dz-step-wide{grid-column:1/-1}
+.dz-stephead{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.dz-stephead h3{font-size:22px;margin:0}
+.dz-stephead .n{display:none}
+.dz-ic{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--moss);color:#FAF8F3;box-shadow:var(--shadow-sm)}
+.dz-ic svg{width:30px;height:30px}
+.dz-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.dz-opt{background:var(--sage);border-radius:20px;padding:18px 20px 8px}
+.dz-opt h4{font-size:18px;margin:0 0 6px}
+.dz-ritual{border-left:3px solid #A5AA8C;padding-left:18px;margin:16px 0}
+.dz-ritual p{font-style:italic}
+.dz-warn{display:block;background:#393D35;color:#FAF8F3!important;border-radius:18px;padding:14px 18px!important;font-size:16px!important}
+.dz-photo{position:relative;isolation:isolate;color:#FAF8F3;padding:clamp(70px,10vw,130px) max(5vw,16px) clamp(40px,6vw,64px);background:#2B2E27 url(assets/video/forest.jpg) center/cover}
+.dz-photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(38 41 34 / .62),rgb(33 36 30 / .9))}
+.dz-photo h2{color:#FAF8F3}
+.dz-photo .t2{color:#C9CDB0}
+.dz-photo p{font-size:20px!important;color:#F1EEE7;max-width:60ch}
+.dz-week ol{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.dz-week a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border-radius:20px;background:rgb(250 248 243 / .1);color:#FAF8F3;text-decoration:none;font:600 14px "DM Sans",sans-serif;min-height:44px;border:1px solid rgb(250 248 243 / .22)}
+.dz-week a:hover{background:rgb(250 248 243 / .2)}
+.dz-week a:focus-visible{outline:3px solid #FAF8F3;outline-offset:2px}
+.dz-wic svg{width:30px;height:30px;color:#C9CDB0}
+.dz-timeline{list-style:none;margin:0 auto;padding:0;max-width:880px;position:relative}
+.dz-timeline::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;width:2px;background:linear-gradient(#A5AA8C,#777B68)}
+.dz-day{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:22px;margin-bottom:26px;scroll-margin-top:90px}
+.dz-dot{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--moss);color:#FAF8F3;box-shadow:0 0 0 6px var(--bg),var(--shadow-sm)}
+.dz-dot svg{width:28px;height:28px}
+.dz-card{background:var(--card);border-radius:28px;padding:24px clamp(20px,3vw,34px) 12px;box-shadow:var(--shadow-md)}
+.dz-card h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:21px;margin:0 0 16px}
+.dname{background:var(--moss);color:var(--onmoss);padding:4px 12px;border-radius:999px;font:600 13px "DM Sans",sans-serif;letter-spacing:.1em}
+.sep{display:none}
+.dz-aff{background:#E9EAE0;border-radius:22px;padding:16px 22px 18px;margin:0 0 16px}
+.dz-aff .aff{font:600 13px "DM Sans",sans-serif!important;letter-spacing:.08em;color:var(--soft);margin:0 0 4px!important}
+.dz-aff blockquote{margin:0;font:italic 400 clamp(19px,2vw,23px)/1.5 Georgia,"DejaVu Serif",serif;color:var(--ink)}
+.dz-notes p{font-size:16.5px;color:var(--soft)}
+.dz-prepw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 56px;align-items:start}
+.dz-ready{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dz-ready li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:20px;padding:16px 16px;font-size:16.5px;line-height:1.45;box-shadow:var(--shadow-sm)}
+.dz-ready li span{flex:none;color:#6A6E5A}
+.dz-ready li svg{width:22px;height:22px}
+.dz-end{background:#393D35;color:#E6E2D9;text-align:center;padding:clamp(64px,9vw,120px) max(5vw,16px)}
+.dz-end .wrap{max-width:760px}
+.dz-end h2{color:#FAF8F3}
+.dz-end .t2{color:#C9CDB0}
+.dz-end p{color:#E6E2D9}
+.dz-end p.closing{font:italic 400 clamp(26px,3.4vw,38px)/1.35 Georgia,"DejaVu Serif",serif;color:#FAF8F3;margin:34px 0 0}
+.dz-emb{width:72px;height:72px;color:#C9CDB0;margin:0 auto 18px;display:block}
 .dlang{margin:14px 0 0}
 .dact{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .dact .btn svg{width:18px;height:18px;margin-right:8px;vertical-align:-3px}
-@media print{.topbar,body>nav,footer,.dact,.crumbs,.band:last-of-type{display:none!important}.dieta .day,.dieta ul.ready li,.dieta .warn{box-shadow:none;border:1px solid #ccc}}
+.dz-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.dz-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;box-shadow:var(--shadow-sm)}
+.dz-jump a:hover{border-color:var(--brand)}
+@media(max-width:900px){.dz-introw,.dz-prepw{grid-template-columns:minmax(0,1fr)}.dz-steps{grid-template-columns:minmax(0,1fr)}.dz-week ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.dz-opts,.dz-ready{grid-template-columns:minmax(0,1fr)}.dz-week ol{grid-template-columns:repeat(2,minmax(0,1fr))}.dz-day{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:18px}.dz-dot,.dz-timeline::before{display:none}.dz-card{padding:20px 18px 8px;border-radius:24px}.dz-aff{padding:14px 16px;border-radius:18px}.dz-aff blockquote{font-size:18.5px}.dz-step{padding:22px 18px 10px}.dz-key{grid-template-columns:minmax(0,1fr)}.dz-ic{width:48px;height:48px}.dz-ic svg{width:24px;height:24px}}
+@media print{.topbar,body>nav,footer,.dact,.crumbs,.dz-jump,.dz-week,.band:last-of-type{display:none!important}.dz-photo,.dz-end{background:none!important;color:#000}.dz-photo *,.dz-end *{color:#000!important}.dz-step,.dz-card,.dz-ready li,.dz-key{box-shadow:none;border:1px solid #ccc}}
 </style>"""
     search = 'La Dieta del Perdón: a seven-day forgiveness practice of written affirmations, shared by Conscientia in Spanish, as preparation for a ceremony.'
-    out = page('dieta-del-perdon', ('La Dieta del Perdón', 'La Dieta del Perdón'), 'La Dieta del Perdón: siete días para liberar el pasado, reconciliarte contigo y abrirte al amor.', body, es, search)
-    return out.replace('</head>', css + '\n</head>', 1)
+    out_html = page('dieta-del-perdon', ('La Dieta del Perdón', 'La Dieta del Perdón'), 'La Dieta del Perdón: siete días para liberar el pasado, reconciliarte contigo y abrirte al amor.', body, es, search)
+    return out_html.replace('</head>', css + '\n</head>', 1)
+
 
 open('dieta-del-perdon.html', 'w', encoding='utf-8').write(dieta())
 print('written accesibilidad')

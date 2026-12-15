@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('mo');setTimeout(function(){if(!window.csMotion)d.classList.remove('mo')},2500)})(document.documentElement)</script>
+<script>(function(d) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  d.classList.add('mo');
+  setTimeout(function() {
+    if (!window.csMotion) d.classList.remove('mo');
+  }, 2500);
+})(document.documentElement);</script>
 <meta name="robots" content="noindex, nofollow">
 <title>Hero options · Conscientia</title>
 <meta name="claude:search" content="The resources page of the Conscientia website: recommended books, music, films and handouts about ancestral knowledge, in sections with cards, in English and Spanish. White page with midnight-blue accents.">
@@ -13,9 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1797367846">
+<link rel="stylesheet" href="assets/site.css?v=1797368768">
 <style>
-/* medicine pages: same system as the home page, plus reading layout */
 .crumbs{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border:0;font-size:14px;color:var(--soft);margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px}
 .crumbs a{color:var(--soft)}
 .crumbs a:hover{color:var(--ink)}
@@ -70,13 +75,10 @@ nav.jump{position:static;z-index:auto;background:none;backdrop-filter:none;-webk
 section.rsec{scroll-margin-top:90px}
 </style>
 <style>
-/* ---- review chrome ---- */
 .optlabel{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px max(5vw,16px) 14px;background:var(--card);border-bottom:1px solid var(--line)}
 .optlabel b{font:600 13px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .optlabel span{font-size:15px;color:var(--soft);max-width:70ch}
 .optsep{height:56px;background:var(--bg)}
-
-/* ---- shared ---- */
 .hx-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hx-pause{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;font:600 14px "DM Sans",sans-serif;cursor:pointer;box-shadow:var(--shadow-sm)}
 .hx-pause svg{width:16px;height:16px}
@@ -85,8 +87,6 @@ section.rsec{scroll-margin-top:90px}
 .hx-pause:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px;box-shadow:0 0 0 6px #393D35}
 .hx-eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .hx-eyebrow svg{width:20px;height:20px}
-
-/* ================= OPTION A — Bosque inmersivo ================= */
 .hxa{position:relative;isolation:isolate;min-height:min(88vh,820px);display:flex;align-items:flex-end;overflow:hidden;background:#2B2E27 url(assets/video/forest.jpg) center/cover;color:#FAF8F3}
 .hxa video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hxa::before{content:"";position:absolute;inset:0;z-index:-1;
@@ -108,8 +108,6 @@ section.rsec{scroll-margin-top:90px}
 .hxa .strip span{display:inline-flex;align-items:center;gap:10px}
 .hxa .strip i{width:8px;height:8px;border-radius:50%;background:#A5AA8C;box-shadow:0 0 0 4px rgb(165 170 140 / .25)}
 .hxa .hx-pause{right:max(5vw,16px);top:22px;background:rgb(250 248 243 / .92);color:#393D35}
-
-/* ================= OPTION B — Tierra y raíz (editorial) ================= */
 .hxb{position:relative;overflow:hidden;background:#FAF8F3;color:var(--ink)}
 .hxb::before{content:"";position:absolute;left:-12vw;bottom:-28vw;width:58vw;height:58vw;border-radius:50%;background:#E6E2D9;z-index:0}
 .hxb .in{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,96px) max(5vw,16px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
@@ -137,7 +135,6 @@ section.rsec{scroll-margin-top:90px}
 .hxb .note b i{width:10px;height:10px;border-radius:50%;background:#393D35;box-shadow:inset -3px 0 0 #D9D5CB}
 .hxb .hx-pause{left:16px;bottom:16px;background:rgb(57 61 53 / .86);color:#FAF8F3}
 .hxb .roots{position:absolute;left:0;right:0;bottom:0;height:90px;z-index:0;color:#C2BEB3;pointer-events:none}
-
 @media (max-width:900px){
   .hxb .in{grid-template-columns:1fr}
   .hxb .art{width:min(86%,420px);margin-top:8px}
@@ -238,26 +235,149 @@ section.rsec{scroll-margin-top:90px}
   </div>
 </footer>
 
-<script>window.PAGE_ES={"home": "Inicio", "med": "Medicinas Ancestrales", "hOrigins": "De dónde viene", "hHonour": "Cómo se honra", "hMeaning": "Qué significa", "hCare": "Cuidado y seguridad", "hRespect": "Respeto a sus pueblos", "hOthers": "Otras medicinas ancestrales", "careIntro": "Consulta siempre primero a un médico y participa solo con guías tradicionales experimentados del linaje. Esta página no explica cómo prepararla ni dosificarla.", "ctaShare": "Comparte una enseñanza", "ctaAll": "Ver todas las medicinas ancestrales", "readMore": "Leer más", "sample": "Esta página es una introducción escrita como ejemplo. Antes de publicarla, debe revisarse con guardianes de la tradición.", "resH": "Recursos", "resSub": "Libros, música, películas y material descargable recomendados por la red", "resIntro": "Una selección para seguir aprendiendo sobre el conocimiento ancestral, con respeto por los pueblos que lo guardan. Cada recomendación viene de la red y se revisa antes de añadirla.", "resJump": "Ir a una sección", "soon": "Para estudiantes, en el portal", "suggestH": "¿Conoces algo que deberíamos compartir?", "suggestP": "Recomienda un libro, una canción, una película o un material, sobre todo si viene de un pueblo indígena o lo cuenta en su propia voz.", "suggestBtn": "Recomienda un recurso", "resNote": "Las recomendaciones de esta primera versión son un punto de partida y la red las revisará.", "cat_books": "Libros", "books0d": "Una botánica potawatomi entrelaza enseñanzas indígenas y ciencia de las plantas en una invitación a la reciprocidad con el mundo vivo.", "books0t0": "Reciprocidad", "books0t1": "Plantas", "books1d": "Un académico aborigen muestra cómo las formas indígenas de pensar, en patrones y relaciones, pueden ayudarnos a vivir bien juntos.", "books1t0": "Pensamiento indígena", "books2d": "El relato de un antropólogo sobre su tiempo con los asháninka en la Amazonía peruana y su conocimiento de las plantas y la ayahuasca.", "books2t0": "Ayahuasca", "books2t1": "Amazonía", "books3d": "La vida de la sabia mazateca María Sabina, contada con sus propias palabras, con los cantos de sus veladas.", "books3t0": "Niños Santos", "books3t1": "Mazateco", "books4d": "Una académica maorí sobre cómo la investigación ha tratado a los pueblos indígenas, y cómo trabajar con las comunidades en sus propios términos.", "books4t0": "Ética", "cat_music": "Música", "music0d": "Cantante de Oaxaca que canta en español, inglés y lenguas indígenas como el mixteco y el zapoteco.", "music0b": "Cantante, México", "music0t0": "Oaxaca", "music1d": "Cantante e investigadora que mantiene vivos los cantos y ritmos de las comunidades afroperuanas.", "music1b": "Cantante, Perú", "music1t0": "Perú", "music2d": "Una joven cantante de Ayacucho que canta rap y pop en quechua y acerca su lengua a nuevas generaciones.", "music2b": "Cantante, Perú", "music2t0": "Quechua", "cat_films": "Películas", "films0d": "Un chamán amazónico, el último de su pueblo, guía a dos científicos, con décadas de diferencia, en busca de una planta sagrada.", "films0t0": "Amazonía", "films0t1": "Colombia", "films1d": "Una joven maya kaqchikel en las faldas de un volcán en Guatemala, contada en su propia lengua.", "films1t0": "Maya", "films1t1": "Guatemala", "films2d": "Una familia wayuu en Colombia y lo que les pasa a sus tradiciones cuando llega el narcotráfico.", "films2t0": "Wayuu", "films2t1": "Colombia", "cat_handouts": "Material descargable", "handouts0d": "Siete días de afirmaciones escritas para liberar el pasado y abrirte al amor, como preparación para tu ceremonia.", "handouts0b": "Conscientia · en español", "handouts0t0": "Ceremonia", "handouts0t1": "Perdón", "handouts0h": "La Dieta del Perdón", "readOnline": "Leer en línea", "handouts1d": "Nuestros seis acuerdos en una página: consentimiento, atribución, reciprocidad, no está en venta, guían los mayores, cuidarnos mutuamente.", "handouts1t0": "Ética", "handouts1h": "Cuidar el conocimiento ancestral", "handouts2d": "Qué esperar, cómo participar y cómo cuidar lo que se comparte en el círculo.", "handouts2t0": "Círculos", "handouts2h": "Prepararte para un círculo en línea", "handouts3d": "Preguntas para hacerte a ti, a tu médico y a quien guía antes de participar en cualquier ceremonia.", "handouts3t0": "Seguridad", "handouts3h": "Medicinas ancestrales: preguntas antes de participar"};</script>
+<script>window.PAGE_ES = {
+  home: "Inicio",
+  med: "Medicinas Ancestrales",
+  hOrigins: "De dónde viene",
+  hHonour: "Cómo se honra",
+  hMeaning: "Qué significa",
+  hCare: "Cuidado y seguridad",
+  hRespect: "Respeto a sus pueblos",
+  hOthers: "Otras medicinas ancestrales",
+  careIntro: "Consulta siempre primero a un médico y participa solo con guías tradicionales experimentados del linaje. Esta página no explica cómo prepararla ni dosificarla.",
+  ctaShare: "Comparte una enseñanza",
+  ctaAll: "Ver todas las medicinas ancestrales",
+  readMore: "Leer más",
+  sample: "Esta página es una introducción escrita como ejemplo. Antes de publicarla, debe revisarse con guardianes de la tradición.",
+  resH: "Recursos",
+  resSub: "Libros, música, películas y material descargable recomendados por la red",
+  resIntro: "Una selección para seguir aprendiendo sobre el conocimiento ancestral, con respeto por los pueblos que lo guardan. Cada recomendación viene de la red y se revisa antes de añadirla.",
+  resJump: "Ir a una sección",
+  soon: "Para estudiantes, en el portal",
+  suggestH: "¿Conoces algo que deberíamos compartir?",
+  suggestP: "Recomienda un libro, una canción, una película o un material, sobre todo si viene de un pueblo indígena o lo cuenta en su propia voz.",
+  suggestBtn: "Recomienda un recurso",
+  resNote: "Las recomendaciones de esta primera versión son un punto de partida y la red las revisará.",
+  cat_books: "Libros",
+  books0d: "Una botánica potawatomi entrelaza enseñanzas indígenas y ciencia de las plantas en una invitación a la reciprocidad con el mundo vivo.",
+  books0t0: "Reciprocidad",
+  books0t1: "Plantas",
+  books1d: "Un académico aborigen muestra cómo las formas indígenas de pensar, en patrones y relaciones, pueden ayudarnos a vivir bien juntos.",
+  books1t0: "Pensamiento indígena",
+  books2d: "El relato de un antropólogo sobre su tiempo con los asháninka en la Amazonía peruana y su conocimiento de las plantas y la ayahuasca.",
+  books2t0: "Ayahuasca",
+  books2t1: "Amazonía",
+  books3d: "La vida de la sabia mazateca María Sabina, contada con sus propias palabras, con los cantos de sus veladas.",
+  books3t0: "Niños Santos",
+  books3t1: "Mazateco",
+  books4d: "Una académica maorí sobre cómo la investigación ha tratado a los pueblos indígenas, y cómo trabajar con las comunidades en sus propios términos.",
+  books4t0: "Ética",
+  cat_music: "Música",
+  music0d: "Cantante de Oaxaca que canta en español, inglés y lenguas indígenas como el mixteco y el zapoteco.",
+  music0b: "Cantante, México",
+  music0t0: "Oaxaca",
+  music1d: "Cantante e investigadora que mantiene vivos los cantos y ritmos de las comunidades afroperuanas.",
+  music1b: "Cantante, Perú",
+  music1t0: "Perú",
+  music2d: "Una joven cantante de Ayacucho que canta rap y pop en quechua y acerca su lengua a nuevas generaciones.",
+  music2b: "Cantante, Perú",
+  music2t0: "Quechua",
+  cat_films: "Películas",
+  films0d: "Un chamán amazónico, el último de su pueblo, guía a dos científicos, con décadas de diferencia, en busca de una planta sagrada.",
+  films0t0: "Amazonía",
+  films0t1: "Colombia",
+  films1d: "Una joven maya kaqchikel en las faldas de un volcán en Guatemala, contada en su propia lengua.",
+  films1t0: "Maya",
+  films1t1: "Guatemala",
+  films2d: "Una familia wayuu en Colombia y lo que les pasa a sus tradiciones cuando llega el narcotráfico.",
+  films2t0: "Wayuu",
+  films2t1: "Colombia",
+  cat_handouts: "Material descargable",
+  handouts0d: "Siete días de afirmaciones escritas para liberar el pasado y abrirte al amor, como preparación para tu ceremonia.",
+  handouts0b: "Conscientia · en español",
+  handouts0t0: "Ceremonia",
+  handouts0t1: "Perdón",
+  handouts0h: "La Dieta del Perdón",
+  readOnline: "Leer en línea",
+  handouts1d: "Nuestros seis acuerdos en una página: consentimiento, atribución, reciprocidad, no está en venta, guían los mayores, cuidarnos mutuamente.",
+  handouts1t0: "Ética",
+  handouts1h: "Cuidar el conocimiento ancestral",
+  handouts2d: "Qué esperar, cómo participar y cómo cuidar lo que se comparte en el círculo.",
+  handouts2t0: "Círculos",
+  handouts2h: "Prepararte para un círculo en línea",
+  handouts3d: "Preguntas para hacerte a ti, a tu médico y a quien guía antes de participar en cualquier ceremonia.",
+  handouts3t0: "Seguridad",
+  handouts3h: "Medicinas ancestrales: preguntas antes de participar"
+};</script>
 <script src="assets/i18n.js"></script>
 <script src="assets/nav.js"></script>
-<script>
-(function(){
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.csI18n&&csI18n.extend({"hoA": "Opción A · Bosque inmersivo", "hoAd": "Video a todo lo ancho con un degradado musgo profundo, el emblema girando lento entre las copas y una franja de información discreta. Cinematográfica y contemplativa.", "hoB": "Opción B · Tierra y raíz", "hoBd": "Composición editorial sobre blanco hueso: el video enmarcado en un arco orgánico, una forma de piedra salvia, un sello que gira y una nota lunar. Cálida, artesanal y serena.", "hEye": "Red internacional · desde las raíces", "hA1": "Recuerda", "hA2": "lo que el bosque sabe", "hB1": "Conocimiento ancestral,", "hB2": "compartido con cuidado", "s1": "Círculos en línea cada luna nueva y llena", "s2": "En español e inglés", "s3": "Membresía gratuita, guiada por los mayores", "f1b": "Círculos", "f1": "cada luna nueva y llena", "f2b": "ES · EN", "f2": "dos idiomas, un camino", "f3b": "Gratis", "f3": "guiada por los mayores", "seal": "conscientia · conocimiento ancestral ·", "nH": "Próximo círculo", "nP": "Nos reunimos en línea cada luna nueva y llena.", "vidPause": "Pausar video", "vidPlay": "Reproducir video", "lede": "Conscientia une a guardianes, aprendices y comunidades de todo el mundo para compartir la sabiduría de nuestros ancestros, con respeto, reciprocidad y cuidado por el camino espiritual de cada persona.", "ctaJoin": "Únete a la red", "ctaExplore": "Explorar conocimiento"});
-  function label(b,v){var s=b.querySelector('span');var en=v.paused?'Play video':'Pause video';var k=v.paused?'vidPlay':'vidPause';s.setAttribute('data-i18n',k);s.textContent=(window.csI18n&&csI18n.lang()==='es')?({"vidPlay": "Reproducir video", "vidPause": "Pausar video"}[k]):en;b.classList.toggle('paused',v.paused)}
-  document.querySelectorAll('.hx-pause').forEach(function(b){
-    var v=document.getElementById(b.dataset.vid);
-    if(!reduce){var p=v.play();p&&p.catch(function(){label(b,v)})}
-    label(b,v);
-    v.addEventListener('play',function(){label(b,v)});v.addEventListener('pause',function(){label(b,v)});
-    b.addEventListener('click',function(){v.paused?v.play():v.pause()});
-    window.csI18n&&csI18n.onChange&&csI18n.onChange(function(){label(b,v)});
+<script>(function() {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.csI18n && csI18n.extend({
+    hoA: "Opción A · Bosque inmersivo",
+    hoAd: "Video a todo lo ancho con un degradado musgo profundo, el emblema girando lento entre las copas y una franja de información discreta. Cinematográfica y contemplativa.",
+    hoB: "Opción B · Tierra y raíz",
+    hoBd: "Composición editorial sobre blanco hueso: el video enmarcado en un arco orgánico, una forma de piedra salvia, un sello que gira y una nota lunar. Cálida, artesanal y serena.",
+    hEye: "Red internacional · desde las raíces",
+    hA1: "Recuerda",
+    hA2: "lo que el bosque sabe",
+    hB1: "Conocimiento ancestral,",
+    hB2: "compartido con cuidado",
+    s1: "Círculos en línea cada luna nueva y llena",
+    s2: "En español e inglés",
+    s3: "Membresía gratuita, guiada por los mayores",
+    f1b: "Círculos",
+    f1: "cada luna nueva y llena",
+    f2b: "ES · EN",
+    f2: "dos idiomas, un camino",
+    f3b: "Gratis",
+    f3: "guiada por los mayores",
+    seal: "conscientia · conocimiento ancestral ·",
+    nH: "Próximo círculo",
+    nP: "Nos reunimos en línea cada luna nueva y llena.",
+    vidPause: "Pausar video",
+    vidPlay: "Reproducir video",
+    lede: "Conscientia conecta a guardianes, aprendices y comunidades de todo el mundo para compartir la sabiduría de nuestros ancestros, con respeto, reciprocidad y cuidado por el camino espiritual de cada quien.",
+    ctaJoin: "Únete a la red",
+    ctaExplore: "Explora el conocimiento"
   });
-})();
-</script>
+  function label(b, v) {
+    var s = b.querySelector('span');
+    var en = v.paused ? 'Play video' : 'Pause video';
+    var k = v.paused ? 'vidPlay' : 'vidPause';
+    s.setAttribute('data-i18n', k);
+    s.textContent = window.csI18n && csI18n.lang() === 'es' ? {
+      vidPlay: "Reproducir video",
+      vidPause: "Pausar video"
+    }[k] : en;
+    b.classList.toggle('paused', v.paused);
+  }
+  document.querySelectorAll('.hx-pause').forEach(function(b) {
+    var v = document.getElementById(b.dataset.vid);
+    if (!reduce) {
+      var p = v.play();
+      p && p.catch(function() {
+        label(b, v);
+      });
+    }
+    label(b, v);
+    v.addEventListener('play', function() {
+      label(b, v);
+    });
+    v.addEventListener('pause', function() {
+      label(b, v);
+    });
+    b.addEventListener('click', function() {
+      v.paused ? v.play() : v.pause();
+    });
+    window.csI18n && csI18n.onChange && csI18n.onChange(function() {
+      label(b, v);
+    });
+  });
+})();</script>
 
 <script src="assets/search.js"></script>
 <script src="assets/motion.js"></script>
+<script src="assets/titles.js"></script>
 </body>
 </html>

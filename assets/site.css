@@ -1,11 +1,5 @@
-/* VOICE calm and luminous, modern but alive: a night under the galaxy
-   IDEA roots below mirror the stars above: every community a point of light in one living web
-   PICTURE a pebble-shaped window onto a tree under the Milky Way and a spiral galaxy, its roots carrying starlight
-   COLOUR earthy sage: stone #D9D5CB ground, off-white #FAF8F3 cards, deep olive #393D35 for text and actions, sage gray #AAA99A and sage #777B68 in illustrations; #4F5347/#55594C where small text needs AA contrast on stone; dark mode on #1E201B
-   TYPE Outfit (round, modern) + DM Sans
-   LAYOUT title across the top of the indigo band, wide pebble scene beneath; sections on white divided by fine lines, pale footer */
-:root{color-scheme:light;--bg:light-dark(#D9D5CB,#1E201B);--ink:light-dark(#393D35,#EDEAE2);--soft:light-dark(#4F5347,#B9B7AA);--sage:light-dark(#E6E2D9,#2A2D26);--moss:light-dark(#393D35,#D9D5CB);--onmoss:light-dark(#FAF8F3,#1E201B);--deep:var(--bg);--clay:light-dark(#393D35,#D9D5CB);--onclay:light-dark(#FAF8F3,#1E201B);--claytint:light-dark(#E6E2D9,#33362F);--sun:light-dark(#55594C,#D9D5CB);--suntint:light-dark(#E9E6DE,#393D35);--gold:light-dark(#393D35,#D9D5CB);--line:light-dark(#C2BEB3,#44483F);--card:light-dark(#FAF8F3,#2A2D26);--brand:light-dark(#393D35,#D9D5CB);--neb1:transparent;--neb2:transparent}
 
+:root{color-scheme:light;--bg:light-dark(#D9D5CB,#1E201B);--ink:light-dark(#393D35,#EDEAE2);--soft:light-dark(#4F5347,#B9B7AA);--sage:light-dark(#E6E2D9,#2A2D26);--moss:light-dark(#393D35,#D9D5CB);--onmoss:light-dark(#FAF8F3,#1E201B);--deep:var(--bg);--clay:light-dark(#393D35,#D9D5CB);--onclay:light-dark(#FAF8F3,#1E201B);--claytint:light-dark(#E6E2D9,#33362F);--sun:light-dark(#55594C,#D9D5CB);--suntint:light-dark(#E9E6DE,#393D35);--gold:light-dark(#393D35,#D9D5CB);--line:light-dark(#C2BEB3,#44483F);--card:light-dark(#FAF8F3,#2A2D26);--brand:light-dark(#393D35,#D9D5CB);--neb1:transparent;--neb2:transparent}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
@@ -22,8 +16,8 @@ a{color:inherit}
 .sage{background:var(--bg)}
 .wave{display:block;width:100%;height:clamp(28px,4.5vw,64px);background:var(--from)}
 .wave{fill:var(--to)}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+body>nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+body>nav .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
 .logo{font:400 18px "DejaVu Serif",Georgia,serif;letter-spacing:.2em;text-decoration:none;margin-right:auto;display:flex;gap:12px;align-items:center;color:var(--brand)}
 .logo span{margin-right:-.2em}
 .flogo{display:flex;gap:14px;align-items:center;color:var(--brand);font:400 18px "DejaVu Serif",Georgia,serif;letter-spacing:.2em;margin-bottom:14px}
@@ -156,7 +150,6 @@ form{display:grid;gap:16px}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 label{display:grid;gap:6px;font-weight:500;font-size:15px}
 .panel{background:var(--sage);border-radius:48px 48px 48px 16px;padding:clamp(22px,3.4vw,38px)}
-
 .ok{display:none;background:var(--suntint);color:var(--ink);border:1px solid var(--sun);border-radius:20px;padding:14px 18px;margin:0}
 .ok.show{display:block}
 footer{background:var(--sage);color:var(--soft);border-top:1px solid var(--line)}
@@ -166,17 +159,14 @@ footer a{color:var(--ink)}
 footer a:hover{color:var(--clay)}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 @media(max-width:900px){.hero .top,.two{grid-template-columns:minmax(0,1fr)}.two{gap:28px}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
-@media(max-width:1130px){nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.logo{font-size:clamp(13px,4vw,17px);letter-spacing:.14em;gap:clamp(6px,2vw,12px);white-space:nowrap;overflow:hidden}.logo svg{width:32px;height:32px;flex:none}.menu{display:grid;order:2}nav .links{order:3;grid-column:1/-1;display:none;width:100%;flex-direction:column;gap:0;padding:8px 0 6px;margin-top:8px;border-top:1px solid var(--line)}nav.open .links{display:flex}nav .links a{font-size:18px;padding:13px 4px;border-bottom:1px solid var(--line)}nav .links a:last-child{border-bottom:0}nav .links{align-items:stretch}.dd{border-bottom:1px solid var(--line)}.ddbtn{width:100%;justify-content:space-between;font-size:18px;padding:13px 4px;min-height:52px}.ddmenu{position:static;min-width:0;padding:0 0 8px 14px;background:none;border:0;border-radius:0;box-shadow:none}nav .ddmenu a{font-size:16px;padding:11px 10px;border-bottom:0!important}}
+@media(max-width:1130px){body>nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.logo{font-size:clamp(13px,4vw,17px);letter-spacing:.14em;gap:clamp(6px,2vw,12px);white-space:nowrap;overflow:hidden}.logo svg{width:32px;height:32px;flex:none}.menu{display:grid;order:2}nav .links{order:3;grid-column:1/-1;display:none;width:100%;flex-direction:column;gap:0;padding:8px 0 6px;margin-top:8px;border-top:1px solid var(--line)}nav.open .links{display:flex}nav .links a{font-size:18px;padding:13px 4px;border-bottom:1px solid var(--line)}nav .links a:last-child{border-bottom:0}nav .links{align-items:stretch}.dd{border-bottom:1px solid var(--line)}.ddbtn{width:100%;justify-content:space-between;font-size:18px;padding:13px 4px;min-height:52px}.ddmenu{position:static;min-width:0;padding:0 0 8px 14px;background:none;border:0;border-radius:0;box-shadow:none}nav .ddmenu a{font-size:16px;padding:11px 10px;border-bottom:0!important}}
 @media(max-width:1130px){footer ul{gap:0}footer ul a{display:inline-block;padding:10px 0}.logo{min-height:44px}.lang button{min-height:40px}.tmail{display:none}}
 @media(max-width:1130px){nav .links a.navcta{justify-content:center;margin:12px 0 4px;min-height:52px;font-size:18px;border-bottom:0}nav .links>a.here,nav .links>a[aria-current=page],.ddbtn.here,.ddbtn.current{box-shadow:none;font-weight:700}}
 @media(max-width:600px){.tportal .long{display:none}.tportal .short{display:inline}.tright{gap:12px}.tmsg .long{display:none}.tmsg .short{display:inline}.topbar{padding-top:4px;padding-bottom:4px}.pillars,.row{grid-template-columns:minmax(0,1fr)}#q{max-width:none}.scene{border-radius:56px 100px 64px 120px/48px 64px 80px 56px}.sched li{gap:14px;padding:10px 16px 10px 10px;border-radius:60px 28px 28px 60px}.sched .d{width:76px;height:76px;font-size:18px}.sched .d small{font-size:12px}footer .wrap{grid-template-columns:minmax(0,1fr)}}
-
-/* accessibility: room for text spacing, larger touch targets, reduced motion */
 .moon div{overflow-wrap:anywhere}
 @media(max-width:400px){.moon{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1130px){.tportal{min-height:44px}.tmsg{min-height:44px}.lang button{min-height:44px}.chip,.jump a{min-height:44px}.crumbs{align-items:center}.crumbs a{display:inline-flex;align-items:center;min-height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-/* depth: one soft, warm shadow family for cards, icons, images and video */
 :root{--shadow-sm:0 1px 2px rgb(57 61 53 / .07),0 4px 10px -4px rgb(57 61 53 / .16);--shadow-md:0 1px 3px rgb(57 61 53 / .06),0 10px 24px -12px rgb(57 61 53 / .26);--shadow-lg:0 2px 6px rgb(57 61 53 / .08),0 18px 38px -16px rgb(57 61 53 / .32)}
 .pillar{background:var(--card)}
 .card,.pillar,.ethics li,.sched li,.panel,.medwarn,.res,.mcard,.pcard,.pmod,.care,.lockcard,.tablewrap,.ddmenu{box-shadow:var(--shadow-md)}
@@ -191,14 +181,12 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .btn,nav .links a.navcta,.menu,.vidbtn,.soon,.lang button[aria-pressed=true],.dd .ddbtn:focus-visible{box-shadow:var(--shadow-sm)}
 .btn:hover,nav .links a.navcta:hover,.soon:hover,.vidbtn:hover{box-shadow:var(--shadow-md)}
 .btn:active,nav .links a.navcta:active{box-shadow:0 1px 2px rgb(57 61 53 / .18)}
-/* footer: deep moss #393D35 with light text (off-white 10.9:1, stone 8.4:1) */
 footer{background:#393D35;color:#D9D5CB;border-top:0}
 footer h3,footer a,footer .flogo{color:#FAF8F3}
 footer a{text-decoration-color:rgb(250 248 243 / .55)}
 footer a:hover{color:#fff;text-decoration-color:#fff}
 footer a:focus-visible{outline-color:#FAF8F3}
 footer .flogo svg{filter:none}
-/* site search: top-bar button and dialog (assets/search.js) */
 .tsearch{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 4px;border:0;background:none;color:var(--onmoss);font:600 14px "DM Sans",sans-serif;cursor:pointer}
 .tsearch svg{width:17px;height:17px}
 .tsearch:hover span{text-decoration:underline;text-underline-offset:3px}
@@ -230,17 +218,14 @@ footer .flogo svg{filter:none}
 .srch-x2{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:var(--soft)}
 .srch mark{background:#E1E3CF;color:var(--ink);border-radius:3px;padding:0 1px;box-shadow:inset 0 -2px 0 #A5AA8C}
 @media(max-width:600px){.srch{margin-top:12px;max-height:calc(100dvh - 24px);border-radius:20px}.srch-head{padding-left:18px}.srch-form{padding:12px 18px 0}.srch-status{margin:10px 18px 6px}.srch-list{padding:0 6px 12px}}
-/* home hero, "Immersive forest": full-width forest video under a deep moss shade, the emblem turning
-   slowly in the canopy. The photo stands in when the video cannot play. Text is light on a scrim
-   of at least 55% #262922, so it stays readable over the brightest sky. */
-.fhero{position:relative;isolation:isolate;min-height:min(86vh,800px);display:flex;align-items:flex-end;overflow:hidden;padding:0;background:#2B2E27 url(video/forest.jpg) center/cover;color:#FAF8F3}
+.fhero{position:relative;isolation:isolate;min-height:min(69vh,640px);display:flex;align-items:flex-end;overflow:hidden;padding:0;background:#2B2E27 url(video/forest.jpg) center/cover;color:#FAF8F3}
 .fhero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .fhero::before{content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(180deg,rgb(38 41 34 / .55) 0%,rgb(38 41 34 / .62) 35%,rgb(38 41 34 / .82) 70%,rgb(33 36 30 / .95) 100%),
              linear-gradient(90deg,rgb(38 41 34 / .55) 0%,rgb(38 41 34 / .15) 60%,transparent 100%)}
 .fhero .emb{position:absolute;right:max(5vw,16px);top:50%;width:min(36vw,440px);aspect-ratio:1;translate:0 -58%;color:#FAF8F3;opacity:.16;z-index:-1;animation:herospin 160s linear infinite;filter:none}
 @keyframes herospin{to{rotate:360deg}}
-.fhero .in{width:100%;max-width:1200px;margin:0 auto;padding:clamp(96px,12vw,150px) max(5vw,16px) clamp(48px,7vw,88px)}
+.fhero .in{width:100%;max-width:1200px;margin:0 auto;padding:clamp(77px,9.6vw,120px) max(5vw,16px) clamp(38px,5.6vw,70px)}
 .fhero .eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E6E2D9}
 .fhero .eyebrow svg{width:20px;height:20px}
 .fhero h1{font-size:clamp(38px,5.6vw,76px);font-weight:500;color:#FAF8F3;max-width:17ch;margin:0 0 22px;text-shadow:0 2px 24px rgb(0 0 0 / .25)}
@@ -255,16 +240,12 @@ footer .flogo svg{filter:none}
 .fhero .strip{display:flex;flex-wrap:wrap;gap:10px 28px;margin:44px 0 0;padding:22px 0 0;list-style:none;border-top:1px solid rgb(250 248 243 / .28);font-size:15px;color:#E6E2D9}
 .fhero .strip li{display:inline-flex;align-items:center;gap:10px}
 .fhero .strip li::before{content:"";width:8px;height:8px;border-radius:50%;background:#A5AA8C;box-shadow:0 0 0 4px rgb(165 170 140 / .25)}
-.fhero .vidbtn{top:22px;bottom:auto;right:max(5vw,16px);z-index:2;background:rgb(250 248 243 / .92);color:#393D35}
+.fhero .vidbtn{top:auto;bottom:clamp(16px,3vw,28px);right:max(5vw,16px);z-index:2;background:rgb(250 248 243 / .92);color:#393D35}
 .fhero .vidbtn:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px;box-shadow:0 0 0 6px #393D35}
 @media(max-width:900px){.fhero .emb{top:22%;width:70vw;opacity:.12}}
 @media(max-width:560px){.fhero{min-height:auto}.fhero .strip{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.fhero .emb{animation:none}}
-
-/* ---------- motion: cinematic but organic (assets/motion.js). Nothing here runs when the device
-   asks for reduced motion, because the "mo" class is only set when it does not. ---------- */
 @media (prefers-reduced-motion: no-preference){
-  /* page to page: a slow film dissolve, the old page softening out of focus as the new one settles in */
   @view-transition{navigation:auto}
   ::view-transition-old(root){animation:vt-out .5s cubic-bezier(.4,0,.7,1) both}
   ::view-transition-new(root){animation:vt-in .95s cubic-bezier(.2,.7,.2,1) both}
@@ -273,11 +254,9 @@ footer .flogo svg{filter:none}
 }
 @keyframes vt-out{to{opacity:0;filter:blur(8px);transform:scale(1.012)}}
 @keyframes vt-in{from{opacity:0;filter:blur(10px);transform:scale(.992)}}
-/* sections drift up and come into focus as they reach the screen */
 .mo .rv{opacity:0;transform:translateY(26px);filter:blur(6px);
   transition:opacity 1.1s cubic-bezier(.2,.7,.2,1) var(--rv-d,0ms),transform 1.35s cubic-bezier(.2,.7,.2,1) var(--rv-d,0ms),filter 1.1s ease var(--rv-d,0ms)}
 .mo .rv.in{opacity:1;transform:none;filter:blur(0)}
-/* home hero: fades up from dark like the opening of a film, then the forest keeps breathing slowly */
 .mo .fhero::after{content:"";position:absolute;inset:0;z-index:-1;background:#262922;pointer-events:none;animation:fh-lift 2.4s cubic-bezier(.4,0,.2,1) both}
 .mo .fhero video{animation:fh-vid 3.2s cubic-bezier(.2,.7,.2,1) both,fh-drift 46s ease-in-out 3.2s infinite alternate}
 .mo .fhero .emb{animation:herospin 160s linear infinite,fh-fade 3.5s ease 1.2s both}
@@ -288,7 +267,6 @@ footer .flogo svg{filter:none}
 .mo .fhero .in>:nth-child(4){animation-delay:1.4s}
 .mo .fhero .in>:nth-child(5){animation-delay:1.7s}
 .mo .fhero .vidbtn{animation:fh-fade 1.2s ease 2s both}
-/* inner page headers arrive the same way, a little quicker */
 .mo .mhero .wrap>*,.mo .mhero .top>*{animation:fh-up 1.3s cubic-bezier(.2,.7,.2,1) both}
 .mo .mhero .wrap>:nth-child(2),.mo .mhero .top>:nth-child(1){animation-delay:.15s}
 .mo .mhero .top>:nth-child(2){animation-delay:.35s}
@@ -300,10 +278,17 @@ footer .flogo svg{filter:none}
 @keyframes fh-fade{from{opacity:0}}
 @keyframes fh-up{from{opacity:0;transform:translateY(30px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
 @media print{.mo .rv{opacity:1;transform:none;filter:none}}
-/* top bar: search in the left corner; email, portal and language on the right */
 .topbar .wrap{justify-content:space-between}
 .topbar .tsearch{margin-left:-4px}
-/* hero pause/play: icon only on screen; the label stays for screen readers and as a tooltip */
 .fhero .vidbtn{width:48px;height:48px;min-height:48px;padding:0;justify-content:center;border-radius:50%}
 .fhero .vidbtn svg{width:18px;height:18px}
 .fhero .vidbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.t2{color:#565A47}
+h1 .t2,h2 .t2{color:#6A6E5A}
+.srch h2 .t2{color:#565A47}
+.fhero .t2,footer .t2{color:#C9CDB0}
+.srch-page{text-transform:none;letter-spacing:.02em;font-size:13px}
+@media(min-width:1131px){.tmail{display:inline-flex;align-items:center;min-height:32px}}
+.crumbs a{display:inline-flex;align-items:center;min-height:32px}
+.check input{flex:none;width:24px;height:24px;margin:0}
+@media(max-width:1130px){body>nav.open .links{flex-wrap:nowrap;max-height:calc(100dvh - 132px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}}

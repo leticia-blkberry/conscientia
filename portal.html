@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(d){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('mo');setTimeout(function(){if(!window.csMotion)d.classList.remove('mo')},2500)})(document.documentElement)</script>
+<script>(function(d) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  d.classList.add('mo');
+  setTimeout(function() {
+    if (!window.csMotion) d.classList.remove('mo');
+  }, 2500);
+})(document.documentElement);</script>
 <meta name="robots" content="noindex, nofollow">
 <title>Student portal · Conscientia</title>
 <meta name="claude:search" content="The password-protected student portal of the Conscientia website: a sign-in card, and after signing in, announcements, a circle schedule with call links, course modules and downloadable handouts, in English and Spanish.">
@@ -13,9 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1797367846">
+<link rel="stylesheet" href="assets/site.css?v=1797368768">
 <style>
-/* medicine pages: same system as the home page, plus reading layout */
 .crumbs{position:static;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border:0;font-size:14px;color:var(--soft);margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px}
 .crumbs a{color:var(--soft)}
 .crumbs a:hover{color:var(--ink)}
@@ -189,11 +194,43 @@ section.rsec{scroll-margin-top:90px}
   </div>
 </footer>
 
-<script>window.PAGE_ES={"home": "Inicio", "med": "Medicinas Ancestrales", "hOrigins": "De dónde viene", "hHonour": "Cómo se honra", "hMeaning": "Qué significa", "hCare": "Cuidado y seguridad", "hRespect": "Respeto a sus pueblos", "hOthers": "Otras medicinas ancestrales", "careIntro": "Consulta siempre primero a un médico y participa solo con guías tradicionales experimentados del linaje. Esta página no explica cómo prepararla ni dosificarla.", "ctaShare": "Comparte una enseñanza", "ctaAll": "Ver todas las medicinas ancestrales", "readMore": "Leer más", "sample": "Esta página es una introducción escrita como ejemplo. Antes de publicarla, debe revisarse con guardianes de la tradición.", "pTitle": "Portal de estudiantes", "pSub": "Materiales del curso, material descargable, círculos y anuncios", "pIntro": "Este espacio es solo para estudiantes inscritos. Entra con la contraseña que te dio tu guía.", "lockH": "Entrar", "pwL": "Contraseña", "showPw": "Mostrar contraseña", "keep": "Mantener la sesión en este dispositivo", "pwBtn": "Entrar al portal", "noPw": "¿No tienes la contraseña? Pídela a tu guía o escribe a hola@conscientia.example.", "keepNote": "No marques esta opción en una computadora compartida.", "signedIn": "Sesión iniciada como estudiante.", "signOut": "Cerrar sesión", "pJump": "Secciones del portal", "jAnn": "Anuncios", "jCirc": "Círculos", "jCourse": "Curso", "jHand": "Material descargable"};</script>
+<script>window.PAGE_ES = {
+  home: "Inicio",
+  med: "Medicinas Ancestrales",
+  hOrigins: "De dónde viene",
+  hHonour: "Cómo se honra",
+  hMeaning: "Qué significa",
+  hCare: "Cuidado y seguridad",
+  hRespect: "Respeto a sus pueblos",
+  hOthers: "Otras medicinas ancestrales",
+  careIntro: "Consulta siempre primero a un médico y participa solo con guías tradicionales experimentados del linaje. Esta página no explica cómo prepararla ni dosificarla.",
+  ctaShare: "Comparte una enseñanza",
+  ctaAll: "Ver todas las medicinas ancestrales",
+  readMore: "Leer más",
+  sample: "Esta página es una introducción escrita como ejemplo. Antes de publicarla, debe revisarse con guardianes de la tradición.",
+  pTitle: "Portal de estudiantes",
+  pSub: "Materiales del curso, material descargable, círculos y anuncios",
+  pIntro: "Este espacio es solo para estudiantes inscritos. Entra con la contraseña que te dio tu guía.",
+  lockH: "Entrar",
+  pwL: "Contraseña",
+  showPw: "Mostrar contraseña",
+  keep: "Mantener la sesión en este dispositivo",
+  pwBtn: "Entrar al portal",
+  noPw: "¿No tienes la contraseña? Pídela a tu guía o escribe a hola@conscientia.example.",
+  keepNote: "No marques esta opción en una computadora compartida.",
+  signedIn: "Sesión iniciada como estudiante.",
+  signOut: "Cerrar sesión",
+  pJump: "Secciones del portal",
+  jAnn: "Anuncios",
+  jCirc: "Círculos",
+  jCourse: "Curso",
+  jHand: "Material descargable"
+};</script>
 <script src="assets/i18n.js"></script>
 <script src="assets/nav.js"></script>
 <script src="assets/portal.js"></script>
 <script src="assets/search.js"></script>
 <script src="assets/motion.js"></script>
+<script src="assets/titles.js"></script>
 </body>
 </html>

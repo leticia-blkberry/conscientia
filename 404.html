@@ -12,14 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
-/* VOICE calm and kind: getting lost is part of any path
-   IDEA a constellation with one star gone astray, its dotted trail leading back
-   PICTURE a midnight pebble window: the constellation, a gap where a star should be, the wandering star below
-   COLOUR the logo palette: white, midnight #393D35, platinum blue #D9D5CB; near-black #1E201B at night
-   TYPE Outfit + DM Sans, brand serif for the wordmark
-   LAYOUT header bar as on the site; picture then message stacked and centred in one column; footer line */
 :root{color-scheme:light;--bg:light-dark(#D9D5CB,#1E201B);--ink:light-dark(#393D35,#EDEAE2);--soft:light-dark(#4F5347,#B9B7AA);--brand:light-dark(#393D35,#D9D5CB);--btn:light-dark(#393D35,#D9D5CB);--onbtn:light-dark(#FAF8F3,#1E201B);--line:light-dark(#C2BEB3,#44483F);--sage:light-dark(#E6E2D9,#2A2D26)}
-
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
@@ -65,35 +58,72 @@ footer{padding:18px max(5vw,16px);font-size:14px;background:#393D35;color:#D9D5C
   </div>
 </main>
 <footer id="t5">Conscientia · An international network of ancestral knowledge</footer>
-<script>
-{
-const $=id=>document.getElementById(id);
-/* links work whether the site is served at the domain root or under /conscientia/ (GitHub Pages project site) */
-const base=location.pathname.toLowerCase().startsWith('/conscientia/')?'/conscientia/':'/';
-$('home1').href=base;$('home2').href=base;$('lib').href=base+'#library';
-const T={
- en:{t1:'This page wandered off',t2:'Like a star that left its constellation, the page you are looking for is not here. It may have moved, or the link may be mistyped.',t3:'Back to the home page',t4:'Explore the knowledge library',t5:'Conscientia · An international network of ancestral knowledge',title:'Page not found · Conscientia',sky:'A constellation with one star missing; the lost star glows below, with a dotted trail leading back'},
- es:{t1:'Esta página se ha perdido',t2:'Como una estrella que dejó su constelación, la página que buscas no está aquí. Puede que se haya movido o que el enlace esté mal escrito.',t3:'Volver al inicio',t4:'Explorar la biblioteca de conocimiento',t5:'Conscientia · Una red internacional de conocimiento ancestral',title:'Página no encontrada · Conscientia',sky:'Una constelación a la que le falta una estrella; la estrella perdida brilla abajo, con un rastro punteado de regreso'}
-};
-let lang='en';
-try{const v=localStorage.getItem('rv-lang');lang=v==='es'||v==='en'?v:((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch(e){lang=(navigator.language||'').toLowerCase().startsWith('es')?'es':'en'}
-const apply=()=>{const t=T[lang];document.documentElement.lang=lang;document.title=t.title;for(const k of ['t1','t2','t3','t4','t5'])$(k).textContent=t[k];$('skyBox').setAttribute('aria-label',t.sky);for(const b of $('lang').children)b.setAttribute('aria-pressed',String(b.dataset.l===lang))};
-$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('rv-lang',lang)}catch(err){}apply()});
-apply();
-/* sky: stars, a constellation with a gap, and the lost star */
-let seed=404;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-let stars='';for(let i=0;i<150;i++)stars+=`<circle cx="${(rnd()*720).toFixed(1)}" cy="${(rnd()*300).toFixed(1)}" r="${(.4+rnd()*1.2).toFixed(1)}" fill="${rnd()<.4?'#D9D5CB':'#FAF8F3'}" opacity="${(.35+rnd()*.6).toFixed(2)}"/>`;
-const C=[[170,70],[250,52],[330,88],[410,64],[490,98],[560,72]],gap=3;
-let lines='',nodes='';
-C.forEach((p,i)=>{if(i){const q=C[i-1];lines+=`<line x1="${q[0]}" y1="${q[1]}" x2="${p[0]}" y2="${p[1]}" stroke="#D9D5CB" stroke-width="1.5" opacity=".55" ${i===gap||i===gap+1?'stroke-dasharray="2 7"':''}/>`}
- nodes+=i===gap?`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="none" stroke="#D9D5CB" stroke-width="1.5" stroke-dasharray="3 4" opacity=".8"/>`:`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#FAF8F3"/>`});
-const L=[470,212];
-$('sky').innerHTML=`<defs><radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FAF8F3"/><stop offset=".3" stop-color="#D9D5CB" stop-opacity=".6"/><stop offset="1" stop-color="#D9D5CB" stop-opacity="0"/></radialGradient><linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#393D35"/><stop offset="1" stop-color="#555948"/></linearGradient></defs>
-<rect width="720" height="300" fill="url(#h)"/>${stars}${lines}${nodes}
-<path d="M${C[gap][0]} ${C[gap][1]+10}C${C[gap][0]+10} 150 ${L[0]-60} 170 ${L[0]-10} ${L[1]-8}" fill="none" stroke="#D9D5CB" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round" opacity=".7"/>
-<path d="M0 258C140 240 280 270 420 256S640 236 720 250V300H0Z" fill="#474B41"/><path d="M0 278C180 266 360 290 540 276S680 270 720 276V300H0Z" fill="#1E201B" opacity=".6"/>
-<g class="drift"><circle cx="${L[0]}" cy="${L[1]}" r="34" fill="url(#g)"/><path d="M${L[0]} ${L[1]-14}C${L[0]+1.5} ${L[1]-3} ${L[0]+3} ${L[1]-1.5} ${L[0]+14} ${L[1]}C${L[0]+3} ${L[1]+1.5} ${L[0]+1.5} ${L[1]+3} ${L[0]} ${L[1]+14}C${L[0]-1.5} ${L[1]+3} ${L[0]-3} ${L[1]+1.5} ${L[0]-14} ${L[1]}C${L[0]-3} ${L[1]-1.5} ${L[0]-1.5} ${L[1]-3} ${L[0]} ${L[1]-14}Z" fill="#FAF8F3"/></g>`;
-}
-</script>
+<script>{
+  const $ = id => document.getElementById(id);
+  const base = location.pathname.toLowerCase().startsWith('/conscientia/') ? '/conscientia/' : '/';
+  $('home1').href = base;
+  $('home2').href = base;
+  $('lib').href = base + '#library';
+  const T = {
+    en: {
+      t1: 'This page wandered off',
+      t2: 'Like a star that left its constellation, the page you are looking for is not here. It may have moved, or the link may be mistyped.',
+      t3: 'Back to the home page',
+      t4: 'Explore the knowledge library',
+      t5: 'Conscientia · An international network of ancestral knowledge',
+      title: 'Page not found · Conscientia',
+      sky: 'A constellation with one star missing; the lost star glows below, with a dotted trail leading back'
+    },
+    es: {
+      t1: 'Esta página se ha perdido',
+      t2: 'Como una estrella que dejó su constelación, la página que buscas no está aquí. Puede que se haya movido o que el enlace esté mal escrito.',
+      t3: 'Volver al inicio',
+      t4: 'Explorar la biblioteca de conocimiento',
+      t5: 'Conscientia · Una red internacional de conocimiento ancestral',
+      title: 'Página no encontrada · Conscientia',
+      sky: 'Una constelación a la que le falta una estrella; la estrella perdida brilla abajo, con un rastro punteado de regreso'
+    }
+  };
+  let lang = 'en';
+  try {
+    const v = localStorage.getItem('rv-lang');
+    lang = v === 'es' || v === 'en' ? v : (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en';
+  } catch (e) {
+    lang = (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en';
+  }
+  const apply = () => {
+    const t = T[lang];
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    for (const k of [ 't1', 't2', 't3', 't4', 't5' ]) $(k).textContent = t[k];
+    $('skyBox').setAttribute('aria-label', t.sky);
+    for (const b of $('lang').children) b.setAttribute('aria-pressed', String(b.dataset.l === lang));
+  };
+  $('lang').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    lang = b.dataset.l;
+    try {
+      localStorage.setItem('rv-lang', lang);
+    } catch (err) {}
+    apply();
+  });
+  apply();
+  let seed = 404;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  let stars = '';
+  for (let i = 0; i < 150; i++) stars += `<circle cx="${(rnd() * 720).toFixed(1)}" cy="${(rnd() * 300).toFixed(1)}" r="${(.4 + rnd() * 1.2).toFixed(1)}" fill="${rnd() < .4 ? '#D9D5CB' : '#FAF8F3'}" opacity="${(.35 + rnd() * .6).toFixed(2)}"/>`;
+  const C = [ [ 170, 70 ], [ 250, 52 ], [ 330, 88 ], [ 410, 64 ], [ 490, 98 ], [ 560, 72 ] ], gap = 3;
+  let lines = '', nodes = '';
+  C.forEach((p, i) => {
+    if (i) {
+      const q = C[i - 1];
+      lines += `<line x1="${q[0]}" y1="${q[1]}" x2="${p[0]}" y2="${p[1]}" stroke="#D9D5CB" stroke-width="1.5" opacity=".55" ${i === gap || i === gap + 1 ? 'stroke-dasharray="2 7"' : ''}/>`;
+    }
+    nodes += i === gap ? `<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="none" stroke="#D9D5CB" stroke-width="1.5" stroke-dasharray="3 4" opacity=".8"/>` : `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#FAF8F3"/>`;
+  });
+  const L = [ 470, 212 ];
+  $('sky').innerHTML = `<defs><radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FAF8F3"/><stop offset=".3" stop-color="#D9D5CB" stop-opacity=".6"/><stop offset="1" stop-color="#D9D5CB" stop-opacity="0"/></radialGradient><linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#393D35"/><stop offset="1" stop-color="#555948"/></linearGradient></defs>\n<rect width="720" height="300" fill="url(#h)"/>${stars}${lines}${nodes}\n<path d="M${C[gap][0]} ${C[gap][1] + 10}C${C[gap][0] + 10} 150 ${L[0] - 60} 170 ${L[0] - 10} ${L[1] - 8}" fill="none" stroke="#D9D5CB" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round" opacity=".7"/>\n<path d="M0 258C140 240 280 270 420 256S640 236 720 250V300H0Z" fill="#474B41"/><path d="M0 278C180 266 360 290 540 276S680 270 720 276V300H0Z" fill="#1E201B" opacity=".6"/>\n<g class="drift"><circle cx="${L[0]}" cy="${L[1]}" r="34" fill="url(#g)"/><path d="M${L[0]} ${L[1] - 14}C${L[0] + 1.5} ${L[1] - 3} ${L[0] + 3} ${L[1] - 1.5} ${L[0] + 14} ${L[1]}C${L[0] + 3} ${L[1] + 1.5} ${L[0] + 1.5} ${L[1] + 3} ${L[0]} ${L[1] + 14}C${L[0] - 1.5} ${L[1] + 3} ${L[0] - 3} ${L[1] + 1.5} ${L[0] - 14} ${L[1]}C${L[0] - 3} ${L[1] - 1.5} ${L[0] - 1.5} ${L[1] - 3} ${L[0]} ${L[1] - 14}Z" fill="#FAF8F3"/></g>`;
+}</script>
 </body>
 </html>
