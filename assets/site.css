@@ -233,30 +233,72 @@ footer .flogo svg{filter:none}
 /* home hero, "Immersive forest": full-width forest video under a deep moss shade, the emblem turning
    slowly in the canopy. The photo stands in when the video cannot play. Text is light on a scrim
    of at least 55% #262922, so it stays readable over the brightest sky. */
-.hero{position:relative;isolation:isolate;min-height:min(86vh,800px);display:flex;align-items:flex-end;overflow:hidden;padding:0;background:#2B2E27 url(video/forest.jpg) center/cover;color:#FAF8F3}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+.fhero{position:relative;isolation:isolate;min-height:min(86vh,800px);display:flex;align-items:flex-end;overflow:hidden;padding:0;background:#2B2E27 url(video/forest.jpg) center/cover;color:#FAF8F3}
+.fhero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.fhero::before{content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(180deg,rgb(38 41 34 / .55) 0%,rgb(38 41 34 / .62) 35%,rgb(38 41 34 / .82) 70%,rgb(33 36 30 / .95) 100%),
              linear-gradient(90deg,rgb(38 41 34 / .55) 0%,rgb(38 41 34 / .15) 60%,transparent 100%)}
-.hero .emb{position:absolute;right:max(5vw,16px);top:50%;width:min(36vw,440px);aspect-ratio:1;translate:0 -58%;color:#FAF8F3;opacity:.16;z-index:-1;animation:herospin 160s linear infinite;filter:none}
+.fhero .emb{position:absolute;right:max(5vw,16px);top:50%;width:min(36vw,440px);aspect-ratio:1;translate:0 -58%;color:#FAF8F3;opacity:.16;z-index:-1;animation:herospin 160s linear infinite;filter:none}
 @keyframes herospin{to{rotate:360deg}}
-.hero .in{width:100%;max-width:1200px;margin:0 auto;padding:clamp(96px,12vw,150px) max(5vw,16px) 40px}
-.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E6E2D9}
-.hero .eyebrow svg{width:20px;height:20px}
-.hero h1{font-size:clamp(40px,6.6vw,88px);font-weight:500;color:#FAF8F3;max-width:14ch;margin:18px 0 20px;text-shadow:0 2px 24px rgb(0 0 0 / .25)}
-.hero h1 em{font-style:normal;font-weight:400;color:#E6E2D9}
-.hero p.lede{font-size:clamp(17px,1.6vw,20px);line-height:1.6;max-width:56ch;color:#F1EEE7;margin:0}
-.hero .btns{margin-top:28px}
-.hero .btn{background:#FAF8F3;color:#393D35}
-.hero .btn:hover{background:#fff}
-.hero .btn.ghost{background:transparent;color:#FAF8F3;box-shadow:inset 0 0 0 2px rgb(250 248 243 / .85)}
-.hero .btn.ghost:hover{background:rgb(250 248 243 / .12)}
-.hero .btn:focus-visible,.hero a:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px}
-.hero .strip{display:flex;flex-wrap:wrap;gap:10px 28px;margin:44px 0 0;padding:22px 0 0;list-style:none;border-top:1px solid rgb(250 248 243 / .28);font-size:15px;color:#E6E2D9}
-.hero .strip li{display:inline-flex;align-items:center;gap:10px}
-.hero .strip li::before{content:"";width:8px;height:8px;border-radius:50%;background:#A5AA8C;box-shadow:0 0 0 4px rgb(165 170 140 / .25)}
-.hero .vidbtn{top:22px;bottom:auto;right:max(5vw,16px);z-index:2;background:rgb(250 248 243 / .92);color:#393D35}
-.hero .vidbtn:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px;box-shadow:0 0 0 6px #393D35}
-@media(max-width:900px){.hero .emb{top:22%;width:70vw;opacity:.12}}
-@media(max-width:560px){.hero{min-height:auto}.hero .strip{flex-direction:column}}
-@media(prefers-reduced-motion:reduce){.hero .emb{animation:none}}
+.fhero .in{width:100%;max-width:1200px;margin:0 auto;padding:clamp(96px,12vw,150px) max(5vw,16px) 40px}
+.fhero .eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E6E2D9}
+.fhero .eyebrow svg{width:20px;height:20px}
+.fhero h1{font-size:clamp(40px,6.6vw,88px);font-weight:500;color:#FAF8F3;max-width:14ch;margin:18px 0 20px;text-shadow:0 2px 24px rgb(0 0 0 / .25)}
+.fhero h1 em{font-style:normal;font-weight:400;color:#E6E2D9}
+.fhero p.lede{font-size:clamp(17px,1.6vw,20px);line-height:1.6;max-width:56ch;color:#F1EEE7;margin:0}
+.fhero .btns{margin-top:28px}
+.fhero .btn{background:#FAF8F3;color:#393D35}
+.fhero .btn:hover{background:#fff}
+.fhero .btn.ghost{background:transparent;color:#FAF8F3;box-shadow:inset 0 0 0 2px rgb(250 248 243 / .85)}
+.fhero .btn.ghost:hover{background:rgb(250 248 243 / .12)}
+.fhero .btn:focus-visible,.fhero a:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px}
+.fhero .strip{display:flex;flex-wrap:wrap;gap:10px 28px;margin:44px 0 0;padding:22px 0 0;list-style:none;border-top:1px solid rgb(250 248 243 / .28);font-size:15px;color:#E6E2D9}
+.fhero .strip li{display:inline-flex;align-items:center;gap:10px}
+.fhero .strip li::before{content:"";width:8px;height:8px;border-radius:50%;background:#A5AA8C;box-shadow:0 0 0 4px rgb(165 170 140 / .25)}
+.fhero .vidbtn{top:22px;bottom:auto;right:max(5vw,16px);z-index:2;background:rgb(250 248 243 / .92);color:#393D35}
+.fhero .vidbtn:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px;box-shadow:0 0 0 6px #393D35}
+@media(max-width:900px){.fhero .emb{top:22%;width:70vw;opacity:.12}}
+@media(max-width:560px){.fhero{min-height:auto}.fhero .strip{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.fhero .emb{animation:none}}
+
+/* ---------- motion: cinematic but organic (assets/motion.js). Nothing here runs when the device
+   asks for reduced motion, because the "mo" class is only set when it does not. ---------- */
+@media (prefers-reduced-motion: no-preference){
+  /* page to page: a slow film dissolve, the old page softening out of focus as the new one settles in */
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:vt-out .5s cubic-bezier(.4,0,.7,1) both}
+  ::view-transition-new(root){animation:vt-in .95s cubic-bezier(.2,.7,.2,1) both}
+  .topbar{view-transition-name:topbar}
+  body>nav{view-transition-name:mainnav}
+}
+@keyframes vt-out{to{opacity:0;filter:blur(8px);transform:scale(1.012)}}
+@keyframes vt-in{from{opacity:0;filter:blur(10px);transform:scale(.992)}}
+/* sections drift up and come into focus as they reach the screen */
+.mo .rv{opacity:0;transform:translateY(26px);filter:blur(6px);
+  transition:opacity 1.1s cubic-bezier(.2,.7,.2,1) var(--rv-d,0ms),transform 1.35s cubic-bezier(.2,.7,.2,1) var(--rv-d,0ms),filter 1.1s ease var(--rv-d,0ms)}
+.mo .rv.in{opacity:1;transform:none;filter:blur(0)}
+/* home hero: fades up from dark like the opening of a film, then the forest keeps breathing slowly */
+.mo .fhero::after{content:"";position:absolute;inset:0;z-index:-1;background:#262922;pointer-events:none;animation:fh-lift 2.4s cubic-bezier(.4,0,.2,1) both}
+.mo .fhero video{animation:fh-vid 3.2s cubic-bezier(.2,.7,.2,1) both,fh-drift 46s ease-in-out 3.2s infinite alternate}
+.mo .fhero .emb{animation:herospin 160s linear infinite,fh-fade 3.5s ease 1.2s both}
+.mo .fhero .in>*{animation:fh-up 1.5s cubic-bezier(.2,.7,.2,1) both}
+.mo .fhero .in>:nth-child(1){animation-delay:.55s}
+.mo .fhero .in>:nth-child(2){animation-delay:.8s}
+.mo .fhero .in>:nth-child(3){animation-delay:1.15s}
+.mo .fhero .in>:nth-child(4){animation-delay:1.4s}
+.mo .fhero .in>:nth-child(5){animation-delay:1.7s}
+.mo .fhero .vidbtn{animation:fh-fade 1.2s ease 2s both}
+/* inner page headers arrive the same way, a little quicker */
+.mo .mhero .wrap>*,.mo .mhero .top>*{animation:fh-up 1.3s cubic-bezier(.2,.7,.2,1) both}
+.mo .mhero .wrap>:nth-child(2),.mo .mhero .top>:nth-child(1){animation-delay:.15s}
+.mo .mhero .top>:nth-child(2){animation-delay:.35s}
+.mo .mhero .top>:nth-child(3){animation-delay:.5s}
+.mo .mhero .wrap>.top{animation:none}
+@keyframes fh-lift{from{opacity:1}to{opacity:0}}
+@keyframes fh-vid{from{opacity:0;transform:scale(1.14)}to{opacity:1;transform:scale(1.04)}}
+@keyframes fh-drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.1) translate(-1.2%,-1%)}}
+@keyframes fh-fade{from{opacity:0}}
+@keyframes fh-up{from{opacity:0;transform:translateY(30px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media print{.mo .rv{opacity:1;transform:none;filter:none}}
+/* top bar now holds only search, email, portal and language: keep them to the right */
+.topbar .wrap{justify-content:flex-end}

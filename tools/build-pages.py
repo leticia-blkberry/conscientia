@@ -5,7 +5,7 @@ import re, random, html, json
 
 src = open('index.html', encoding='utf-8').read()
 FAV = '\n'.join(re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>', src))
-BODY_TOP = src[src.index('<body>') + len('<body>'):src.index('<header class="hero"')]
+BODY_TOP = src[src.index('<body>') + len('<body>'):src.index('<header class="fhero"')]
 CSS_HREF = re.search(r'href="(assets/site\.css[^"]*)"', src).group(1)  # same cache-busting version as the home page
 FOOT = src[src.index('<footer class="band">'):src.index('</footer>') + len('</footer>')]
 # links in the shared header/footer point back to the home page
@@ -258,6 +258,7 @@ def page(slug, title, desc, body, es, search):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(d){{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('mo');setTimeout(function(){{if(!window.csMotion)d.classList.remove('mo')}},2500)}})(document.documentElement)</script>
 <meta name="robots" content="noindex, nofollow">
 <title>{E(title[0])} · Conscientia</title>
 <meta name="claude:search" content="{E(search)}">
@@ -278,6 +279,7 @@ def page(slug, title, desc, body, es, search):
 <script src="assets/i18n.js"></script>
 <script src="assets/nav.js"></script>
 <script src="assets/search.js"></script>
+<script src="assets/motion.js"></script>
 </body>
 </html>
 '''
