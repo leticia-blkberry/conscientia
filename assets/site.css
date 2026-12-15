@@ -1,10 +1,10 @@
 /* VOICE calm and luminous, modern but alive: a night under the galaxy
    IDEA roots below mirror the stars above: every community a point of light in one living web
    PICTURE a pebble-shaped window onto a tree under the Milky Way and a spiral galaxy, its roots carrying starlight
-   COLOUR the logo palette: white ground, midnight #101B31 for titles and actions, platinum blue #C9D8F2 for surfaces and light; near-black #05070D in dark mode
+   COLOUR earthy sage: off-white #FAF8F3 ground, stone #D9D5CB lines and surfaces, sage gray #AAA99A and sage #777B68 accents, deep olive #393D35 for text and actions; #62665A/#5E6255 where small text needs AA contrast; dark mode on #1E201B
    TYPE Outfit (round, modern) + DM Sans
    LAYOUT title across the top of the indigo band, wide pebble scene beneath; sections on white divided by fine lines, pale footer */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#05070D);--ink:light-dark(#101B31,#e6ecf8);--soft:light-dark(#4f5d78,#a3b0c8);--sage:light-dark(#f4f7fc,#0b1324);--moss:light-dark(#101B31,#C9D8F2);--onmoss:light-dark(#ffffff,#05070D);--deep:var(--bg);--clay:light-dark(#101B31,#C9D8F2);--onclay:light-dark(#ffffff,#05070D);--claytint:light-dark(#e9f0fb,#16233d);--sun:light-dark(#3f5f94,#C9D8F2);--suntint:light-dark(#eef3fb,#101B31);--gold:light-dark(#101B31,#C9D8F2);--line:light-dark(#dde5f2,#1c2a45);--card:light-dark(#ffffff,#0b1324);--brand:light-dark(#101B31,#C9D8F2);--neb1:transparent;--neb2:transparent}
+:root{color-scheme:light dark;--bg:light-dark(#FAF8F3,#1E201B);--ink:light-dark(#393D35,#EDEAE2);--soft:light-dark(#5E6255,#B9B7AA);--sage:light-dark(#F1EEE6,#2A2D26);--moss:light-dark(#393D35,#D9D5CB);--onmoss:light-dark(#FAF8F3,#1E201B);--deep:var(--bg);--clay:light-dark(#393D35,#D9D5CB);--onclay:light-dark(#FAF8F3,#1E201B);--claytint:light-dark(#ECE9E0,#33362F);--sun:light-dark(#62665A,#D9D5CB);--suntint:light-dark(#F3F1EB,#393D35);--gold:light-dark(#393D35,#D9D5CB);--line:light-dark(#D9D5CB,#44483F);--card:light-dark(#FAF8F3,#2A2D26);--brand:light-dark(#393D35,#D9D5CB);--neb1:transparent;--neb2:transparent}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -42,7 +42,7 @@ nav .links{align-items:center}
 .ddbtn svg{width:14px;height:14px;transition:transform .2s}
 .dd.open .ddbtn svg{transform:rotate(180deg)}
 .ddbtn:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
-.ddmenu{display:none;position:absolute;top:100%;left:-14px;min-width:230px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px -24px #101B31;z-index:6}
+.ddmenu{display:none;position:absolute;top:100%;left:-14px;min-width:230px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px -24px #393D35;z-index:6}
 .dd.open .ddmenu{display:grid}
 nav .ddmenu a{display:block;padding:10px 12px;border-radius:12px;font-size:15px}
 nav .ddmenu a:hover{background:var(--sage);color:var(--ink)}
@@ -82,7 +82,7 @@ main:focus{outline:none}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px -8px var(--clay)}
 .btn.ghost{background:transparent;color:var(--moss);border-color:var(--moss)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.scene{position:relative;height:clamp(300px,40vw,500px);margin-top:clamp(28px,4vw,48px);border-radius:140px 260px 160px 300px/110px 140px 180px 120px;overflow:hidden;background:#101B31;box-shadow:0 24px 60px -36px #101B31}
+.scene{position:relative;height:clamp(300px,40vw,500px);margin-top:clamp(28px,4vw,48px);border-radius:140px 260px 160px 300px/110px 140px 180px 120px;overflow:hidden;background:#393D35;box-shadow:0 24px 60px -36px #393D35}
 .scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pulse{stroke-dasharray:8 150;animation:flow 6s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-316}}

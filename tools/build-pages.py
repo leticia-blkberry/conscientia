@@ -20,14 +20,14 @@ E = html.escape
 def sky(seed, subject, vb="0 0 1200 520"):
     par = "xMidYMax slice" if vb == "0 0 1200 520" else "xMidYMid slice"
     rnd = random.Random(seed)
-    stars = ''.join(f'<circle cx="{rnd.random()*1200:.0f}" cy="{rnd.random()*300:.0f}" r="{0.5+rnd.random()*1.2:.1f}" fill="{"#C9D8F2" if rnd.random()<.4 else "#ffffff"}" opacity="{.35+rnd.random()*.6:.2f}"/>' for _ in range(170))
+    stars = ''.join(f'<circle cx="{rnd.random()*1200:.0f}" cy="{rnd.random()*300:.0f}" r="{0.5+rnd.random()*1.2:.1f}" fill="{"#D9D5CB" if rnd.random()<.4 else "#FAF8F3"}" opacity="{.35+rnd.random()*.6:.2f}"/>' for _ in range(170))
     return (f'<svg viewBox="{vb}" preserveAspectRatio="{par}" aria-hidden="true">'
-            '<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101B31"/><stop offset=".65" stop-color="#2c426e"/><stop offset="1" stop-color="#8fa6d0"/></linearGradient>'
-            '<radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#C9D8F2" stop-opacity=".55"/><stop offset="1" stop-color="#C9D8F2" stop-opacity="0"/></radialGradient></defs>'
+            '<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#393D35"/><stop offset=".65" stop-color="#555948"/><stop offset="1" stop-color="#AAA99A"/></linearGradient>'
+            '<radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#D9D5CB" stop-opacity=".55"/><stop offset="1" stop-color="#D9D5CB" stop-opacity="0"/></radialGradient></defs>'
             f'<rect width="1200" height="520" fill="url(#sk)"/>{stars}'
-            '<path d="M0 300C200 262 400 312 600 292S960 270 1200 296V520H0Z" fill="#3a5384"/>'
-            '<path d="M0 360C260 344 480 374 760 360S1100 346 1200 360V520H0Z" fill="#1b2d55"/>'
-            '<path d="M0 420C300 408 600 432 900 418S1150 412 1200 420V520H0Z" fill="#101B31"/>'
+            '<path d="M0 300C200 262 400 312 600 292S960 270 1200 296V520H0Z" fill="#62665A"/>'
+            '<path d="M0 360C260 344 480 374 760 360S1100 346 1200 360V520H0Z" fill="#43473D"/>'
+            '<path d="M0 420C300 408 600 432 900 418S1150 412 1200 420V520H0Z" fill="#393D35"/>'
             f'{subject}</svg>')
 
 def mushrooms():
@@ -36,53 +36,53 @@ def mushrooms():
         base = 372
         top = base - h
         out += (f'<g transform="rotate({tilt} {x} {base})">'
-                f'<path d="M{x-9} {base}C{x-12} {base-h*.5} {x-5} {top+30} {x-4} {top+14}L{x+4} {top+14}C{x+5} {top+30} {x+12} {base-h*.5} {x+9} {base}Z" fill="#e6ecf8"/>'
-                f'<path d="M{x+1} {base}C{x+4} {base-h*.5} {x+5} {top+30} {x+4} {top+14}L{x+4} {top+14}C{x+5} {top+30} {x+12} {base-h*.5} {x+9} {base}Z" fill="#b7c7e6"/>'
-                f'<path d="M{x-w/2} {top+22}C{x-w/2+4} {top-14} {x-10} {top-36} {x} {top-40}C{x+10} {top-36} {x+w/2-4} {top-14} {x+w/2} {top+22}C{x+w/4} {top+30} {x-w/4} {top+30} {x-w/2} {top+22}Z" fill="#C9D8F2"/>'
-                f'<path d="M{x+4} {top-38}C{x+16} {top-30} {x+w/2-4} {top-12} {x+w/2} {top+22}C{x+w/4} {top+28} {x+10} {top+28} {x+6} {top+27}C{x+12} {top+6} {x+10} {top-20} {x+4} {top-38}Z" fill="#8fa6d0"/>'
-                f'<circle cx="{x-w/6}" cy="{top-8}" r="3" fill="#ffffff" opacity=".8"/></g>')
-    blades = ''.join(f'<path d="M{x} 380q{(-1)**i*6} -18 {(-1)**i*3} -34" stroke="#5f7bab" stroke-width="3" fill="none" stroke-linecap="round"/>' for i, x in enumerate(range(500, 820, 22)))
+                f'<path d="M{x-9} {base}C{x-12} {base-h*.5} {x-5} {top+30} {x-4} {top+14}L{x+4} {top+14}C{x+5} {top+30} {x+12} {base-h*.5} {x+9} {base}Z" fill="#EDEAE2"/>'
+                f'<path d="M{x+1} {base}C{x+4} {base-h*.5} {x+5} {top+30} {x+4} {top+14}L{x+4} {top+14}C{x+5} {top+30} {x+12} {base-h*.5} {x+9} {base}Z" fill="#C4C1B5"/>'
+                f'<path d="M{x-w/2} {top+22}C{x-w/2+4} {top-14} {x-10} {top-36} {x} {top-40}C{x+10} {top-36} {x+w/2-4} {top-14} {x+w/2} {top+22}C{x+w/4} {top+30} {x-w/4} {top+30} {x-w/2} {top+22}Z" fill="#D9D5CB"/>'
+                f'<path d="M{x+4} {top-38}C{x+16} {top-30} {x+w/2-4} {top-12} {x+w/2} {top+22}C{x+w/4} {top+28} {x+10} {top+28} {x+6} {top+27}C{x+12} {top+6} {x+10} {top-20} {x+4} {top-38}Z" fill="#AAA99A"/>'
+                f'<circle cx="{x-w/6}" cy="{top-8}" r="3" fill="#FAF8F3" opacity=".8"/></g>')
+    blades = ''.join(f'<path d="M{x} 380q{(-1)**i*6} -18 {(-1)**i*3} -34" stroke="#777B68" stroke-width="3" fill="none" stroke-linecap="round"/>' for i, x in enumerate(range(500, 820, 22)))
     return out + blades
 
 def vine():
     out = '<ellipse cx="640" cy="260" rx="260" ry="200" fill="url(#gl)"/>'
     a = 'M640 400C560 340 720 300 640 240S560 140 640 80S720 0 660 -20'
     b = 'M640 400C720 340 560 300 640 240S720 140 640 80S560 0 620 -20'
-    out += f'<path d="{a}" stroke="#5f7bab" stroke-width="22" fill="none" stroke-linecap="round"/><path d="{b}" stroke="#8fa6d0" stroke-width="18" fill="none" stroke-linecap="round"/>'
-    out += f'<path d="{a}" stroke="#C9D8F2" stroke-width="3" fill="none" opacity=".5"/>'
+    out += f'<path d="{a}" stroke="#777B68" stroke-width="22" fill="none" stroke-linecap="round"/><path d="{b}" stroke="#AAA99A" stroke-width="18" fill="none" stroke-linecap="round"/>'
+    out += f'<path d="{a}" stroke="#D9D5CB" stroke-width="3" fill="none" opacity=".5"/>'
     leaves = [(600, 330, -40), (690, 300, 35), (595, 210, -30), (690, 180, 40), (600, 110, -35), (685, 60, 30), (560, 270, -60), (720, 250, 55)]
     for x, y, r in leaves:
-        out += (f'<g transform="rotate({r} {x} {y})"><ellipse cx="{x}" cy="{y}" rx="16" ry="38" fill="#C9D8F2" opacity=".9"/>'
-                f'<path d="M{x} {y-34}V{y+34}" stroke="#5f7bab" stroke-width="2"/></g>')
+        out += (f'<g transform="rotate({r} {x} {y})"><ellipse cx="{x}" cy="{y}" rx="16" ry="38" fill="#D9D5CB" opacity=".9"/>'
+                f'<path d="M{x} {y-34}V{y+34}" stroke="#777B68" stroke-width="2"/></g>')
     return out
 
 def kuripe():
     out = '<ellipse cx="640" cy="300" rx="260" ry="170" fill="url(#gl)"/>'
     for x, y, r, s in [(520, 250, -25, 1.0), (760, 240, 28, 1.1), (640, 200, 0, 1.25)]:
-        out += (f'<g transform="rotate({r} {x} {y}) scale({s})" transform-origin="{x} {y}"><path d="M{x} {y-110}C{x+60} {y-60} {x+60} {y+60} {x} {y+110}C{x-60} {y+60} {x-60} {y-60} {x} {y-110}Z" fill="#24385f"/>'
-                f'<path d="M{x} {y-104}V{y+104}M{x} {y-50}l30 -26M{x} {y}l34 -24M{x} {y+50}l30 -22M{x} {y-50}l-30 -26M{x} {y}l-34 -24M{x} {y+50}l-30 -22" stroke="#3a5384" stroke-width="3" fill="none"/></g>')
+        out += (f'<g transform="rotate({r} {x} {y}) scale({s})" transform-origin="{x} {y}"><path d="M{x} {y-110}C{x+60} {y-60} {x+60} {y+60} {x} {y+110}C{x-60} {y+60} {x-60} {y-60} {x} {y-110}Z" fill="#474B41"/>'
+                f'<path d="M{x} {y-104}V{y+104}M{x} {y-50}l30 -26M{x} {y}l34 -24M{x} {y+50}l30 -22M{x} {y-50}l-30 -26M{x} {y}l-34 -24M{x} {y+50}l-30 -22" stroke="#62665A" stroke-width="3" fill="none"/></g>')
     # kuripe: V-shaped pipe
-    out += ('<path d="M560 330L640 380L740 300" stroke="#C9D8F2" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-            '<path d="M560 330L640 380L740 300" stroke="#ffffff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/>')
+    out += ('<path d="M560 330L640 380L740 300" stroke="#D9D5CB" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+            '<path d="M560 330L640 380L740 300" stroke="#FAF8F3" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/>')
     # small bowl with fine powder
-    out += '<path d="M470 392C470 420 560 420 560 392Z" fill="#8fa6d0"/><ellipse cx="515" cy="392" rx="45" ry="9" fill="#C9D8F2"/>'
+    out += '<path d="M470 392C470 420 560 420 560 392Z" fill="#AAA99A"/><ellipse cx="515" cy="392" rx="45" ry="9" fill="#D9D5CB"/>'
     rnd = random.Random(7)
-    out += ''.join(f'<circle cx="{490+rnd.random()*50:.1f}" cy="{388+rnd.random()*6:.1f}" r="1.6" fill="#5f7bab"/>' for _ in range(26))
+    out += ''.join(f'<circle cx="{490+rnd.random()*50:.1f}" cy="{388+rnd.random()*6:.1f}" r="1.6" fill="#777B68"/>' for _ in range(26))
     return out
 
 def frog():
     out = '<ellipse cx="640" cy="300" rx="270" ry="170" fill="url(#gl)"/>'
-    out += '<path d="M380 360C520 330 760 340 920 300" stroke="#1b2d55" stroke-width="24" fill="none" stroke-linecap="round"/>'
-    out += '<g transform="rotate(-18 900 300)"><ellipse cx="920" cy="270" rx="22" ry="54" fill="#3a5384"/></g><g transform="rotate(25 420 350)"><ellipse cx="410" cy="320" rx="20" ry="50" fill="#3a5384"/></g>'
+    out += '<path d="M380 360C520 330 760 340 920 300" stroke="#43473D" stroke-width="24" fill="none" stroke-linecap="round"/>'
+    out += '<g transform="rotate(-18 900 300)"><ellipse cx="920" cy="270" rx="22" ry="54" fill="#62665A"/></g><g transform="rotate(25 420 350)"><ellipse cx="410" cy="320" rx="20" ry="50" fill="#62665A"/></g>'
     # frog body (side view, sitting on the branch)
-    out += ('<path d="M560 330C548 280 590 238 650 236C700 234 740 262 752 300C760 326 742 344 712 346L600 348C578 348 564 342 560 330Z" fill="#8fa6d0"/>'
-            '<path d="M600 300C630 318 690 322 744 306C750 326 736 342 712 346L600 348C580 348 566 340 562 328C574 314 586 306 600 300Z" fill="#C9D8F2"/>'
-            '<path d="M690 330C716 312 752 316 760 340C744 350 718 350 690 346Z" fill="#5f7bab"/>'
-            '<path d="M604 344C590 360 574 364 560 362" stroke="#5f7bab" stroke-width="9" fill="none" stroke-linecap="round"/>'
-            '<path d="M736 344C752 358 770 360 786 356" stroke="#5f7bab" stroke-width="9" fill="none" stroke-linecap="round"/>'
-            '<circle cx="556" cy="362" r="7" fill="#C9D8F2"/><circle cx="790" cy="355" r="7" fill="#C9D8F2"/>'
-            '<circle cx="600" cy="262" r="20" fill="#8fa6d0"/><circle cx="600" cy="262" r="14" fill="#ffffff"/><ellipse cx="602" cy="263" rx="5" ry="9" fill="#101B31"/>'
-            '<path d="M566 296C580 304 596 304 610 298" stroke="#5f7bab" stroke-width="2.5" fill="none" stroke-linecap="round"/>')
+    out += ('<path d="M560 330C548 280 590 238 650 236C700 234 740 262 752 300C760 326 742 344 712 346L600 348C578 348 564 342 560 330Z" fill="#AAA99A"/>'
+            '<path d="M600 300C630 318 690 322 744 306C750 326 736 342 712 346L600 348C580 348 566 340 562 328C574 314 586 306 600 300Z" fill="#D9D5CB"/>'
+            '<path d="M690 330C716 312 752 316 760 340C744 350 718 350 690 346Z" fill="#777B68"/>'
+            '<path d="M604 344C590 360 574 364 560 362" stroke="#777B68" stroke-width="9" fill="none" stroke-linecap="round"/>'
+            '<path d="M736 344C752 358 770 360 786 356" stroke="#777B68" stroke-width="9" fill="none" stroke-linecap="round"/>'
+            '<circle cx="556" cy="362" r="7" fill="#D9D5CB"/><circle cx="790" cy="355" r="7" fill="#D9D5CB"/>'
+            '<circle cx="600" cy="262" r="20" fill="#AAA99A"/><circle cx="600" cy="262" r="14" fill="#FAF8F3"/><ellipse cx="602" cy="263" rx="5" ry="9" fill="#393D35"/>'
+            '<path d="M566 296C580 304 596 304 610 298" stroke="#777B68" stroke-width="2.5" fill="none" stroke-linecap="round"/>')
     return out
 
 ART = {'ninos-santos': mushrooms, 'ayahuasca': vine, 'rape': kuripe, 'kambo': frog}
@@ -228,7 +228,7 @@ PAGE_CSS = '''<style>
 .mcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:32px 32px 32px 10px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--card);transition:transform .25s}
 .mcard:hover{transform:translateY(-3px)}
 .mcard:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.mcard .art{position:relative;height:170px;background:#101B31}
+.mcard .art{position:relative;height:170px;background:#393D35}
 .mcard .art svg{position:absolute;inset:0;width:100%;height:100%}
 .mcard .txt{padding:18px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
 .mcard h3{margin:0;font-size:22px}

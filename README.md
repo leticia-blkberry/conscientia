@@ -49,7 +49,11 @@ offerings are saved in the visitor's browser only, and join requests are not sen
 ## Brand
 
 The `brand/` folder holds the Conscientia logo package: SVG masters, PNG versions,
-favicons and the brand guide (`brand/README_brand_guide.txt`). The whole site uses the
-brand palette: white with midnight `#101B31` for text and buttons and platinum blue
-`#C9D8F2` for soft surfaces; dark mode uses near-black `#05070D`. The symbol is drawn
-from the vector geometry, and the supplied favicons are used.
+favicons and the brand guide (`brand/README_brand_guide.txt`).
+
+The site uses an earthy sage palette: off-white `#FAF8F3` background, stone `#D9D5CB`
+for lines and soft surfaces, sage gray `#AAA99A` and sage `#777B68` for accents and
+illustrations, and deep olive `#393D35` for text, buttons and the logo. Small accent text
+uses the darker `#62665A`/`#5E6255` so it meets WCAG AA contrast. Dark mode uses `#1E201B`
+with stone text. The site favicons are redrawn from the symbol in these colours; the PNGs in
+`brand/` keep the original midnight and platinum colours.
