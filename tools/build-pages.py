@@ -637,7 +637,7 @@ nav.jump{position:static;z-index:auto;background:none;backdrop-filter:none;-webk
 section.rsec{scroll-margin-top:90px}
 </style>'''
 
-READ_ONLINE = {'La Dieta del Perdón': 'dieta-del-perdon.html'}
+READ_ONLINE = {'La Dieta del Perdón': 'dieta-del-perdon.html', 'Physical, mental and spiritual preparation': 'preparacion-psilocibina.html'}
 MED_OF = {'The Cosmic Serpent': 'ayahuasca', 'María Sabina: Her Life and Chants': 'ninos-santos', 'Physical, mental and spiritual preparation': 'ninos-santos'}
 LISTEN = {'La Buena Plática': 'https://open.spotify.com/show/048nMXlfLoBewmcckhDoFn'}
 
@@ -1183,8 +1183,9 @@ def dieta():
     import json as _j
     secret = re.sub(r'href="index\.html', 'href="./', secret)
     secret = re.sub(r'href="([a-z0-9-]+)\.html', r'href="\1', secret)
-    open('portal-content/dieta.html', 'w', encoding='utf-8').write(secret)
-    _j.dump(secret_es, open('portal-content/dieta-es.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    os.makedirs('portal-content/pages', exist_ok=True)
+    open('portal-content/pages/dieta.html', 'w', encoding='utf-8').write(secret)
+    _j.dump(secret_es, open('portal-content/pages/dieta-es.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     es = {k: v for k, v in es.items() if k not in secret_es}
     es.update(LOCK_ES)
     es.update(dSub='Una práctica de siete días para estudiantes de La Maloka', dLock='Este material es solo para estudiantes de La Maloka. Entra con tu contraseña para leerlo.')
@@ -1431,3 +1432,225 @@ if os.path.exists(DZ_SRC + 'dieta-del-perdon.txt'):
     open('dieta-del-perdon.html', 'w', encoding='utf-8').write(dieta())
 else:
     print('dieta skipped: portal-content/dieta/ is not here')
+
+# ---------- Preparación física, mental y espiritual: protected reading page (portal-content/psilocibina/, encrypted by tools/portal.py) ----------
+PS_SRC = 'portal-content/psilocibina/'
+PSS = 'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"'
+PSI = {
+ 'intro': f'<path d="M24 42V22M24 22c0-8 5-13 13-14 0 9-5 14-13 14zM24 28c0-7-4-11-11-12 0 8 4 12 11 12z" {PSS}/>',
+ 'food': f'<path d="M24 14c-3-4-9-4-12 0-4 5-2 16 4 22 3 3 6 3 8 1 2 2 5 2 8-1 6-6 8-17 4-22-3-4-9-4-12 0z" {PSS}/><path d="M24 14c0-4 2-7 5-8" {PSS}/>',
+ 'fast': f'<path d="M14 6h20M14 42h20M16 6c0 10 16 12 16 18S16 32 16 42M32 6c0 10-16 12-16 18s16 8 16 18" {PSS}/>',
+ 'sleep': f'<path d="M36 30A15 15 0 1 1 22 8a12 12 0 0 0 14 22z" {PSS}/><path d="M32 8h6l-6 7h6" {PSS}/>',
+ 'mind': f'<path d="M24 40S8 30 8 18a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 12-16 22-16 22z" {PSS}/>',
+ 'subst': f'<rect x="9" y="17" width="30" height="14" rx="7" transform="rotate(-40 24 24)" {PSS}/><path d="M19 19l10 10" {PSS}/>',
+ 'union': f'<circle cx="18" cy="24" r="10" {PSS}/><circle cx="30" cy="24" r="10" {PSS}/>',
+ 'move': f'<path d="M4 40l13-20 8 11 6-8 13 17z" {PSS}/><circle cx="34" cy="11" r="4" {PSS}/>',
+ 'spirit': f'<path d="M24 38c-6-4-9-10-9-16 4 1 7 4 9 8 2-4 5-7 9-8 0 6-3 12-9 16z" {PSS}/><path d="M24 30c-2-6-2-13 0-20 2 7 2 14 0 20zM6 30c5-2 10-1 13 3M42 30c-5-2-10-1-13 3" {PSS}/>',
+ 'safe': f'<path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z" {PSS}/><path d="M17 24l5 5 9-10" {PSS}/>',
+ 'integ': f'<path d="M10 8h22l6 6v26H10z" {PSS}/><path d="M16 20h16M16 27h16M16 34h9" {PSS}/>',
+ 'final': f'<circle cx="24" cy="24" r="7" {PSS}/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4 4M33.5 33.5l4 4M37.5 10.5l-4 4M14.5 33.5l-4 4" {PSS}/>',
+ 'law': f'<path d="M24 6v34M14 40h20M10 12h28M10 12l-6 14a6 6 0 0 0 12 0zM38 12l-6 14a6 6 0 0 0 12 0z" {PSS}/>',
+ 'alert': f'<path d="M24 6L4 40h40z" {PSS}/><path d="M24 19v10M24 34v.5" {PSS}/>',
+ 'q': f'<circle cx="24" cy="24" r="18" {PSS}/><path d="M18.5 19a5.5 5.5 0 1 1 7.5 5c-1.4.6-2 1.5-2 3v1M24 34v.5" {PSS}/>',
+ 'dot': '<path d="M24 6c1 10 5 14 15 15-10 1-14 5-15 15-1-10-5-14-15-15 10-1 14-5 15-15z" fill="currentColor"/>',
+}
+PS_ORDER = ['food', 'fast', 'sleep', 'mind', 'subst', 'union', 'move', 'spirit', 'safe', 'integ', 'final']
+
+
+def psilo():
+    es_l = open(PS_SRC + 'psilocibina.txt', encoding='utf-8').read().split('\n')
+    en_l = open(PS_SRC + 'psilocibina.en.txt', encoding='utf-8').read().split('\n')
+    assert len(es_l) == len(en_l)
+    pes = {}
+    def T(tag, i, cls='', extra='', strip=0):
+        k = f'ps{len(pes)}'
+        pes[k] = es_l[i].strip()[strip:]
+        c = f' class="{cls}"' if cls else ''
+        return f'<{tag}{c}{extra} data-i18n="{k}">{E(en_l[i].strip()[strip:])}</{tag}>'
+    ico = lambda k, cls='': f'<svg class="{cls}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">{PSI[k]}</svg>'
+    idx = [i for i, l in enumerate(es_l) if l.strip()]
+    sec_re = re.compile(r'^(\d+)\. ')
+    starts = [i for i in idx if sec_re.match(es_l[i])]
+    notice = next(i for i in idx if es_l[i].startswith('AVISO'))
+    intro = [i for i in idx if 2 < i < starts[0]]
+    secs = []
+    for n, s in enumerate(starts):
+        end = starts[n + 1] if n + 1 < len(starts) else notice
+        secs.append((s, [i for i in idx if s < i < end]))
+    ids = [f'ps-{n + 1}' for n in range(len(secs))]
+
+    def block(lines, sec_key):
+        out, j = '', 0
+        while j < len(lines):
+            i = lines[j]
+            l = es_l[i].strip()
+            if l.startswith('* '):
+                items = []
+                while j < len(lines) and es_l[lines[j]].strip().startswith('* '):
+                    items.append(lines[j]); j += 1
+                q = all(es_l[x].strip().endswith('?') for x in items)
+                warn = sec_key == 'safe'
+                icon = 'q' if q else ('alert' if warn else 'dot')
+                cls = 'ps-list' + (' ps-q' if q else '') + (' ps-warnl' if warn else '')
+                out += f'<ul class="{cls}">' + ''.join(f'<li><span class="ps-li">{ico(icon)}</span>{T("span", x, strip=2)}</li>' for x in items) + '</ul>'
+                continue
+            if l.endswith(':') and j + 1 < len(lines) and es_l[lines[j + 1]].strip().startswith('* '):
+                out += T('p', i, 'ps-label')
+            elif l.startswith('Importante:'):
+                out += f'<div class="ps-note">{ico("alert", "ps-nic")}{T("p", i)}</div>'
+            elif l == 'Consideraciones de salud mental':
+                body = []
+                j += 1
+                while j < len(lines):
+                    body.append(lines[j]); j += 1
+                out += (f'<aside class="ps-care" aria-labelledby="ps-care-h"><span class="ps-careic">{ico("safe")}</span><div>{T("h3", i, extra=" id=\"ps-care-h\"")}'
+                        + ''.join(T('p', x) for x in body) + '</div></aside>')
+                continue
+            elif l.startswith('Una persona que presente convulsiones'):
+                out += f'<div class="ps-emerg" role="note">{ico("alert", "ps-eic")}{T("p", i)}</div>'
+            else:
+                first = not out
+                out += T('p', i, 'ps-lead' if first else '')
+            j += 1
+        return out
+
+    jump = ''.join(f'<li><a href="#{ids[n]}"><span class="ps-jn">{n + 1}</span><span class="ps-jic">{ico(PS_ORDER[n])}</span>{T("span", s, "ps-jt", strip=len(sec_re.match(es_l[s]).group(0)))}</a></li>' for n, (s, _) in enumerate(secs))
+    pes_jump = dict(pes)
+    out = (f'<section class="band ps-intro"><div class="wrap"><div class="ps-introw"><div>{T("p", 1, "ps-kicker")}{T("h2", 2)}'
+           + ''.join(T('p', i, 'ps-lead' if n == 0 else '') for n, i in enumerate(intro[:-1])) + '</div>'
+           + f'<div class="ps-keyc">{ico("intro", "ps-keyic")}{T("p", intro[-1])}</div></div>'
+           + f'<nav class="ps-map" aria-label="In this guide" data-i18n-aria="psMap"><p class="ps-maph" data-i18n="psMap">In this guide</p><ol>{jump}</ol></nav></div></section>')
+    for n, (s, lines) in enumerate(secs[:-1]):
+        key = PS_ORDER[n]
+        num = sec_re.match(es_l[s]).group(1)
+        out += (f'<section class="band ps-sec ps-{key}" id="{ids[n]}" aria-labelledby="{ids[n]}-h"><div class="wrap"><div class="ps-grid">'
+                f'<div class="ps-side"><span class="ps-num" aria-hidden="true">{num}</span><span class="ps-big">{ico(key)}</span></div>'
+                f'<div class="ps-main">{T("h2", s, extra=f" id=\"{ids[n]}-h\"", strip=len(num) + 2)}{block(lines, key)}</div></div></div></section>')
+    s, lines = secs[-1]
+    out += (f'<section class="ps-end" id="{ids[-1]}" aria-labelledby="{ids[-1]}-h"><div class="wrap"><svg class="dz-emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>'
+            f'{T("h2", s, extra=f" id=\"{ids[-1]}-h\"", strip=4)}' + ''.join(T('p', i, 'closing' if n == len(lines) - 1 else '') for n, i in enumerate(lines)) + '</div></section>')
+    nl = [i for i in idx if i > notice]
+    out += (f'<section class="band ps-legal" aria-labelledby="ps-legal-h"><div class="wrap"><div class="ps-legalc"><span class="ps-legalic">{ico("law")}</span><div>'
+            f'{T("h2", notice, extra=" id=\"ps-legal-h\"")}' + ''.join(T('p', i) for i in nl) + '</div></div></div></section>')
+    secret = f'<div class="psg">{out}</div>'
+    secret = re.sub(r'href="([a-z0-9-]+)\.html', r'href="\1', secret)
+    os.makedirs('portal-content/pages', exist_ok=True)
+    open('portal-content/pages/psilocibina.html', 'w', encoding='utf-8').write(secret)
+    pes['psMap'] = 'En esta guía'
+    json.dump(pes, open('portal-content/pages/psilocibina-es.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+    es = dict(LOCK_ES)
+    es.update(resH='Recursos', psH='Preparación Física, Mental y Espiritual', psSub='Una guía sobre los Niños Santos para estudiantes de La Maloka',
+              psLock='Esta guía es solo para estudiantes de La Maloka. Entra con tu contraseña para leerla.', dBack='Volver a Recursos',
+              psPdf='Descargar el PDF (en La Maloka)')
+    lock_svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+    body = f"""
+<header class="fhero dz-fhero ps-fhero" id="top" aria-labelledby="psHd">
+  <svg class="emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>
+  <div class="in">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><a href="recursos.html#handouts"><span data-i18n="resH">Resources</span></a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="psH">Physical, Mental and Spiritual Preparation</span></nav>
+    <h1 id="psHd" data-i18n="psH">Physical, Mental and Spiritual Preparation</h1>
+    <p class="lede" data-i18n="psSub">A guide on Niños Santos for La Maloka students</p>
+    <div class="dact"><a class="btn" href="portal.html#handouts">{lock_svg}<span data-i18n="psPdf">Download the PDF (in La Maloka)</span></a></div>
+  </div>
+</header>
+<div class="dz-lockwrap"><p class="dz-locknote" data-i18n="psLock">This guide is for La Maloka students only. Sign in with your password to read it.</p></div>
+{lock_html()}
+<div id="portal" data-box="psilocibina.json" hidden>
+  <div class="wrap dz-pbarw"><h2 id="portalTitle" tabindex="-1" class="sr" data-i18n="psH">Physical, Mental and Spiritual Preparation</h2><div class="pbar"><p class="who" data-i18n="signedIn">You are signed in as a student.</p><button type="button" class="btn ghost small" id="signOut" data-i18n="signOut">Sign out</button></div></div>
+  <div id="portalBody"></div>
+</div>
+<div class="dz-endback"><a class="btn" href="recursos.html#handouts"><span aria-hidden="true">←</span> <span data-i18n="dBack">Back to Resources</span></a></div>"""
+    css = """<style>
+.dz-fhero{min-height:min(48vh,448px);background-image:url(assets/video/forest.jpg)}
+.dz-fhero .in{padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(30px,4vw,48px)}
+.dz-fhero h1{margin-bottom:12px}
+.dz-fhero .crumbs{margin-bottom:18px}
+.dz-fhero .crumbs,.dz-fhero .crumbs a,.dz-fhero .crumbs span{color:#F1EEE7}
+.dz-lockwrap{padding:clamp(36px,5vw,56px) max(5vw,16px) 0;text-align:center}
+.dz-locknote{max-width:52ch;margin:0 auto;font-size:18px;color:var(--soft)}
+.dz-lockwrap+#lock{padding-top:24px}
+.dz-pbarw{padding-top:28px}
+.dz-endback{background:#393D35;text-align:center;padding:clamp(40px,6vw,64px) max(5vw,16px) clamp(56px,8vw,100px)}
+.ps-end+.dz-endback,#portal:not([hidden])+.dz-endback{padding-top:0}
+#portal[hidden]+.dz-endback{background:none}
+#portal[hidden]+.dz-endback .btn{background:var(--moss);color:var(--onmoss)}
+#portal:not([hidden])+.dz-endback .btn{background:#FAF8F3;color:#393D35;border-color:#FAF8F3}
+.dz-endback .btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.psg p{font-size:18px;line-height:1.7;margin:0 0 12px}
+.psg h2{font-size:clamp(28px,3.4vw,42px);margin:0 0 14px}
+.ps-kicker{font:600 13px/1.3 "DM Sans",sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)!important;margin-bottom:10px!important}
+.ps-lead{font:400 clamp(20px,2.1vw,25px)/1.5 Outfit,sans-serif!important;color:var(--ink)}
+.ps-introw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px 56px;align-items:center}
+.ps-introw p{color:var(--soft)}
+.ps-introw .ps-lead{color:var(--ink)}
+.ps-keyc{background:var(--moss);color:var(--onmoss);border-radius:36px 36px 36px 12px;padding:clamp(24px,3vw,34px);box-shadow:var(--shadow-md)}
+.ps-keyc p{margin:0!important;color:var(--onmoss)!important;font:italic 400 clamp(19px,2vw,22px)/1.55 Georgia,"DejaVu Serif",serif!important}
+.ps-keyic{display:block;width:44px;height:44px;margin-bottom:14px;color:#C9CDB0}
+.ps-map{margin-top:clamp(36px,5vw,56px)}
+.ps-maph{font:600 13px/1.3 "DM Sans",sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:14px!important}
+.ps-map ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.ps-map a{position:relative;display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px 12px 12px;border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--shadow-sm);font-weight:500;font-size:15.5px;line-height:1.3}
+.ps-map a:hover{background:#FFF}
+.ps-map a:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
+.ps-jic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--sage);color:var(--moss)}
+.ps-jic svg{width:22px;height:22px}
+.ps-jn{position:absolute;top:6px;left:42px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#393D35;color:#FAF8F3;font:600 11px/1 "DM Sans",sans-serif}
+.ps-sec{scroll-margin-top:90px}
+.ps-sec:nth-of-type(odd){background:var(--sage)}
+.ps-sec:nth-of-type(odd) .ps-list li,.ps-sec:nth-of-type(odd) .ps-note{background:var(--card)}
+.ps-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:start}
+.ps-side{position:sticky;top:110px;display:grid;justify-items:center;gap:8px}
+.ps-num{font:600 clamp(40px,5vw,64px)/1 Outfit,sans-serif;color:var(--moss)}
+.ps-big{display:grid;place-items:center;width:clamp(64px,8vw,88px);aspect-ratio:1;border-radius:55% 45% 52% 48%/46% 54% 46% 54%;background:#393D35;color:#FAF8F3}
+.ps-big svg{width:50%;height:50%}
+.ps-main>p{max-width:66ch;color:var(--soft)}
+.ps-main>p.ps-lead{color:var(--ink)}
+.ps-label{font-weight:700;color:var(--ink)!important;margin-top:22px!important}
+.ps-list{list-style:none;margin:6px 0 22px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.ps-list li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:22px 22px 22px 8px;padding:16px 18px;box-shadow:var(--shadow-sm);font-size:16.5px;line-height:1.5}
+.ps-list li>span+span{flex:1;min-width:0}
+.ps-li{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sage);color:var(--moss)}
+.ps-li svg{width:15px;height:15px}
+.ps-q .ps-li svg,.ps-warnl .ps-li svg{width:19px;height:19px}
+.ps-q li{font:italic 400 17px/1.5 Georgia,"DejaVu Serif",serif}
+.ps-warnl .ps-li{background:#393D35;color:#FAF8F3}
+.ps-note{display:flex;gap:14px;align-items:flex-start;background:var(--sage);border-left:5px solid var(--moss);border-radius:8px 24px 24px 8px;padding:18px 20px;margin:8px 0 14px;max-width:66ch}
+.ps-note p{margin:0!important;color:var(--ink)!important}
+.ps-nic{flex:none;width:26px;height:26px;color:var(--moss)}
+.ps-care{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;background:#393D35;color:#E6E2D9;border-radius:36px 36px 36px 12px;padding:clamp(22px,3vw,32px);margin:18px 0 6px;box-shadow:var(--shadow-md)}
+.ps-care h3{color:#FAF8F3;font-size:22px;margin:4px 0 10px}
+.ps-care .t2{color:#C9CDB0}
+.ps-care p{color:#E6E2D9!important;font-size:17px!important}
+.ps-careic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:rgb(250 248 243 / .12);color:#C9CDB0}
+.ps-careic svg{width:28px;height:28px}
+.ps-emerg{display:flex;gap:16px;align-items:flex-start;background:#393D35;color:#FAF8F3;border-radius:24px;padding:20px 22px;margin:8px 0 16px;box-shadow:var(--shadow-md)}
+.ps-emerg p{margin:0!important;color:#FAF8F3!important;font-weight:500}
+.ps-eic{flex:none;width:30px;height:30px;color:#E9C9A0}
+.ps-end{background:#393D35;color:#E6E2D9;text-align:center;padding:clamp(64px,9vw,120px) max(5vw,16px) clamp(40px,6vw,64px)}
+.ps-end .wrap{max-width:760px}
+.ps-end h2{color:#FAF8F3}
+.ps-end .t2{color:#C9CDB0}
+.ps-end p{color:#E6E2D9!important}
+.ps-end p.closing{font:italic 400 clamp(24px,3vw,34px)/1.4 Georgia,"DejaVu Serif",serif!important;color:#FAF8F3!important;margin:30px 0 0}
+.ps-end .dz-emb{width:96px;height:96px;color:#C9CDB0;margin:0 auto 18px;display:block}
+.ps-legal{background:var(--deep)}
+.ps-legalc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,34px)}
+.ps-legalc h2{font-size:clamp(20px,2.2vw,24px)!important;letter-spacing:.02em}
+.ps-legalc p{font-size:15.5px!important;color:var(--soft)}
+.ps-legalic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--sage);color:var(--moss)}
+.ps-legalic svg{width:28px;height:28px}
+@media(max-width:900px){.ps-introw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.ps-grid{grid-template-columns:minmax(0,1fr);gap:14px}.ps-side{position:static;grid-auto-flow:column;justify-content:start;align-items:center;gap:14px}.ps-care,.ps-legalc{grid-template-columns:minmax(0,1fr)}}
+@media print{.topbar,body>nav,footer,.dact,.crumbs,.ps-map,.dz-endback,.pbar{display:none!important}.ps-end,.ps-care,.ps-emerg,.ps-keyc{background:none!important;color:#000!important}.psg *{color:#000!important;box-shadow:none!important}}
+</style>"""
+    search = 'Physical, mental and spiritual preparation: an information guide on Niños Santos (psilocybin mushrooms) for La Maloka students (password protected).'
+    out_html = page('preparacion-psilocibina', ('Physical, Mental and Spiritual Preparation', 'Preparación Física, Mental y Espiritual'), 'A guide on Niños Santos for La Maloka students.', body, es, search)
+    out_html = out_html.replace('<script src="assets/nav.js"></script>', '<script src="assets/nav.js"></script>\n<script src="assets/portal.js"></script>', 1)
+    return out_html.replace('</head>', PORTAL_CSS + '\n' + css + '\n</head>', 1)
+
+
+if os.path.exists(PS_SRC + 'psilocibina.txt'):
+    open('preparacion-psilocibina.html', 'w', encoding='utf-8').write(psilo())
+else:
+    print('psilocibina skipped: portal-content/psilocibina/ is not here')

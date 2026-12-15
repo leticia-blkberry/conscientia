@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..');
-const src = path.join(root, 'portal-content/psilocibina.txt');
+const src = path.join(root, 'portal-content/psilocibina/psilocibina.txt');
 const out = path.join(root, 'portal-content/files/psilocibina-es.pdf');
 const lines = fs.readFileSync(src, 'utf8').split('\n').map(s => s.trim());
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
