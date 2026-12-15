@@ -3,7 +3,7 @@
 (function(){
   var ES=Object.assign({
     menu:'Abrir menú',navAbout:'Nosotros',navLib:'Conocimiento',navMed:'Medicinas Ancestrales',allMedNav:'Presentación',
-    navCircles:'Círculos',navEthics:'Ética',navShare:'Compartir',navJoin:'Únete',navRes:'Recursos',skip:'Saltar al contenido',fA11y:'Accesibilidad',aboutWho:'Quiénes somos',topShort:'Círculos cada luna',libH:'Biblioteca de conocimiento',
+    navCircles:'Círculos',navEthics:'Ética',navShare:'Compartir',navJoin:'Únete',navRes:'Recursos',skip:'Saltar al contenido',fA11y:'Accesibilidad',navPortal:'Portal de estudiantes',aboutWho:'Quiénes somos',topShort:'Círculos cada luna',libH:'Biblioteca de conocimiento',
     fP:'Una red internacional de conocimiento ancestral, para la conexión, el compartir y la evolución espiritual.',
     fExplore:'Explorar',fEthics:'Nuestra ética',fContact:'Contacto',fMoon:'Círculos en línea cada luna nueva y llena'
   },window.PAGE_ES||{});
@@ -11,14 +11,22 @@
   var guess=function(){return (navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en'};
   try{var saved=localStorage.getItem('rv-lang');lang=saved==='es'||saved==='en'?saved:guess()}catch(e){lang=guess()}
   var all=function(sel){return document.querySelectorAll(sel)};
-  all('[data-i18n]').forEach(function(el){el.dataset.en=el.textContent});
-  all('[data-i18n-aria]').forEach(function(el){el.dataset.enAria=el.getAttribute('aria-label')});
+  /* remember the English text of every element, including ones added later (the student portal) */
+  var remember=function(){
+    all('[data-i18n]').forEach(function(el){if(el.dataset.en==null)el.dataset.en=el.textContent});
+    all('[data-i18n-aria]').forEach(function(el){if(el.dataset.enAria==null)el.dataset.enAria=el.getAttribute('aria-label')});
+    all('[data-i18n-ph]').forEach(function(el){if(el.dataset.enPh==null)el.dataset.enPh=el.placeholder});
+  };
   var pick=function(key,en){return lang==='es'&&ES[key]!=null?ES[key]:en};
+  var listeners=[];
   var apply=function(){
+    remember();
     root.lang=lang;
     document.title=lang==='es'?root.dataset.titleEs:root.dataset.titleEn;
     all('[data-i18n]').forEach(function(el){el.textContent=pick(el.dataset.i18n,el.dataset.en)});
     all('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',pick(el.dataset.i18nAria,el.dataset.enAria))});
+    all('[data-i18n-ph]').forEach(function(el){el.placeholder=pick(el.dataset.i18nPh,el.dataset.enPh)});
+    listeners.forEach(function(f){f(lang)});
     var sw=document.getElementById('lang');
     if(sw)Array.prototype.forEach.call(sw.children,function(b){b.setAttribute('aria-pressed',b.dataset.l===lang)});
   };
@@ -27,5 +35,11 @@
     var b=e.target.closest('button');if(!b||b.dataset.l===lang)return;
     lang=b.dataset.l;try{localStorage.setItem('rv-lang',lang)}catch(err){}apply();
   });
+  /* used by pages that add content after loading */
+  window.csI18n={
+    extend:function(dict){Object.assign(ES,dict||{});apply()},
+    lang:function(){return lang},
+    onChange:function(f){listeners.push(f)}
+  };
   apply();
 })();

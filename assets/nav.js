@@ -31,7 +31,7 @@
 
   /* mark the current page */
   const here = location.pathname.split('/').pop() || 'index.html';
-  for (const a of document.querySelectorAll('#navlinks a')) {
+  for (const a of document.querySelectorAll('#navlinks a, .topbar a[href]')) {
     if (a.getAttribute('href') !== here) continue;
     a.setAttribute('aria-current', 'page');
     const dd = a.closest('.dd'); if (dd) btnOf(dd).classList.add('current');

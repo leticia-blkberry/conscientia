@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Build or recover the encrypted student portal.
+
+The site is public (GitHub Pages), so the portal's content is never committed in
+plain text. Its source lives in portal-content/ (ignored by git):
+
+  portal-content/content.html   the portal sections (HTML, with data-i18n keys)
+  portal-content/es.json        Spanish text for those keys
+  portal-content/files/         handouts; name them <key>-en.pdf and <key>-es.pdf,
+                                matching data-file="<key>" on a download button
+
+Commands (run from the repository root):
+
+  python3 tools/portal.py build     encrypt portal-content/ into assets/portal/
+  python3 tools/portal.py extract   decrypt assets/portal/ back into portal-content/
+
+The password comes from the PORTAL_PASSWORD environment variable, or is asked for.
+Changing the password: run `extract` with the old one, then `build` with the new one.
+
+Encryption: PBKDF2-HMAC-SHA256 (600,000 rounds, random salt) derives a 256-bit key;
+the content and every file are sealed with AES-256-GCM, each with its own random IV.
+The browser does the same with the Web Crypto API in portal.html.
+"""
+import base64, getpass, json, os, secrets, shutil, sys
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+
+SRC = 'portal-content'
+OUT = os.path.join('assets', 'portal')
+ITER = 600_000
+NAMES = {  # download names for handouts; anything else keeps its own file name
+    'agreements': {'en': 'Conscientia - Caring for ancestral knowledge.pdf', 'es': 'Conscientia - Cuidar el conocimiento ancestral.pdf'},
+    'circle': {'en': 'Conscientia - Preparing for an online circle.pdf', 'es': 'Conscientia - Prepararte para un circulo en linea.pdf'},
+    'medicines': {'en': 'Conscientia - Ancestral medicines, questions to ask first.pdf', 'es': 'Conscientia - Medicinas ancestrales, preguntas antes de participar.pdf'},
+}
+b64 = lambda b: base64.b64encode(b).decode()
+unb64 = base64.b64decode
+
+
+def key_for(password, salt):
+    return PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITER).derive(password.encode('utf-8'))
+
+
+def password(confirm):
+    pw = os.environ.get('PORTAL_PASSWORD') or getpass.getpass('Portal password: ')
+    if confirm and 'PORTAL_PASSWORD' not in os.environ and getpass.getpass('Again: ') != pw:
+        sys.exit('The passwords do not match.')
+    if confirm and len(pw) < 12:
+        sys.exit('Use at least 12 characters: anyone can download the encrypted file and try passwords offline.')
+    return pw
+
+
+def build():
+    pw = password(confirm=True)
+    salt = secrets.token_bytes(16)
+    aes = AESGCM(key_for(pw, salt))
+    seal = lambda data: (iv := secrets.token_bytes(12)) + aes.encrypt(iv, data, None)
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(os.path.join(OUT, 'f'))
+    files = {}
+    fdir = os.path.join(SRC, 'files')
+    for name in sorted(os.listdir(fdir)) if os.path.isdir(fdir) else []:
+        stem, ext = os.path.splitext(name)
+        key, _, lang = stem.rpartition('-')
+        if lang not in ('en', 'es'):
+            key, lang = stem, 'en'
+        fid = secrets.token_hex(12)  # random, so file names reveal nothing
+        with open(os.path.join(fdir, name), 'rb') as fh:
+            data = fh.read()
+        with open(os.path.join(OUT, 'f', fid + '.bin'), 'wb') as fh:
+            fh.write(seal(data))
+        files.setdefault(key, {})[lang] = {
+            'id': fid, 'src': name, 'type': 'application/pdf' if ext.lower() == '.pdf' else 'application/octet-stream',
+            'name': NAMES.get(key, {}).get(lang, name)}
+    payload = {
+        'html': open(os.path.join(SRC, 'content.html'), encoding='utf-8').read(),
+        'es': json.load(open(os.path.join(SRC, 'es.json'), encoding='utf-8')),
+        'files': files,
+    }
+    iv = secrets.token_bytes(12)
+    ct = aes.encrypt(iv, json.dumps(payload, ensure_ascii=False).encode('utf-8'), None)
+    json.dump({'v': 1, 'kdf': 'PBKDF2-SHA256', 'iter': ITER, 'salt': b64(salt), 'iv': b64(iv), 'ct': b64(ct)},
+              open(os.path.join(OUT, 'content.json'), 'w'))
+    print(f'Encrypted the portal and {sum(len(v) for v in files.values())} files into {OUT}/')
+
+
+def extract():
+    pw = password(confirm=False)
+    box = json.load(open(os.path.join(OUT, 'content.json')))
+    aes = AESGCM(key_for(pw, unb64(box['salt'])))
+    try:
+        payload = json.loads(aes.decrypt(unb64(box['iv']), unb64(box['ct']), None))
+    except Exception:
+        sys.exit('Wrong password.')
+    os.makedirs(os.path.join(SRC, 'files'), exist_ok=True)
+    open(os.path.join(SRC, 'content.html'), 'w', encoding='utf-8').write(payload['html'])
+    json.dump(payload['es'], open(os.path.join(SRC, 'es.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    for key, langs in payload['files'].items():
+        for lang, f in langs.items():
+            blob = open(os.path.join(OUT, 'f', f['id'] + '.bin'), 'rb').read()
+            open(os.path.join(SRC, 'files', f['src']), 'wb').write(aes.decrypt(blob[:12], blob[12:], None))
+    print(f'Recovered the portal source into {SRC}/')
+
+
+if __name__ == '__main__':
+    {'build': build, 'extract': extract}.get(sys.argv[1] if len(sys.argv) > 1 else '', lambda: sys.exit(__doc__))()

@@ -18,6 +18,15 @@ All pages share a top bar with the ES/EN switch, `assets/site.css`, `assets/nav.
 **Resources** (`recursos.html`) lists recommended books, music, films and handouts. To add an
 entry or a new category (podcasts, for example), add it to `RES_CATS` in the build script.
 
+**Student portal** (`portal.html`, linked in the top bar and footer) is protected by one
+shared password. Because the repository and GitHub Pages are public, its content is never
+committed in plain text: `tools/portal.py build` encrypts `portal-content/` (ignored by git)
+into `assets/portal/` with AES-256-GCM and a PBKDF2 key from the password, and the browser
+decrypts it. To edit the portal, run `PORTAL_PASSWORD=... python3 tools/portal.py extract`,
+change `portal-content/`, then run `build`. To change the password, extract with the old one
+and build with the new one. Handouts go in `portal-content/files/` as `<name>-en.pdf` and
+`<name>-es.pdf`. Keep the password safe: if it is lost, the content cannot be recovered.
+
 **Accessibility** (`accesibilidad.html`, linked in the footer) is the accessibility statement.
 The site aims at WCAG 2.2 AA (the standard used for the ADA): skip link, landmarks, keyboard
 menus, visible focus, AA contrast in light and dark mode, 44px touch targets on phones,

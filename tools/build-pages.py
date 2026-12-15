@@ -480,7 +480,9 @@ nav.jump{position:static;z-index:auto;background:none;backdrop-filter:none;-webk
 .res p.d{margin:0;font-size:15.5px;color:var(--ink);flex:1}
 .res .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .res .tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sage);color:var(--ink)}
-.soon{align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:999px;border:1px dashed var(--brand);color:var(--brand)}
+.soon{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:700;padding:0 14px;border-radius:999px;border:1px solid var(--brand);color:var(--brand);text-decoration:none}
+.soon:hover{background:var(--sage)}
+.soon svg{width:15px;height:15px}
 section.rsec{scroll-margin-top:90px}
 </style>'''
 
@@ -488,7 +490,7 @@ def resources():
     es = dict(
         resH='Resources', resSub='Books, music, films and handouts recommended by the network',
         resIntro='Una selección para seguir aprendiendo sobre el conocimiento ancestral, con respeto por los pueblos que lo guardan. Cada recomendación viene de la red y se revisa antes de añadirla.',
-        resJump='Ir a una sección', soon='Próximamente', suggestH='¿Conoces algo que deberíamos compartir?',
+        resJump='Ir a una sección', soon='Para estudiantes, en el portal', suggestH='¿Conoces algo que deberíamos compartir?',
         suggestP='Recomienda un libro, una canción, una película o un material, sobre todo si viene de un pueblo indígena o lo cuenta en su propia voz.',
         suggestBtn='Recomienda un recurso',
         resNote='Las recomendaciones de esta primera versión son un punto de partida y la red las revisará.')
@@ -520,7 +522,7 @@ def resources():
                 o = ''
             else:
                 h3 = f'<h3>{E(title)}</h3>'
-            soon = f'<span class="soon" data-i18n="soon">Coming soon</span>' if c.get('soon') else ''
+            soon = f'<a class="soon" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="soon">For students, in the portal</span></a>' if c.get('soon') else ''
             cards += f'<article class="res"><span class="meta">{meta}</span>{h3}{o}<p class="d" data-i18n="{kk}d">{E(den)}</p><div class="tags">{tags}</div>{soon}</article>'
         secs += f'''
 <section class="band rsec" id="{c["id"]}">
@@ -633,3 +635,102 @@ def accessibility():
 
 open('accesibilidad.html', 'w', encoding='utf-8').write(accessibility())
 print('written accesibilidad')
+
+# ---------- Student portal (the page is public; its content is encrypted, see tools/portal.py) ----------
+PORTAL_CSS = '''<style>
+.lockcard{max-width:520px;border:1px solid var(--line);border-radius:32px 32px 32px 10px;background:var(--card);padding:clamp(22px,4vw,36px)}
+.lockcard h2{margin:0 0 6px;font-size:clamp(24px,3vw,30px)}
+.lockcard form{display:grid;gap:14px;margin-top:18px}
+.lockcard label.f{display:grid;gap:6px;font-weight:600}
+.lockcard input[type=password],.lockcard input[type=text]{min-height:48px;padding:0 16px;border:1.5px solid var(--soft);border-radius:14px;background:var(--bg);color:var(--ink);font:16px "DM Sans",sans-serif}
+.lockcard input[aria-invalid=true]{border-color:#b3261e}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}
+.check input{width:24px;height:24px;accent-color:var(--moss);margin:0}
+#lockMsg{min-height:1.5em;margin:0;font-weight:600}
+#lockMsg.err{color:light-dark(#b3261e,#ffb4ab)}
+.pbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:22px}
+.pbar .who{margin:0;font-weight:600}
+.btn.small{min-height:44px;padding:0 18px;font-size:15px}
+.btn svg{width:18px;height:18px}
+.psec h2{margin:0 0 10px}
+.psec>.wrap>p{max-width:62ch}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-top:20px}
+.pcard,.pmod{display:flex;flex-direction:column;gap:8px;padding:22px 24px;border:1px solid var(--line);border-radius:28px 28px 28px 10px;background:var(--card)}
+.pcard h3,.pmod h3{margin:0;font-size:21px;line-height:1.25}
+.pcard p,.pmod p{margin:0;font-size:16px}
+.pcard .btn{align-self:flex-start;margin-top:auto}
+.pmeta{font-size:13.5px;font-weight:700;color:var(--sun)}
+.pmods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px;margin-top:20px}
+.plessons{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.plessons details{border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.plessons summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:8px 14px;font-weight:600;list-style-position:inside}
+.plessons summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:16px}
+.plessons details p{padding:0 14px 12px;font-size:15.5px}
+.pmore{margin-top:auto!important}
+.pmore a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.tablewrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.ptable{width:100%;border-collapse:collapse;font-size:16px}
+.ptable th,.ptable td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ptable tr:last-child td{border-bottom:0}
+.ptable th{font-size:14px;color:var(--soft);font-weight:700}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#portalTitle:focus{outline:none}
+@media(max-width:640px){.ptable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.ptable tr{display:grid;gap:6px;padding:14px 16px;border-bottom:1px solid var(--line)}.ptable td{padding:0;border:0}.ptable tr:last-child{border-bottom:0}}
+</style>'''
+
+def portal():
+    es = dict(pTitle='Portal de estudiantes', pSub='Materiales del curso, material descargable, círculos y anuncios',
+              pIntro='Este espacio es solo para estudiantes inscritos. Entra con la contraseña que te dio tu guía.',
+              lockH='Entrar', pwL='Contraseña', showPw='Mostrar contraseña', keep='Mantener la sesión en este dispositivo',
+              pwBtn='Entrar al portal', noPw='¿No tienes la contraseña? Pídela a tu guía o escribe a hola@conscientia.example.',
+              keepNote='No marques esta opción en una computadora compartida.',
+              signedIn='Sesión iniciada como estudiante.', signOut='Cerrar sesión', pJump='Secciones del portal',
+              jAnn='Anuncios', jCirc='Círculos', jCourse='Curso', jHand='Material descargable')
+    body = f'''
+<header class="band hero mhero" id="top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="pTitle">Student portal</span></nav>
+    <div class="top">
+      <h1 data-i18n="pTitle">Student portal</h1>
+      <div><p class="sub" data-i18n="pSub">Course materials, handouts, circles and announcements</p>
+      <p data-i18n="pIntro">This space is for enrolled students only. Sign in with the password your guide gave you.</p></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="lock">
+  <div class="wrap">
+    <div class="lockcard">
+      <h2 data-i18n="lockH">Sign in</h2>
+      <form id="lockForm" novalidate>
+        <label class="f" for="pw"><span data-i18n="pwL">Password</span>
+          <input type="password" id="pw" name="password" autocomplete="current-password" aria-describedby="lockMsg" required></label>
+        <label class="check"><input type="checkbox" id="showPw"><span data-i18n="showPw">Show password</span></label>
+        <label class="check"><input type="checkbox" id="keep" aria-describedby="keepNote"><span data-i18n="keep">Keep me signed in on this device</span></label>
+        <p class="note" id="keepNote" style="margin:-8px 0 0" data-i18n="keepNote">Leave this unchecked on a shared computer.</p>
+        <p id="lockMsg" role="status" aria-live="polite"></p>
+        <div><button class="btn" type="submit" id="pwBtn" data-i18n="pwBtn">Enter the portal</button></div>
+      </form>
+      <p class="note" style="margin:18px 0 0" data-i18n="noPw">Don’t have the password? Ask your guide or write to hola@conscientia.example.</p>
+    </div>
+  </div>
+</section>
+
+<div id="portal" hidden>
+  <section class="band" aria-labelledby="portalTitle">
+    <div class="wrap">
+      <h2 id="portalTitle" tabindex="-1" class="sr" data-i18n="pTitle">Student portal</h2>
+      <div class="pbar"><p class="who" data-i18n="signedIn">You are signed in as a student.</p><button type="button" class="btn ghost small" id="signOut" data-i18n="signOut">Sign out</button></div>
+      <nav class="jump" aria-label="Portal sections" data-i18n-aria="pJump"><a href="#announcements" data-i18n="jAnn">Announcements</a><a href="#circles" data-i18n="jCirc">Circles</a><a href="#course" data-i18n="jCourse">Course</a><a href="#handouts" data-i18n="jHand">Handouts</a></nav>
+    </div>
+  </section>
+  <div id="portalBody"></div>
+</div>'''
+    search = ('The password-protected student portal of the Conscientia website: a sign-in card, and after signing in, announcements, a circle schedule with call links, course modules and downloadable handouts, in English and Spanish.')
+    out = page('portal', ('Student portal', 'Portal de estudiantes'), 'The Conscientia student portal, for enrolled students.', body, es, search)
+    jump_css = RES_CSS  # same section buttons as the Resources page
+    out = out.replace('</head>', '<meta name="robots" content="noindex">\n' + jump_css + '\n' + PORTAL_CSS + '\n</head>', 1)
+    return out.replace('<script src="assets/nav.js"></script>', '<script src="assets/nav.js"></script>\n<script src="assets/portal.js"></script>', 1)
+
+open('portal.html', 'w', encoding='utf-8').write(portal())
+print('written portal')

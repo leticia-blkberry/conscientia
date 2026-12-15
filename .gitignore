@@ -1,0 +1,4 @@
+
+# Student portal source: never commit. It is published only encrypted (assets/portal/).
+# Recover it from the published copy with: python3 tools/portal.py extract
+portal-content/
