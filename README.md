@@ -46,6 +46,16 @@ Open `index.html` in a browser, or serve the folder with GitHub Pages.
 The library entries and circle dates are examples. The forms have no server yet:
 offerings are saved in the visitor's browser only, and join requests are not sent anywhere.
 
+## Hero video
+
+The home page hero plays `assets/video/forest.mp4` (a Pexels video, free to use under the
+Pexels license), muted and looping, with a pause button; `assets/video/forest.jpg` is shown
+while it loads. It is compressed to 1280×720 at 24 fps, about 4 MB. If the video is missing
+or fails to load, the drawn illustration shows instead. To swap it, replace both files
+(keep the video small, for example
+`ffmpeg -i in.mp4 -an -vf scale=1280:-2,fps=24 -c:v libx264 -crf 33 -movflags +faststart forest.mp4`)
+and update its description (`sceneVid`) in `index.html`.
+
 ## Brand
 
 The `brand/` folder holds the Conscientia logo package: SVG masters, PNG versions,

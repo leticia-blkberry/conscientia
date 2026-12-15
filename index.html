@@ -44,7 +44,7 @@
   <div class="wrap scenebox">
     <div class="scene" id="sceneBox" role="img" data-i18n-aria="scene" aria-label="A great tree at dusk whose roots spread underground, linking glowing points of light that stand for communities">
       <svg id="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"></svg>
-      <video id="sceneVid" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"><source src="assets/video/redwoods.mp4" type="video/mp4"></video>
+      <video id="sceneVid" muted loop playsinline preload="auto" poster="assets/video/forest.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/forest.mp4" type="video/mp4"></video>
     </div>
     <button type="button" class="vidbtn" id="vidBtn" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span data-i18n="vidPause">Pause video</span></button>
   </div>
@@ -188,7 +188,7 @@ const ES={
  h1:'Una red internacional de conocimiento ancestral',
  lede:'Conscientia une a guardianes, aprendices y comunidades de todo el mundo para compartir la sabiduría de nuestros ancestros, con respeto, reciprocidad y cuidado por el camino espiritual de cada persona.',
  ctaJoin:'Únete a la red',ctaExplore:'Explorar conocimiento',
- sceneVid:'Vista hacia arriba entre altas secuoyas, con el cielo entre sus copas',vidPause:'Pausar video',vidPlay:'Reproducir video',
+ sceneVid:'Vista hacia arriba en un bosque de árboles altos, con el sol entre las copas',vidPause:'Pausar video',vidPlay:'Reproducir video',
  scene:'Un gran árbol al atardecer cuyas raíces se extienden bajo la tierra, uniendo puntos de luz que representan a las comunidades',
  whyH:'Por qué nos reunimos',
  whyP:'Cada cultura ha guardado su conocimiento en cantos, plantas, relatos, ceremonias y oficios. Mucho de ello vive solo en la memoria de los mayores. Somos un lugar de encuentro donde esas raíces vivas se reconocen, para que la sabiduría siga fluyendo hacia las nuevas generaciones.',
@@ -293,7 +293,7 @@ $('q').addEventListener('input',render);
 {const v=$('sceneVid'),box=$('sceneBox'),vb=$('vidBtn');
  const still=matchMedia('(prefers-reduced-motion: reduce)');
  const label=()=>{const sp=vb.querySelector('span');const on=!v.paused;sp.dataset.i18n=on?'vidPause':'vidPlay';sp.dataset.en=on?'Pause video':'Play video';vb.classList.toggle('paused',!on);apply()};
- const ready=()=>{if(box.classList.contains('hasvid'))return;box.classList.add('hasvid');box.dataset.i18nAria='sceneVid';box.dataset.enAria='Looking up through tall redwood trees, with the sky between their crowns';vb.hidden=false;
+ const ready=()=>{if(box.classList.contains('hasvid'))return;box.classList.add('hasvid');box.dataset.i18nAria='sceneVid';box.dataset.enAria='Looking up through a forest of tall trees, with sunlight shining through the canopy';vb.hidden=false;
    if(!still.matches)v.play().catch(()=>{}).finally(label);else label()};
  v.addEventListener('loadeddata',ready);if(v.readyState>=2)ready();
  const gone=()=>{v.remove();vb.remove()};v.querySelector('source').addEventListener('error',gone);if(v.networkState===3)gone();
