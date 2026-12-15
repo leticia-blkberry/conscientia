@@ -523,6 +523,12 @@ RES_CATS = [
    'Una joven cantante de Ayacucho que canta rap y pop en quechua y acerca su lengua a nuevas generaciones.',
    ['Quechua'], ['Quechua']),
  ]),
+ dict(id='podcasts', name=('Podcasts', 'Pódcasts'), icon='mic', items=[
+  ('La Buena Plática', None, 'Rodrigo Macías · in Spanish', None,
+   'A podcast exploring astrology, numerology, dreams, past lives and more. With expert guests, it talks about birth charts, family trees, the Akashic records and emotional healing.',
+   'La Buena Plática es un podcast donde exploramos astrología, numerología, sueños, vidas pasadas y más. Con invitados expertos, hablamos de cartas astrales, árbol genealógico, registros akáshicos y sanación emocional.',
+   ['Astrology', 'Healing'], ['Astrología', 'Sanación']),
+ ]),
  dict(id='films', name=('Films', 'Películas'), icon='film', items=[
   ('Embrace of the Serpent', 'El abrazo de la serpiente', 'Ciro Guerra', '2015',
    'An Amazonian shaman, the last of his people, guides two scientists decades apart in search of a sacred plant.',
@@ -560,6 +566,7 @@ RES_CATS = [
 RES_ICONS = {
  'book': '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
  'music': '<path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+ 'mic': '<rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
  'film': '<rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4" stroke="currentColor" stroke-width="1.8"/>',
  'doc': '<path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="1.8"/>',
 }
@@ -588,16 +595,17 @@ section.rsec{scroll-margin-top:90px}
 </style>'''
 
 READ_ONLINE = {'La Dieta del Perdón': 'dieta-del-perdon.html'}
+LISTEN = {'La Buena Plática': 'https://open.spotify.com/show/048nMXlfLoBewmcckhDoFn'}
 
 def resources():
     es = dict(
-        resH='Resources', resSub='Books, music, films and handouts recommended by the network',
+        resH='Resources', resSub='Books, music, podcasts, films and handouts recommended by the network',
         resIntro='Una selección para seguir aprendiendo sobre el conocimiento ancestral, con respeto por los pueblos que lo guardan. Cada recomendación viene de la red y se revisa antes de añadirla.',
         resJump='Ir a una sección', soon='Para estudiantes, en el portal', suggestH='¿Conoces algo que deberíamos compartir?',
         suggestP='Recomienda un libro, una canción, una película o un material, sobre todo si viene de un pueblo indígena o lo cuenta en su propia voz.',
         suggestBtn='Recomienda un recurso',
         resNote='Las recomendaciones de esta primera versión son un punto de partida y la red las revisará.')
-    es['resH'] = 'Recursos'; es['resSub'] = 'Libros, música, películas y material descargable recomendados por la red'
+    es['resH'] = 'Recursos'; es['resSub'] = 'Libros, música, pódcasts, películas y material descargable recomendados por la red'
     jump = ''
     secs = ''
     for c in RES_CATS:
@@ -610,8 +618,8 @@ def resources():
             kk = f'{c["id"]}{n}'
             es[kk + 'd'] = des
             meta = E(by) + (f' · {year}' if year else '')
-            if by == 'Conscientia · in Spanish':
-                es[kk + 'b'] = 'Conscientia · en español'
+            if by.endswith(' · in Spanish'):
+                es[kk + 'b'] = by.replace(' · in Spanish', ' · en español')
                 meta = f'<span data-i18n="{kk}b">{E(by)}</span>'
             if by.startswith(('Singer', 'Cantante')):
                 es[kk + 'b'] = {'Singer, Mexico': 'Cantante, México', 'Singer, Peru': 'Cantante, Perú'}[by]
@@ -633,6 +641,11 @@ def resources():
             if title in READ_ONLINE:
                 es['readOnline'] = 'Leer en línea'
                 read = f'<a class="soon readon" href="{READ_ONLINE[title]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c3-1 5.5-.6 8 1.2 2.5-1.8 5-2.2 8-1.2V19c-3-1-5.5-.6-8 1.2-2.5-1.8-5-2.2-8-1.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.7V20" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="readOnline">Read online</span></a>'
+            if title in LISTEN:
+                es['listenSp'] = 'Escuchar en Spotify'
+                es['newTab'] = '(se abre en una pestaña nueva)'
+                read = (f'<a class="soon readon listen" href="{LISTEN[title]}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 9.5c3-1 6.5-.7 9 .8M8 12.6c2.5-.7 5.3-.4 7.4.8M8.6 15.4c2-.5 4-.3 5.7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+                        f'<span data-i18n="listenSp">Listen on Spotify</span><span class="sr" data-i18n="newTab">(opens in a new tab)</span></a>')
             cards += f'<article class="res"><span class="meta">{meta}</span>{h3}{o}<p class="d" data-i18n="{kk}d">{E(den)}</p><div class="tags">{tags}</div>{read}{soon}</article>'
         secs += f'''
 <section class="band rsec" id="{c["id"]}">
@@ -648,7 +661,7 @@ def resources():
     <div class="top">
       <h1 data-i18n="resH">Resources</h1>
       <div>
-        <p class="sub" data-i18n="resSub">Books, music, films and handouts recommended by the network</p>
+        <p class="sub" data-i18n="resSub">Books, music, podcasts, films and handouts recommended by the network</p>
         <p data-i18n="resIntro">A selection to keep learning about ancestral knowledge, with respect for the peoples who keep it. Every recommendation comes from the network and is reviewed before it is added.</p>
       </div>
     </div>
@@ -667,7 +680,7 @@ def resources():
 </section>'''
     search = ('The resources page of the Conscientia website: recommended books, music, films and handouts about ancestral knowledge, in sections with cards, in English and Spanish. '
               'White page with midnight-blue accents.')
-    out = page('resources', ('Resources', 'Recursos'), 'Books, music, films and handouts recommended by the Conscientia network.', body, es, search)
+    out = page('resources', ('Resources', 'Recursos'), 'Books, music, podcasts, films and handouts recommended by the Conscientia network.', body, es, search)
     return out.replace('</head>', RES_CSS + '\n</head>', 1)
 
 open('recursos.html', 'w', encoding='utf-8').write(resources())
