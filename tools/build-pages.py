@@ -1766,6 +1766,8 @@ def psilo():
 .ps-grat .ps-li{background:rgb(250 248 243 / .14);color:#C9CDB0}
 .ps-quote{margin:16px 0 0;padding:0 0 0 20px;border-left:3px solid #C9CDB0}
 .ps-quote blockquote{margin:0}
+.ps-quote blockquote::before{content:"«"/"";display:block;font:400 64px/.6 Georgia,"DejaVu Serif",serif;color:#C9CDB0;margin:14px 0 6px}
+.ps-quote blockquote p:last-child::after{content:" »"/"";color:#C9CDB0;font-style:normal}
 .ps-quote p{font:italic 400 clamp(17px,1.8vw,19px)/1.65 Georgia,"DejaVu Serif",serif!important;color:#E6E2D9!important;margin:0 0 12px!important;max-width:none!important}
 .ps-quote figcaption{font-weight:600;font-size:15.5px;color:#FAF8F3}
 .ps-yt{display:inline-flex;align-items:center;gap:6px;color:#FAF8F3;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px}
