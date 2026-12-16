@@ -645,7 +645,7 @@ def resources():
     es = dict(
         resH='Resources', resSub='Books, medicine music, podcasts, films and handouts recommended by the network',
         resIntro='Una selección para seguir aprendiendo sobre el conocimiento ancestral, con respeto por los pueblos que lo guardan. Cada recomendación viene de la red y se revisa antes de añadirla.',
-        resJump='Ir a una sección', soon='Para estudiantes, en La Maloka', suggestH='¿Conoces algo que deberíamos compartir?',
+        resJump='Ir a una sección', soon='Para Almas viajeras, en La Maloka', suggestH='¿Conoces algo que deberíamos compartir?',
         suggestP='Recomienda un libro, una canción, una película o un material, sobre todo si viene de un pueblo indígena o lo cuenta en su propia voz.',
         suggestBtn='Recomienda un recurso',
         resNote='Las recomendaciones de esta primera versión son un punto de partida y la red las revisará.')
@@ -680,7 +680,7 @@ def resources():
                 o = ''
             else:
                 h3 = f'<h3>{E(title)}</h3>'
-            soon = f'<a class="soon" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="soon">For students, in La Maloka</span></a>' if c.get('soon') else ''
+            soon = f'<a class="soon" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="soon">For Traveling Souls, in La Maloka</span></a>' if c.get('soon') else ''
             read = ''
             if title in READ_ONLINE:
                 es['readOnline'] = 'Leer en línea'
@@ -1188,7 +1188,7 @@ def dieta():
     _j.dump(secret_es, open('portal-content/pages/dieta-es.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     es = {k: v for k, v in es.items() if k not in secret_es}
     es.update(LOCK_ES)
-    es.update(dSub='Una práctica de siete días para estudiantes de La Maloka', dLock='Este material es solo para estudiantes de La Maloka. Entra con tu contraseña para leerlo.')
+    es.update(dSub='Una práctica de siete días para Almas viajeras', dLock='Este material es solo para las Almas viajeras de La Maloka. Entra con tu contraseña para leerlo.')
     es.pop('dLang', None)
     body = f"""
 <header class="fhero dz-fhero" id="top" aria-labelledby="dzH">
@@ -1196,11 +1196,11 @@ def dieta():
   <div class="in">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><a href="recursos.html#handouts"><span data-i18n="resH">Resources</span></a><span aria-hidden="true">›</span><span aria-current="page">La Dieta del Perdón</span></nav>
     <h1 id="dzH" lang="es">{E(lines[0])}</h1>
-    <p class="lede" data-i18n="dSub">A seven-day practice for La Maloka students</p>
+    <p class="lede" data-i18n="dSub">A seven-day practice for Traveling Souls</p>
     <div class="dact"><a class="btn" href="portal.html#handouts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="dTpl">Download the writing template (in La Maloka)</span></a></div>
   </div>
 </header>
-<div class="dz-lockwrap"><p class="dz-locknote" data-i18n="dLock">This material is for La Maloka students only. Sign in with your password to read it.</p></div>
+<div class="dz-lockwrap"><p class="dz-locknote" data-i18n="dLock">This material is only for La Maloka’s Traveling Souls. Sign in with your password to read it.</p></div>
 {lock_html()}
 <div id="portal" data-box="dieta.json" hidden>
   <div class="wrap dz-pbarw"><h2 id="portalTitle" tabindex="-1" class="sr">La Dieta del Perdón</h2><div class="pbar"><p class="who" data-i18n="signedIn">You are signed in as a student.</p><button type="button" class="btn ghost small" id="signOut" data-i18n="signOut">Sign out</button></div></div>
@@ -1339,8 +1339,8 @@ def dieta():
 @media(max-width:420px){.dz-nic{width:40px;height:40px}.dz-track{top:19px}.dz-pn .btn{padding-left:16px;padding-right:16px}.dz-pn [data-i18n]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.dz-pn .btn{min-width:52px;justify-content:center}}
 @media print{.dz-tl,.dz-pn{display:none!important}.tl-on .dz-day[hidden]{display:block!important}}
 </style>"""
-    search = 'La Dieta del Perdón: a seven-day forgiveness practice for La Maloka students (password protected).'
-    out_html = page('dieta-del-perdon', ('La Dieta del Perdón', 'La Dieta del Perdón'), 'La Dieta del Perdón: material para estudiantes de La Maloka.', body, es, search)
+    search = 'La Dieta del Perdón: a seven-day forgiveness practice for La Maloka’s Traveling Souls (password protected).'
+    out_html = page('dieta-del-perdon', ('La Dieta del Perdón', 'La Dieta del Perdón'), 'La Dieta del Perdón: material para Almas viajeras de La Maloka.', body, es, search)
     out_html = out_html.replace('</body>', DZ_JS + '\n</body>', 1)
     out_html = out_html.replace('<script src="assets/nav.js"></script>', '<script src="assets/nav.js"></script>\n<script src="assets/portal.js"></script>', 1)
     return out_html.replace('</head>', PORTAL_CSS + '\n' + css + '\n</head>', 1)
@@ -1392,7 +1392,7 @@ PORTAL_CSS = '''<style>
 
 def portal():
     es = dict(pTitle='La Maloka', pSub='Materiales del curso, material descargable, círculos y anuncios',
-              pIntro='Este espacio es solo para estudiantes inscritos. Entra con la contraseña que te dio tu guía.',
+              pIntro='Este espacio es solo para Almas viajeras inscritas. Entra con la contraseña que te dio tu guía.',
               pJump='Secciones de La Maloka',
               jAnn='Anuncios', jCirc='Círculos', jCourse='Curso', jHand='Material descargable')
     es.update(LOCK_ES)
@@ -1403,7 +1403,7 @@ def portal():
     <div class="top">
       <h1 data-i18n="pTitle">La Maloka</h1>
       <div><p class="sub" data-i18n="pSub">Course materials, handouts, circles and announcements</p>
-      <p data-i18n="pIntro">This space is for enrolled students only. Sign in with the password your guide gave you.</p></div>
+      <p data-i18n="pIntro">This space is only for enrolled Traveling Souls. Sign in with the password your guide gave you.</p></div>
     </div>
   </div>
 </header>
@@ -1551,8 +1551,8 @@ def psilo():
     json.dump(pes, open('portal-content/pages/psilocibina-es.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
     es = dict(LOCK_ES)
-    es.update(resH='Recursos', psH='Preparación Física, Mental y Espiritual', psSub='Una guía sobre los Niños Santos para estudiantes de La Maloka',
-              psLock='Esta guía es solo para estudiantes de La Maloka. Entra con tu contraseña para leerla.', dBack='Volver a Recursos',
+    es.update(resH='Recursos', psH='Preparación Física, Mental y Espiritual', psSub='Una guía sobre los Niños Santos para Almas viajeras',
+              psLock='Esta guía es solo para las Almas viajeras de La Maloka. Entra con tu contraseña para leerla.', dBack='Volver a Recursos',
               psPdf='Descargar el PDF (en La Maloka)')
     lock_svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
     body = f"""
@@ -1561,11 +1561,11 @@ def psilo():
   <div class="in">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><a href="recursos.html#handouts"><span data-i18n="resH">Resources</span></a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="psH">Physical, Mental and Spiritual Preparation</span></nav>
     <h1 id="psHd" data-i18n="psH">Physical, Mental and Spiritual Preparation</h1>
-    <p class="lede" data-i18n="psSub">A guide on Niños Santos for La Maloka students</p>
+    <p class="lede" data-i18n="psSub">A guide on Niños Santos for Traveling Souls</p>
     <div class="dact"><a class="btn" href="portal.html#handouts">{lock_svg}<span data-i18n="psPdf">Download the PDF (in La Maloka)</span></a></div>
   </div>
 </header>
-<div class="dz-lockwrap"><p class="dz-locknote" data-i18n="psLock">This guide is for La Maloka students only. Sign in with your password to read it.</p></div>
+<div class="dz-lockwrap"><p class="dz-locknote" data-i18n="psLock">This guide is only for La Maloka’s Traveling Souls. Sign in with your password to read it.</p></div>
 {lock_html()}
 <div id="portal" data-box="psilocibina.json" hidden>
   <div class="wrap dz-pbarw"><h2 id="portalTitle" tabindex="-1" class="sr" data-i18n="psH">Physical, Mental and Spiritual Preparation</h2><div class="pbar"><p class="who" data-i18n="signedIn">You are signed in as a student.</p><button type="button" class="btn ghost small" id="signOut" data-i18n="signOut">Sign out</button></div></div>
@@ -1669,8 +1669,8 @@ def psilo():
 @media(max-width:640px){.ps-grid{grid-template-columns:minmax(0,1fr);gap:14px}.ps-side{position:static;grid-auto-flow:column;justify-content:start;align-items:center;gap:14px}.ps-care,.ps-legalc{grid-template-columns:minmax(0,1fr)}}
 @media print{.topbar,body>nav,footer,.dact,.crumbs,.ps-map,.dz-endback,.pbar{display:none!important}.ps-end,.ps-care,.ps-emerg,.ps-keyc{background:none!important;color:#000!important}.psg *{color:#000!important;box-shadow:none!important}}
 </style>"""
-    search = 'Physical, mental and spiritual preparation: an information guide on Niños Santos (psilocybin mushrooms) for La Maloka students (password protected).'
-    out_html = page('preparacion-psilocibina', ('Physical, Mental and Spiritual Preparation', 'Preparación Física, Mental y Espiritual'), 'A guide on Niños Santos for La Maloka students.', body, es, search)
+    search = 'Physical, mental and spiritual preparation: an information guide on Niños Santos (psilocybin mushrooms) for La Maloka’s Traveling Souls (password protected).'
+    out_html = page('preparacion-psilocibina', ('Physical, Mental and Spiritual Preparation', 'Preparación Física, Mental y Espiritual'), 'A guide on Niños Santos for Traveling Souls.', body, es, search)
     out_html = out_html.replace('<script src="assets/nav.js"></script>', '<script src="assets/nav.js"></script>\n<script src="assets/portal.js"></script>', 1)
     return out_html.replace('</head>', PORTAL_CSS + '\n' + css + '\n</head>', 1)
 
