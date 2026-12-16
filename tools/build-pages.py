@@ -1452,6 +1452,8 @@ PSI = {
  'law': f'<path d="M24 6v34M14 40h20M10 12h28M10 12l-6 14a6 6 0 0 0 12 0zM38 12l-6 14a6 6 0 0 0 12 0z" {PSS}/>',
  'alert': f'<path d="M24 6L4 40h40z" {PSS}/><path d="M24 19v10M24 34v.5" {PSS}/>',
  'q': f'<circle cx="24" cy="24" r="18" {PSS}/><path d="M18.5 19a5.5 5.5 0 1 1 7.5 5c-1.4.6-2 1.5-2 3v1M24 34v.5" {PSS}/>',
+ 'moon': f'<path d="M34 30A13 13 0 1 1 22 10a10 10 0 0 0 12 20z" {PSS}/><path d="M37 9v6M34 12h6" {PSS}/>',
+ 'sun': f'<circle cx="24" cy="24" r="8" {PSS}/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.3 11.3l3.5 3.5M33.2 33.2l3.5 3.5M36.7 11.3l-3.5 3.5M14.8 33.2l-3.5 3.5" {PSS}/>',
  'dot': '<path d="M24 6c1 10 5 14 15 15-10 1-14 5-15 15-1-10-5-14-15-15 10-1 14-5 15-15z" fill="currentColor"/>',
 }
 PS_ORDER = ['food', 'fast', 'sleep', 'mind', 'subst', 'union', 'move', 'spirit', 'safe', 'integ', 'final']
@@ -1493,6 +1495,15 @@ def psilo():
                 icon = 'q' if q else ('alert' if warn else 'dot')
                 cls = 'ps-list' + (' ps-q' if q else '') + (' ps-warnl' if warn else '')
                 out += f'<ul class="{cls}">' + ''.join(f'<li><span class="ps-li">{ico(icon)}</span>{T("span", x, strip=2)}</li>' for x in items) + '</ul>'
+                continue
+            if l == 'Un día antes de la experiencia:':
+                cards = ''
+                for ic, cls in (('moon', 'ps-dbefore'), ('sun', 'ps-dday')):
+                    h3 = T("h3", lines[j], "ps-dh").replace(':</h3>', '</h3>')
+                    pes[f'ps{len(pes) - 1}'] = pes[f'ps{len(pes) - 1}'].rstrip(':')
+                    cards += f'<li class="{cls}"><span class="ps-dic">{ico(ic)}</span>{h3}{T("p", lines[j + 1])}</li>'
+                    j += 2
+                out += f'<ol class="ps-days">{cards}</ol>'
                 continue
             if l.endswith(':') and j + 1 < len(lines) and es_l[lines[j + 1]].strip().startswith('* '):
                 out += T('p', i, 'ps-label')
@@ -1615,6 +1626,20 @@ def psilo():
 .ps-q .ps-li svg,.ps-warnl .ps-li svg{width:19px;height:19px}
 .ps-q li{font:italic 400 17px/1.5 Georgia,"DejaVu Serif",serif}
 .ps-warnl .ps-li{background:#393D35;color:#FAF8F3}
+.ps-days{list-style:none;margin:10px 0 22px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.ps-days li{border-radius:32px 32px 32px 10px;padding:24px 24px 22px;box-shadow:var(--shadow-md)}
+.ps-dbefore{background:#393D35;color:#E6E2D9}
+.ps-sec .ps-dday{background:var(--card);color:var(--ink)}
+.ps-days h3{font-size:21px;margin:12px 0 8px}
+.ps-dbefore h3{color:#FAF8F3}
+.ps-dbefore .t2{color:#C9CDB0}
+.ps-days p{margin:0!important;font-size:17px!important;line-height:1.6}
+.ps-dbefore p{color:#E6E2D9!important}
+.ps-dday p{color:var(--ink)!important}
+.ps-dic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%}
+.ps-dic svg{width:28px;height:28px}
+.ps-dbefore .ps-dic{background:rgb(250 248 243 / .12);color:#C9CDB0}
+.ps-dday .ps-dic{background:#E9EAE0;color:var(--moss)}
 .ps-note{display:flex;gap:14px;align-items:flex-start;background:var(--sage);border-left:5px solid var(--moss);border-radius:8px 24px 24px 8px;padding:18px 20px;margin:8px 0 14px;max-width:66ch}
 .ps-note p{margin:0!important;color:var(--ink)!important}
 .ps-nic{flex:none;width:26px;height:26px;color:var(--moss)}
