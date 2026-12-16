@@ -1542,6 +1542,9 @@ PS_LINKS = {
 PS_ORDER = ['food', 'fast', 'sleep', 'mind', 'subst', 'union', 'move', 'spirit', 'safe', 'integ', 'final']
 
 
+AGR = 'https://www.youtube.com/watch?v=uhT9Vdk-bm4&amp;list=OLAK5uy_ltuLvFZPo40dJzYhumCJsuooD9UszzjZU&amp;index=12'
+
+
 def psilo():
     es_l = open(PS_SRC + 'psilocibina.txt', encoding='utf-8').read().split('\n')
     en_l = open(PS_SRC + 'psilocibina.en.txt', encoding='utf-8').read().split('\n')
@@ -1587,7 +1590,7 @@ def psilo():
                     if es_l[x].strip() == '* Practicar la gratitud.':
                         quote = ''.join(T('p', g0 + q) for q in range(len(g_es) - 1))
                         lis += (f'<li class="ps-grat"><div class="ps-gh"><span class="ps-li">{ico(icon)}</span>{T("span", x, strip=2)}</div>'
-                                f'<figure class="ps-quote"><blockquote>{quote}</blockquote><figcaption><span aria-hidden="true">💚</span> {E(g_es[-1])}</figcaption></figure></li>')
+                                f'<figure class="ps-quote"><blockquote>{quote}</blockquote><figcaption>{E(g_es[-1])} <span aria-hidden="true">·</span> <a class="ps-yt" href="{AGR}" target="_blank" rel="noopener"><span lang="es">Agradezco</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span class="sr" data-i18n="ytNew">(YouTube, opens in a new tab)</span></a></figcaption></figure></li>')
                     elif es_l[x].strip() in PS_LINKS:
                         lk = T('a', x, 'ps-lk', extra=f' href="{PS_LINKS[es_l[x].strip()]}"', strip=2)
                         lis += f'<li><span class="ps-li">{ico(icon)}</span><span>{lk} <span class="ps-arr" aria-hidden="true">→</span></span></li>'
@@ -1655,6 +1658,7 @@ def psilo():
     os.makedirs('portal-content/pages', exist_ok=True)
     open('portal-content/pages/psilocibina.html', 'w', encoding='utf-8').write(secret)
     pes['psMap'] = 'En esta guía'
+    pes['ytNew'] = '(YouTube, se abre en una pestaña nueva)'
     json.dump(pes, open('portal-content/pages/psilocibina-es.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
     es = dict(LOCK_ES)
@@ -1766,6 +1770,10 @@ def psilo():
 .ps-quote blockquote{margin:0}
 .ps-quote p{font:italic 400 clamp(17px,1.8vw,19px)/1.65 Georgia,"DejaVu Serif",serif!important;color:#E6E2D9!important;margin:0 0 12px!important;max-width:none!important}
 .ps-quote figcaption{font-weight:600;font-size:15.5px;color:#FAF8F3}
+.ps-yt{display:inline-flex;align-items:center;gap:6px;color:#FAF8F3;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px}
+.ps-yt svg{width:16px;height:16px;flex:none}
+.ps-yt:hover{color:#C9CDB0}
+.ps-yt:focus-visible{outline:2px solid #FAF8F3;outline-offset:2px;border-radius:6px}
 .ps-lk{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 .ps-lk:hover{color:var(--moss)}
 .ps-lk:focus-visible{outline:3px solid var(--moss);outline-offset:3px;border-radius:4px}
