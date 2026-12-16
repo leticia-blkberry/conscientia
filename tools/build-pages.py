@@ -1531,12 +1531,20 @@ def psilo():
            + ''.join(T('p', i, 'ps-lead' if n == 0 else '') for n, i in enumerate(intro[:-1])) + '</div>'
            + f'<div class="ps-keyc">{ico("intro", "ps-keyic")}{T("p", intro[-1])}</div></div>'
            + f'<nav class="ps-map" aria-label="In this guide" data-i18n-aria="psMap"><p class="ps-maph" data-i18n="psMap">In this guide</p><ol>{jump}</ol></nav></div></section>')
+    pes['psDzK'] = 'Práctica complementaria'
+    pes['psDzH'] = 'La Dieta del Perdón'
+    pes['psDzP'] = 'Siete días de afirmaciones escritas para soltar el pasado y llegar a tu ceremonia con el corazón ligero.'
+    pes['psDzL'] = 'Leer La Dieta del Perdón'
+    dz_card = ('<a class="ps-dz" href="dieta-del-perdon.html"><span class="ps-dzic">' + ico('integ') + '</span><span class="ps-dzt">'
+               '<span class="ps-dzk" data-i18n="psDzK">A companion practice</span><span class="ps-dzh" lang="es" data-i18n="psDzH">La Dieta del Perdón</span>'
+               '<span class="ps-dzp" data-i18n="psDzP">Seven days of written affirmations to let go of the past and arrive at your ceremony with a light heart.</span></span>'
+               '<span class="ps-dzgo"><span data-i18n="psDzL">Read La Dieta del Perdón</span> <span aria-hidden="true">→</span></span></a>')
     for n, (s, lines) in enumerate(secs[:-1]):
         key = PS_ORDER[n]
         num = sec_re.match(es_l[s]).group(1)
         out += (f'<section class="band ps-sec ps-{key}" id="{ids[n]}" aria-labelledby="{ids[n]}-h"><div class="wrap"><div class="ps-grid">'
                 f'<div class="ps-side"><span class="ps-num" aria-hidden="true">{num}</span><span class="ps-big">{ico(key)}</span></div>'
-                f'<div class="ps-main">{T("h2", s, extra=f" id=\"{ids[n]}-h\"", strip=len(num) + 2)}{block(lines, key)}</div></div></div></section>')
+                f'<div class="ps-main">{T("h2", s, extra=f" id=\"{ids[n]}-h\"", strip=len(num) + 2)}{block(lines, key)}{dz_card if key == "spirit" else ""}</div></div></div></section>')
     s, lines = secs[-1]
     out += (f'<section class="ps-end" id="{ids[-1]}" aria-labelledby="{ids[-1]}-h"><div class="wrap"><svg class="dz-emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>'
             f'{T("h2", s, extra=f" id=\"{ids[-1]}-h\"", strip=4)}' + ''.join(T('p', i, 'closing' if n == len(lines) - 1 else '') for n, i in enumerate(lines)) + '</div></section>')
@@ -1553,7 +1561,7 @@ def psilo():
     es = dict(LOCK_ES)
     es.update(resH='Recursos', psH='Preparación Física, Mental y Espiritual', psSub='Una guía sobre los Niños Santos para Almas viajeras',
               psLock='Esta guía es solo para las Almas viajeras de La Maloka. Entra con tu contraseña para leerla.', dBack='Volver a Recursos',
-              psPdf='Descargar el PDF (en La Maloka)')
+              psPdf='Descargar el PDF (en La Maloka)', psDz='Lee también: La Dieta del Perdón')
     lock_svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
     body = f"""
 <header class="fhero dz-fhero ps-fhero" id="top" aria-labelledby="psHd">
@@ -1562,7 +1570,7 @@ def psilo():
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><a href="recursos.html#handouts"><span data-i18n="resH">Resources</span></a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="psH">Physical, Mental and Spiritual Preparation</span></nav>
     <h1 id="psHd" data-i18n="psH">Physical, Mental and Spiritual Preparation</h1>
     <p class="lede" data-i18n="psSub">A guide on Niños Santos for Traveling Souls</p>
-    <div class="dact"><a class="btn" href="portal.html#handouts">{lock_svg}<span data-i18n="psPdf">Download the PDF (in La Maloka)</span></a></div>
+    <div class="dact"><a class="btn" href="portal.html#handouts">{lock_svg}<span data-i18n="psPdf">Download the PDF (in La Maloka)</span></a><a class="btn ghost" href="dieta-del-perdon.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c3-1 5.5-.6 8 1.2 2.5-1.8 5-2.2 8-1.2V19c-3-1-5.5-.6-8 1.2-2.5-1.8-5-2.2-8-1.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.7v13.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="psDz">Also read: La Dieta del Perdón</span></a></div>
   </div>
 </header>
 <div class="dz-lockwrap"><p class="dz-locknote" data-i18n="psLock">This guide is only for La Maloka’s Traveling Souls. Sign in with your password to read it.</p></div>
@@ -1640,6 +1648,17 @@ def psilo():
 .ps-dic svg{width:28px;height:28px}
 .ps-dbefore .ps-dic{background:rgb(250 248 243 / .12);color:#C9CDB0}
 .ps-dday .ps-dic{background:#E9EAE0;color:var(--moss)}
+.ps-dz{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;align-items:center;margin:26px 0 4px;max-width:720px;background:#393D35;color:#E6E2D9;border-radius:32px 32px 32px 10px;padding:clamp(20px,3vw,28px);text-decoration:none;box-shadow:var(--shadow-md)}
+.ps-dz:hover .ps-dzgo{background:#E6E2D9}
+.ps-dz:focus-visible{outline:3px solid #393D35;outline-offset:4px}
+.ps-dzic{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgb(250 248 243 / .12);color:#C9CDB0}
+.ps-dzic svg{width:28px;height:28px}
+.ps-dzk{display:block;font:600 12.5px/1.3 "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#C9CDB0}
+.ps-dzh{display:block;font:600 clamp(21px,2.3vw,25px)/1.25 Outfit,sans-serif;color:#FAF8F3;margin:4px 0 6px}
+.ps-dzp{display:block;font-size:16.5px;line-height:1.55;color:#E6E2D9}
+.ps-dzgo{grid-column:2;justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;background:#FAF8F3;color:#393D35;font-weight:600;font-size:15px;margin-top:6px}
+.ps-fhero .dact .btn.ghost{background:transparent;color:#FAF8F3;box-shadow:inset 0 0 0 2px rgb(250 248 243 / .85);border-color:transparent}
+@media(max-width:520px){.ps-dz{grid-template-columns:minmax(0,1fr)}.ps-dzgo{grid-column:1}}
 .ps-note{display:flex;gap:14px;align-items:flex-start;background:var(--sage);border-left:5px solid var(--moss);border-radius:8px 24px 24px 8px;padding:18px 20px;margin:8px 0 14px;max-width:66ch}
 .ps-note p{margin:0!important;color:var(--ink)!important}
 .ps-nic{flex:none;width:26px;height:26px;color:var(--moss)}
