@@ -156,11 +156,10 @@
 .dz-end{background:linear-gradient(180deg,rgb(57 61 53 / .82) 0%,rgb(57 61 53 / .86) 55%,#393D35 100%),url(assets/img/dieta-end.jpg?v=2) center 40%/cover no-repeat #393D35;color:#E6E2D9;text-align:center;padding:clamp(64px,9vw,120px) max(5vw,16px)}
 .dz-end h2,.dz-end p{text-shadow:0 1px 18px rgb(0 0 0 / .35)}
 .dz-end .wrap{max-width:760px}
-.dz-end{padding-bottom:clamp(36px,5vw,56px)}
-.dz-endback{background:#393D35;text-align:center;padding:0 max(5vw,16px) clamp(56px,8vw,100px)}
-.dz-endback .btn{background:#FAF8F3;color:#393D35;border-color:#FAF8F3}
-.dz-endback .btn:hover{background:#E6E2D9}
-.dz-endback .btn:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px}
+.dz-end .dz-backw{margin:40px 0 0}
+.dz-end .dz-back{background:#FAF8F3;color:#393D35;border-color:#FAF8F3;text-shadow:none}
+.dz-end .dz-back:hover{background:#E6E2D9}
+.dz-end .dz-back:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px}
 .dz-end h2{color:#FAF8F3}
 .dz-end .t2{color:#C9CDB0}
 .dz-end p{color:#E6E2D9}
@@ -188,7 +187,7 @@
 .dz-jump a:hover{border-color:var(--brand)}
 @media(max-width:900px){.dz-prepimg{max-width:420px;margin:0 auto;position:static}.dz-introw,.dz-prepw{grid-template-columns:minmax(0,1fr)}.dz-steps{grid-template-columns:minmax(0,1fr)}.dz-week ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.dz-opts,.dz-ready{grid-template-columns:minmax(0,1fr)}.dz-week ol{grid-template-columns:repeat(2,minmax(0,1fr))}.dz-day{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:18px}.dz-dot,.dz-timeline::before{display:none}.dz-card{padding:20px 18px 8px;border-radius:24px}.dz-aff{padding:14px 16px;border-radius:18px}.dz-aff blockquote{font-size:18.5px}.dz-step{padding:22px 18px 10px}.dz-key{grid-template-columns:minmax(0,1fr)}.dz-ic{width:48px;height:48px}.dz-ic svg{width:24px;height:24px}}
-@media print{.topbar,body>nav,footer,.dact,.crumbs,.dz-jump,.dz-week,.dz-endback{display:none!important}.dz-photo,.dz-end{background:none!important;color:#000}.dz-photo *,.dz-end *{color:#000!important}.dz-step,.dz-card,.dz-ready li,.dz-key{box-shadow:none;border:1px solid #ccc}}
+@media print{.topbar,body>nav,footer,.dact,.crumbs,.dz-jump,.dz-week,.dz-backw{display:none!important}.dz-photo,.dz-end{background:none!important;color:#000}.dz-photo *,.dz-end *{color:#000!important}.dz-step,.dz-card,.dz-ready li,.dz-key{box-shadow:none;border:1px solid #ccc}}
 .dz-days{overflow-x:clip}
 .dz-tl{scroll-margin-top:100px}
 .dz-tpl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;max-width:980px;margin:0 auto clamp(30px,5vw,48px);background:var(--card);border-radius:30px 30px 30px 10px;padding:18px 22px;box-shadow:var(--shadow-md)}
@@ -280,7 +279,6 @@
   <div class="wrap dz-pbarw"><h2 id="portalTitle" tabindex="-1" class="sr">La Dieta del Perdón</h2><div class="pbar"><p class="who" data-i18n="signedIn">You are signed in as a student.</p><button type="button" class="btn ghost small" id="signOut" data-i18n="signOut">Sign out</button></div></div>
   <div id="portalBody"></div>
 </div>
-<div class="dz-endback"><a class="btn" href="recursos#handouts"><span aria-hidden="true">←</span> <span data-i18n="dBack">Back to Resources</span></a></div>
 <section class="band rel" aria-labelledby="relH"><div class="wrap"><h2 id="relH" data-i18n="relH">Keep exploring</h2><ul class="rel-grid"><li><a class="rel-card" href="preparacion-psilocibina"><span class="rel-ic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 24l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="rel-tx"><span class="rel-t" data-i18n="rel0t">Physical, Mental and Spiritual Preparation</span><span class="rel-d" data-i18n="rel0d">A guide on Niños Santos</span><span class="rel-lock"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span data-i18n="relLock">In La Maloka</span></span></span><span class="rel-go" aria-hidden="true">→</span></a></li><li><a class="rel-card" href="practicas"><span class="rel-ic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 38c-6-4-9-10-9-16 4 1 7 4 9 8 2-4 5-7 9-8 0 6-3 12-9 16z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 30c-2-6-2-13 0-20 2 7 2 14 0 20zM6 30c5-2 10-1 13 3M42 30c-5-2-10-1-13 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="rel-tx"><span class="rel-t" data-i18n="rel1t">Practices</span><span class="rel-d" data-i18n="rel1d">Reiki, sound healing, meditation and breathwork</span></span><span class="rel-go" aria-hidden="true">→</span></a></li><li><a class="rel-card" href="recursos"><span class="rel-ic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 10c6-2 11-1 16 3 5-4 10-5 16-3v28c-6-2-11-1-16 3-5-4-10-5-16-3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 13v28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="rel-tx"><span class="rel-t" data-i18n="rel2t">Resources</span><span class="rel-d" data-i18n="rel2d">Books, medicine music, podcasts and handouts</span></span><span class="rel-go" aria-hidden="true">→</span></a></li></ul></div></section>
 </main>
 
@@ -317,7 +315,6 @@
   sample: "Esta página es una introducción escrita como ejemplo. Antes de publicarla, debe revisarse con guardianes de la tradición.",
   resH: "Recursos",
   dSub: "Una práctica de siete días para Almas viajeras",
-  dBack: "Volver a Recursos",
   dTpl: "Descargar la plantilla para escribir (en La Maloka)",
   lockH: "Entrar",
   pwL: "Contraseña",

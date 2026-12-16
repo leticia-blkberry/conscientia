@@ -102,12 +102,8 @@
 .dz-locknote{max-width:52ch;margin:0 auto;font-size:18px;color:var(--soft)}
 .dz-lockwrap+#lock{padding-top:24px}
 .dz-pbarw{padding-top:28px}
-.dz-endback{background:#393D35;text-align:center;padding:clamp(40px,6vw,64px) max(5vw,16px) clamp(56px,8vw,100px)}
-.ps-end+.dz-endback,#portal:not([hidden])+.dz-endback{padding-top:0}
-#portal[hidden]+.dz-endback{background:none}
-#portal[hidden]+.dz-endback .btn{background:var(--moss);color:var(--onmoss)}
-#portal:not([hidden])+.dz-endback .btn{background:#FAF8F3;color:#393D35;border-color:#FAF8F3}
-.dz-endback .btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.ps-legal .dz-backw{text-align:center;margin:28px 0 0}
+.ps-legal .dz-back:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .psg p{font-size:18px;line-height:1.7;margin:0 0 12px}
 .psg h2{font-size:clamp(28px,3.4vw,42px);margin:0 0 14px}
 .ps-kicker{font:600 13px/1.3 "DM Sans",sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)!important;margin-bottom:10px!important}
@@ -214,7 +210,7 @@
 .ps-legalic svg{width:28px;height:28px}
 @media(max-width:900px){.ps-introw{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.ps-grid{grid-template-columns:minmax(0,1fr);gap:14px}.ps-side{position:static;grid-auto-flow:column;justify-content:start;align-items:center;gap:14px}.ps-care,.ps-legalc{grid-template-columns:minmax(0,1fr)}}
-@media print{.topbar,body>nav,footer,.dact,.crumbs,.ps-map,.dz-endback,.pbar{display:none!important}.ps-end,.ps-care,.ps-emerg,.ps-keyc{background:none!important;color:#000!important}.psg *{color:#000!important;box-shadow:none!important}}
+@media print{.topbar,body>nav,footer,.dact,.crumbs,.ps-map,.dz-backw,.pbar{display:none!important}.ps-end,.ps-care,.ps-emerg,.ps-keyc{background:none!important;color:#000!important}.psg *{color:#000!important;box-shadow:none!important}}
 </style>
 </head>
 <body>
@@ -269,7 +265,6 @@
   <div class="wrap dz-pbarw"><h2 id="portalTitle" tabindex="-1" class="sr" data-i18n="psH">Physical, Mental and Spiritual Preparation</h2><div class="pbar"><p class="who" data-i18n="signedIn">You are signed in as a student.</p><button type="button" class="btn ghost small" id="signOut" data-i18n="signOut">Sign out</button></div></div>
   <div id="portalBody"></div>
 </div>
-<div class="dz-endback"><a class="btn" href="recursos#handouts"><span aria-hidden="true">←</span> <span data-i18n="dBack">Back to Resources</span></a></div>
 <section class="band rel" aria-labelledby="relH"><div class="wrap"><h2 id="relH" data-i18n="relH">Keep exploring</h2><ul class="rel-grid"><li><a class="rel-card" href="dieta-del-perdon"><span class="rel-ic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10 8h22l6 6v26H10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 20h16M16 27h16M16 34h9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="rel-tx"><span class="rel-t" data-i18n="rel0t">La Dieta del Perdón</span><span class="rel-d" data-i18n="rel0d">Seven days of written affirmations before your ceremony</span><span class="rel-lock"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span data-i18n="relLock">In La Maloka</span></span></span><span class="rel-go" aria-hidden="true">→</span></a></li><li><a class="rel-card" href="ninos-santos"><span class="rel-ic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 24a18 14 0 0 1 36 0z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 24v12a5 5 0 0 0 10 0V24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="rel-tx"><span class="rel-t" data-i18n="rel1t">Niños Santos</span><span class="rel-d" data-i18n="rel1d">The sacred mushrooms of Mesoamerica</span></span><span class="rel-go" aria-hidden="true">→</span></a></li><li><a class="rel-card" href="practicas"><span class="rel-ic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 38c-6-4-9-10-9-16 4 1 7 4 9 8 2-4 5-7 9-8 0 6-3 12-9 16z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 30c-2-6-2-13 0-20 2 7 2 14 0 20zM6 30c5-2 10-1 13 3M42 30c-5-2-10-1-13 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="rel-tx"><span class="rel-t" data-i18n="rel2t">Practices</span><span class="rel-d" data-i18n="rel2d">Reiki, sound healing, meditation and breathwork</span></span><span class="rel-go" aria-hidden="true">→</span></a></li></ul></div></section>
 </main>
 

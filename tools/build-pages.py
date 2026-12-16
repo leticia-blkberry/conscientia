@@ -1242,7 +1242,7 @@ def dieta():
     end_id = uid(s_end['h'])
     it = s_end['items']
     out += (f'<section class="dz-end" aria-labelledby="{end_id}"><div class="wrap"><svg class="dz-emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>{T("h2", s_end["h"], extra=f' id="{end_id}"')}'
-            f'{"".join(P(x) for x in it[:-1])}{T("p", it[-1], "closing")}</div></section>')
+            f'{"".join(P(x) for x in it[:-1])}{T("p", it[-1], "closing")}<p class="dz-backw"><a class="btn dz-back" href="recursos.html#handouts"><span aria-hidden="true">←</span> <span data-i18n="dBack">Back to Resources</span></a></p></div></section>')
 
     es = {'resH': 'Recursos', 'dLang': 'Texto original en español.', 'dSub': lines[1], 
           'dBack': 'Volver a Recursos', 'dWeek': 'Los 7 días', 'dJump': 'En esta página', 'dPrev': 'Día anterior', 'dNext': 'Día siguiente', 'dTpl': 'Descargar la plantilla para escribir (en La Maloka)', 'dTplH': 'Plantilla para escribir', 'dTplP': 'Imprímela y escribe tu afirmación cada día, con líneas numeradas del 1 al 21 y espacio para tus notas.', 'dTplB': 'En La Maloka'}
@@ -1251,7 +1251,7 @@ def dieta():
     es.update(dzes)
     secret = f"""<div class="dz-jumpbar"><div class="wrap"><nav class="jump dz-jump" aria-label="On this page" data-i18n-aria="dJump">{jump}</nav></div></div>
 <div class="dieta">{out}</div>"""
-    secret_es = {k: v for k, v in es.items() if k in dzes or k in ('dWeek', 'dJump', 'dPrev', 'dNext', 'dTplH', 'dTplP', 'dTplB')}
+    secret_es = {k: v for k, v in es.items() if k in dzes or k in ('dBack', 'dWeek', 'dJump', 'dPrev', 'dNext', 'dTplH', 'dTplP', 'dTplB')}
     import json as _j
     secret = re.sub(r'href="index\.html', 'href="./', secret)
     secret = re.sub(r'href="([a-z0-9-]+)\.html', r'href="\1', secret)
@@ -1280,8 +1280,7 @@ def dieta():
 <div id="portal" data-box="dieta.json" hidden>
   <div class="wrap dz-pbarw"><h2 id="portalTitle" tabindex="-1" class="sr">La Dieta del Perdón</h2><div class="pbar"><p class="who" data-i18n="signedIn">You are signed in as a student.</p><button type="button" class="btn ghost small" id="signOut" data-i18n="signOut">Sign out</button></div></div>
   <div id="portalBody"></div>
-</div>
-<div class="dz-endback"><a class="btn" href="recursos.html#handouts"><span aria-hidden="true">←</span> <span data-i18n="dBack">Back to Resources</span></a></div>"""
+</div>"""
     css = """<style>
 .dieta p{font-size:18px;line-height:1.7;margin:0 0 12px}
 .dieta h2{font-size:clamp(28px,3.6vw,44px);margin:0 0 14px}
@@ -1346,11 +1345,10 @@ def dieta():
 .dz-end{background:linear-gradient(180deg,rgb(57 61 53 / .82) 0%,rgb(57 61 53 / .86) 55%,#393D35 100%),url(assets/img/dieta-end.jpg?v=2) center 40%/cover no-repeat #393D35;color:#E6E2D9;text-align:center;padding:clamp(64px,9vw,120px) max(5vw,16px)}
 .dz-end h2,.dz-end p{text-shadow:0 1px 18px rgb(0 0 0 / .35)}
 .dz-end .wrap{max-width:760px}
-.dz-end{padding-bottom:clamp(36px,5vw,56px)}
-.dz-endback{background:#393D35;text-align:center;padding:0 max(5vw,16px) clamp(56px,8vw,100px)}
-.dz-endback .btn{background:#FAF8F3;color:#393D35;border-color:#FAF8F3}
-.dz-endback .btn:hover{background:#E6E2D9}
-.dz-endback .btn:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px}
+.dz-end .dz-backw{margin:40px 0 0}
+.dz-end .dz-back{background:#FAF8F3;color:#393D35;border-color:#FAF8F3;text-shadow:none}
+.dz-end .dz-back:hover{background:#E6E2D9}
+.dz-end .dz-back:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px}
 .dz-end h2{color:#FAF8F3}
 .dz-end .t2{color:#C9CDB0}
 .dz-end p{color:#E6E2D9}
@@ -1378,7 +1376,7 @@ def dieta():
 .dz-jump a:hover{border-color:var(--brand)}
 @media(max-width:900px){.dz-prepimg{max-width:420px;margin:0 auto;position:static}.dz-introw,.dz-prepw{grid-template-columns:minmax(0,1fr)}.dz-steps{grid-template-columns:minmax(0,1fr)}.dz-week ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.dz-opts,.dz-ready{grid-template-columns:minmax(0,1fr)}.dz-week ol{grid-template-columns:repeat(2,minmax(0,1fr))}.dz-day{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:18px}.dz-dot,.dz-timeline::before{display:none}.dz-card{padding:20px 18px 8px;border-radius:24px}.dz-aff{padding:14px 16px;border-radius:18px}.dz-aff blockquote{font-size:18.5px}.dz-step{padding:22px 18px 10px}.dz-key{grid-template-columns:minmax(0,1fr)}.dz-ic{width:48px;height:48px}.dz-ic svg{width:24px;height:24px}}
-@media print{.topbar,body>nav,footer,.dact,.crumbs,.dz-jump,.dz-week,.dz-endback{display:none!important}.dz-photo,.dz-end{background:none!important;color:#000}.dz-photo *,.dz-end *{color:#000!important}.dz-step,.dz-card,.dz-ready li,.dz-key{box-shadow:none;border:1px solid #ccc}}
+@media print{.topbar,body>nav,footer,.dact,.crumbs,.dz-jump,.dz-week,.dz-backw{display:none!important}.dz-photo,.dz-end{background:none!important;color:#000}.dz-photo *,.dz-end *{color:#000!important}.dz-step,.dz-card,.dz-ready li,.dz-key{box-shadow:none;border:1px solid #ccc}}
 .dz-days{overflow-x:clip}
 .dz-tl{scroll-margin-top:100px}
 .dz-tpl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;max-width:980px;margin:0 auto clamp(30px,5vw,48px);background:var(--card);border-radius:30px 30px 30px 10px;padding:18px 22px;box-shadow:var(--shadow-md)}
@@ -1652,12 +1650,13 @@ def psilo():
             f'{T("h2", s, extra=f" id=\"{ids[-1]}-h\"", strip=4)}' + ''.join(T('p', i, 'closing' if n == len(lines) - 1 else '') for n, i in enumerate(lines)) + '</div></section>')
     nl = [i for i in idx if i > notice]
     out += (f'<section class="band ps-legal" aria-labelledby="ps-legal-h"><div class="wrap"><div class="ps-legalc"><span class="ps-legalic">{ico("law")}</span><div>'
-            f'{T("h2", notice, extra=" id=\"ps-legal-h\"")}' + ''.join(T('p', i) for i in nl) + '</div></div></div></section>')
+            f'{T("h2", notice, extra=" id=\"ps-legal-h\"")}' + ''.join(T('p', i) for i in nl) + '</div></div><p class="dz-backw"><a class="btn dz-back" href="recursos.html#handouts"><span aria-hidden="true">←</span> <span data-i18n="dBack">Back to Resources</span></a></p></div></section>')
     secret = f'<div class="psg">{out}</div>'
     secret = re.sub(r'href="([a-z0-9-]+)\.html', r'href="\1', secret)
     os.makedirs('portal-content/pages', exist_ok=True)
     open('portal-content/pages/psilocibina.html', 'w', encoding='utf-8').write(secret)
     pes['psMap'] = 'En esta guía'
+    pes['dBack'] = 'Volver a Recursos'
     pes['ytNew'] = '(YouTube, se abre en una pestaña nueva)'
     json.dump(pes, open('portal-content/pages/psilocibina-es.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
@@ -1681,8 +1680,7 @@ def psilo():
 <div id="portal" data-box="psilocibina.json" hidden>
   <div class="wrap dz-pbarw"><h2 id="portalTitle" tabindex="-1" class="sr" data-i18n="psH">Physical, Mental and Spiritual Preparation</h2><div class="pbar"><p class="who" data-i18n="signedIn">You are signed in as a student.</p><button type="button" class="btn ghost small" id="signOut" data-i18n="signOut">Sign out</button></div></div>
   <div id="portalBody"></div>
-</div>
-<div class="dz-endback"><a class="btn" href="recursos.html#handouts"><span aria-hidden="true">←</span> <span data-i18n="dBack">Back to Resources</span></a></div>"""
+</div>"""
     css = """<style>
 .dz-fhero{min-height:min(48vh,448px);background-image:url(assets/video/forest.jpg)}
 .dz-fhero .in{padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(30px,4vw,48px)}
@@ -1693,12 +1691,8 @@ def psilo():
 .dz-locknote{max-width:52ch;margin:0 auto;font-size:18px;color:var(--soft)}
 .dz-lockwrap+#lock{padding-top:24px}
 .dz-pbarw{padding-top:28px}
-.dz-endback{background:#393D35;text-align:center;padding:clamp(40px,6vw,64px) max(5vw,16px) clamp(56px,8vw,100px)}
-.ps-end+.dz-endback,#portal:not([hidden])+.dz-endback{padding-top:0}
-#portal[hidden]+.dz-endback{background:none}
-#portal[hidden]+.dz-endback .btn{background:var(--moss);color:var(--onmoss)}
-#portal:not([hidden])+.dz-endback .btn{background:#FAF8F3;color:#393D35;border-color:#FAF8F3}
-.dz-endback .btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.ps-legal .dz-backw{text-align:center;margin:28px 0 0}
+.ps-legal .dz-back:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .psg p{font-size:18px;line-height:1.7;margin:0 0 12px}
 .psg h2{font-size:clamp(28px,3.4vw,42px);margin:0 0 14px}
 .ps-kicker{font:600 13px/1.3 "DM Sans",sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)!important;margin-bottom:10px!important}
@@ -1805,7 +1799,7 @@ def psilo():
 .ps-legalic svg{width:28px;height:28px}
 @media(max-width:900px){.ps-introw{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.ps-grid{grid-template-columns:minmax(0,1fr);gap:14px}.ps-side{position:static;grid-auto-flow:column;justify-content:start;align-items:center;gap:14px}.ps-care,.ps-legalc{grid-template-columns:minmax(0,1fr)}}
-@media print{.topbar,body>nav,footer,.dact,.crumbs,.ps-map,.dz-endback,.pbar{display:none!important}.ps-end,.ps-care,.ps-emerg,.ps-keyc{background:none!important;color:#000!important}.psg *{color:#000!important;box-shadow:none!important}}
+@media print{.topbar,body>nav,footer,.dact,.crumbs,.ps-map,.dz-backw,.pbar{display:none!important}.ps-end,.ps-care,.ps-emerg,.ps-keyc{background:none!important;color:#000!important}.psg *{color:#000!important;box-shadow:none!important}}
 </style>"""
     search = 'Physical, mental and spiritual preparation: an information guide on Niños Santos (psilocybin mushrooms) for La Maloka’s Traveling Souls (password protected).'
     out_html = page('preparacion-psilocibina', ('Physical, Mental and Spiritual Preparation', 'Preparación Física, Mental y Espiritual'), 'A guide on Niños Santos for Traveling Souls.', body, es, search)
