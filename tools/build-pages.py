@@ -10,7 +10,7 @@ CSS_HREF = re.search(r'href="(assets/site\.css[^"]*)"', src).group(1)  # same ca
 FOOT = src[src.index('<footer class="band">'):src.index('</footer>') + len('</footer>')]
 # links in the shared header/footer point back to the home page
 def homeify(block):
-    block = re.sub(r'href="#(about|library|circles|ethics|share|join)"', r'href="index.html#\1"', block)
+    block = re.sub(r'href="#(about|meaning|library|circles|ethics|share|join)"', r'href="index.html#\1"', block)
     return block.replace('href="#top"', 'href="index.html"')
 BODY_TOP = homeify(BODY_TOP)
 FOOT = homeify(FOOT)
