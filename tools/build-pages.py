@@ -251,8 +251,66 @@ def card(m, es, keybase):
             f'<div class="txt"><span class="ppl" data-i18n="{keybase}p">{E(m["people"][0])}</span><h3>{E(m["name"][0])}</h3><p data-i18n="{keybase}s">{E(m["short"][0])}</p><span class="more"><span data-i18n="readMore">{E(COMMON_EN["readMore"])}</span> <span aria-hidden="true">→</span></span></div></a>'), {
             f'{keybase}p': m['people'][1], f'{keybase}s': m['short'][1]}
 
+RIS = 'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"'
+REL_IC = {
+ 'med': f'<path d="M24 42V22M24 22c0-8 5-13 13-14 0 9-5 14-13 14zM24 28c0-7-4-11-11-12 0 8 4 12 11 12z" {RIS}/>',
+ 'prac': f'<path d="M24 38c-6-4-9-10-9-16 4 1 7 4 9 8 2-4 5-7 9-8 0 6-3 12-9 16z" {RIS}/><path d="M24 30c-2-6-2-13 0-20 2 7 2 14 0 20zM6 30c5-2 10-1 13 3M42 30c-5-2-10-1-13 3" {RIS}/>',
+ 'res': f'<path d="M8 10c6-2 11-1 16 3 5-4 10-5 16-3v28c-6-2-11-1-16 3-5-4-10-5-16-3z" {RIS}/><path d="M24 13v28" {RIS}/>',
+ 'dz': f'<path d="M10 8h22l6 6v26H10z" {RIS}/><path d="M16 20h16M16 27h16M16 34h9" {RIS}/>',
+ 'ps': f'<path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z" {RIS}/><path d="M17 24l5 5 9-10" {RIS}/>',
+ 'mush': f'<path d="M6 24a18 14 0 0 1 36 0z" {RIS}/><path d="M19 24v12a5 5 0 0 0 10 0V24" {RIS}/>',
+ 'vine': f'<path d="M24 44c0-10 8-12 8-22S24 6 24 4M24 44c0-10-8-12-8-22" {RIS}/><path d="M32 22c5 0 8-3 9-8-5 0-8 3-9 8zM16 22c-5 0-8-3-9-8 5 0 8 3 9 8z" {RIS}/>',
+ 'maloka': f'<path d="M6 40h36M10 40V24L24 8l14 16v16" {RIS}/><path d="M20 40v-9h8v9" {RIS}/>',
+ 'moon': f'<path d="M34 30A13 13 0 1 1 22 10a10 10 0 0 0 12 20z" {RIS}/>',
+}
+REL_INFO = {
+ 'medicinas-ancestrales': ('med', 'Ancestral medicines', 'Medicinas Ancestrales', 'Niños Santos, Ayahuasca, Rapé and Kambo', 'Niños Santos, Ayahuasca, Rapé y Kambo', False),
+ 'practicas': ('prac', 'Practices', 'Prácticas', 'Reiki, sound healing, meditation and breathwork', 'Reiki, sanación con sonido, meditación y respiración', False),
+ 'recursos': ('res', 'Resources', 'Recursos', 'Books, medicine music, podcasts and handouts', 'Libros, música medicina, podcasts y material descargable', False),
+ 'dieta-del-perdon': ('dz', 'La Dieta del Perdón', 'La Dieta del Perdón', 'Seven days of written affirmations before your ceremony', 'Siete días de afirmaciones escritas antes de tu ceremonia', True),
+ 'preparacion-psilocibina': ('ps', 'Physical, Mental and Spiritual Preparation', 'Preparación Física, Mental y Espiritual', 'A guide on Niños Santos', 'Una guía sobre los Niños Santos', True),
+ 'ninos-santos': ('mush', 'Niños Santos', 'Niños Santos', 'The sacred mushrooms of Mesoamerica', 'Los hongos sagrados de Mesoamérica', False),
+ 'ayahuasca': ('vine', 'Ayahuasca', 'Ayahuasca', 'The sacred brew of the Amazon', 'La bebida sagrada de la Amazonía', False),
+ 'portal': ('maloka', 'La Maloka', 'La Maloka', 'The space for Traveling Souls', 'El espacio de las Almas viajeras', True),
+ 'index.html#circles': ('moon', 'Events', 'Eventos', 'Circles and gatherings of the network', 'Círculos y encuentros de la red', False),
+}
+RELATED = {
+ 'medicinas-ancestrales': ['preparacion-psilocibina', 'practicas', 'recursos'],
+ 'ninos-santos': ['preparacion-psilocibina', 'dieta-del-perdon', 'recursos'],
+ 'ayahuasca': ['dieta-del-perdon', 'practicas', 'recursos'],
+ 'rape': ['medicinas-ancestrales', 'practicas', 'recursos'],
+ 'kambo': ['medicinas-ancestrales', 'dieta-del-perdon', 'recursos'],
+ 'practicas': ['medicinas-ancestrales', 'recursos', 'index.html#circles'],
+ 'resources': ['practicas', 'medicinas-ancestrales', 'portal'],
+ 'dieta-del-perdon': ['preparacion-psilocibina', 'practicas', 'recursos'],
+ 'preparacion-psilocibina': ['dieta-del-perdon', 'ninos-santos', 'practicas'],
+ 'portal': ['dieta-del-perdon', 'preparacion-psilocibina', 'recursos'],
+}
+
+
+def related(slug):
+    if slug not in RELATED:
+        return '', {}
+    es = {'relH': 'Sigue explorando', 'relLock': 'En La Maloka'}
+    lock = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>'
+    cards = ''
+    for n, tgt in enumerate(RELATED[slug]):
+        ic, te, ts, de, ds, locked = REL_INFO[tgt]
+        k = f'rel{n}'
+        es[k + 't'] = ts; es[k + 'd'] = ds
+        href = tgt if '.html' in tgt else tgt + '.html'
+        badge = f'<span class="rel-lock">{lock}<span data-i18n="relLock">In La Maloka</span></span>' if locked else ''
+        cards += (f'<li><a class="rel-card" href="{href}"><span class="rel-ic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">{REL_IC[ic]}</svg></span>'
+                  f'<span class="rel-tx"><span class="rel-t" data-i18n="{k}t">{E(te)}</span><span class="rel-d" data-i18n="{k}d">{E(de)}</span>{badge}</span>'
+                  f'<span class="rel-go" aria-hidden="true">→</span></a></li>')
+    html_ = f'\n<section class="band rel" aria-labelledby="relH"><div class="wrap"><h2 id="relH" data-i18n="relH">Keep exploring</h2><ul class="rel-grid">{cards}</ul></div></section>'
+    return html_, es
+
 def page(slug, title, desc, body, es, search):
     es_all = dict(COMMON_ES); es_all.update(es)
+    rel_html, rel_es = related(slug)
+    es_all.update(rel_es)
+    body = body + rel_html
     return f'''<!DOCTYPE html>
 <html lang="en" data-title-en="{E(title[0])} · Conscientia" data-title-es="{E(title[1])} · Conscientia">
 <head>
@@ -986,6 +1044,20 @@ DI = {
 STEP_ICONS = ['moment', 'write', 'listen', 'grow', 'fire']
 DAY_ICONS = ['history', 'love', 'parents', 'self', 'divine', 'roots', 'thanks']
 
+HERO_VID_JS = r"""<script>
+(function(){
+var v=document.getElementById('sceneVid'),vb=document.getElementById('vidBtn');if(!v||!vb)return;
+var still=matchMedia('(prefers-reduced-motion: reduce)');
+function label(){var sp=vb.querySelector('span'),on=!v.paused;sp.dataset.i18n=on?'vidPause':'vidPlay';sp.dataset.en=on?'Pause video':'Play video';vb.classList.toggle('paused',!on);if(window.csI18n)csI18n.extend({});vb.title=sp.textContent}
+function ready(){if(!vb.hidden)return;vb.hidden=false;if(!still.matches)v.play().catch(function(){}).finally(label);else label()}
+v.addEventListener('loadeddata',ready);if(v.readyState>=2)ready();
+function gone(){v.remove();vb.remove()}
+v.querySelector('source').addEventListener('error',gone);if(v.networkState===3)gone();
+v.addEventListener('play',label);v.addEventListener('pause',label);
+vb.addEventListener('click',function(){v.paused?v.play().catch(function(){}):v.pause()});
+})();
+</script>"""
+
 DZ_JS = r'''<script>
 (function(){
 document.addEventListener('cs:unlocked',function(){
@@ -1188,11 +1260,14 @@ def dieta():
     _j.dump(secret_es, open('portal-content/pages/dieta-es.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     es = {k: v for k, v in es.items() if k not in secret_es}
     es.update(LOCK_ES)
+    es.update(vidPause='Pausar video', vidPlay='Reproducir video')
     es.update(dSub='Una práctica de siete días para Almas viajeras', dLock='Este material es solo para las Almas viajeras de La Maloka. Entra con tu contraseña para leerlo.')
     es.pop('dLang', None)
     body = f"""
 <header class="fhero dz-fhero" id="top" aria-labelledby="dzH">
+  <video id="sceneVid" muted loop playsinline preload="metadata" poster="assets/video/river.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/river.mp4" type="video/mp4"></video>
   <svg class="emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>
+  <button type="button" class="vidbtn" id="vidBtn" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span data-i18n="vidPause">Pause video</span></button>
   <div class="in">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><a href="recursos.html#handouts"><span data-i18n="resH">Resources</span></a><span aria-hidden="true">›</span><span aria-current="page">La Dieta del Perdón</span></nav>
     <h1 id="dzH" lang="es">{E(lines[0])}</h1>
@@ -1268,7 +1343,7 @@ def dieta():
 .dz-ready li>span:first-child{flex:none;color:#6A6E5A}
 .dz-ready li>span+span{flex:1;min-width:0}
 .dz-ready li svg{width:22px;height:22px}
-.dz-end{background:linear-gradient(180deg,rgb(57 61 53 / .82) 0%,rgb(57 61 53 / .86) 55%,#393D35 100%),url(assets/img/dieta-end.jpg) center 40%/cover no-repeat #393D35;color:#E6E2D9;text-align:center;padding:clamp(64px,9vw,120px) max(5vw,16px)}
+.dz-end{background:linear-gradient(180deg,rgb(57 61 53 / .82) 0%,rgb(57 61 53 / .86) 55%,#393D35 100%),url(assets/img/dieta-end.jpg?v=2) center 40%/cover no-repeat #393D35;color:#E6E2D9;text-align:center;padding:clamp(64px,9vw,120px) max(5vw,16px)}
 .dz-end h2,.dz-end p{text-shadow:0 1px 18px rgb(0 0 0 / .35)}
 .dz-end .wrap{max-width:760px}
 .dz-end{padding-bottom:clamp(36px,5vw,56px)}
@@ -1282,7 +1357,8 @@ def dieta():
 .dz-end p.closing{font:italic 400 clamp(26px,3.4vw,38px)/1.35 Georgia,"DejaVu Serif",serif;color:#FAF8F3;margin:34px 0 0}
 .dz-emb{width:72px;height:72px;color:#C9CDB0;margin:0 auto 18px;display:block}
 .dlang{margin:14px 0 0}
-.dz-fhero{min-height:min(48vh,448px);background-image:url(assets/video/forest.jpg)}
+.dz-fhero{min-height:min(48vh,448px);background-image:url(assets/video/river.jpg)}
+@media(max-width:640px){.dz-fhero .in{padding-bottom:92px!important}}
 .dz-fhero .in{padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(30px,4vw,48px)}
 .dz-fhero h1{margin-bottom:12px}
 .dz-fhero .crumbs{margin-bottom:18px}
@@ -1341,7 +1417,7 @@ def dieta():
 </style>"""
     search = 'La Dieta del Perdón: a seven-day forgiveness practice for La Maloka’s Traveling Souls (password protected).'
     out_html = page('dieta-del-perdon', ('La Dieta del Perdón', 'La Dieta del Perdón'), 'La Dieta del Perdón: material para Almas viajeras de La Maloka.', body, es, search)
-    out_html = out_html.replace('</body>', DZ_JS + '\n</body>', 1)
+    out_html = out_html.replace('</body>', DZ_JS + '\n' + HERO_VID_JS + '\n</body>', 1)
     out_html = out_html.replace('<script src="assets/nav.js"></script>', '<script src="assets/nav.js"></script>\n<script src="assets/portal.js"></script>', 1)
     return out_html.replace('</head>', PORTAL_CSS + '\n' + css + '\n</head>', 1)
 
@@ -1456,6 +1532,13 @@ PSI = {
  'sun': f'<circle cx="24" cy="24" r="8" {PSS}/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.3 11.3l3.5 3.5M33.2 33.2l3.5 3.5M36.7 11.3l-3.5 3.5M14.8 33.2l-3.5 3.5" {PSS}/>',
  'dot': '<path d="M24 6c1 10 5 14 15 15-10 1-14 5-15 15-1-10-5-14-15-15 10-1 14-5 15-15z" fill="currentColor"/>',
 }
+PS_LINKS = {
+    '* Escuchar música tranquila.': 'recursos.html#music',
+    '* Meditar unos minutos al día.': 'practicas.html#conciencia',
+    '* Meditar.': 'practicas.html#conciencia',
+    '* Practicar ejercicios de respiración tranquila.': 'practicas.html#conciencia',
+    '* Realizar una oración o afirmación personal.': 'dieta-del-perdon.html',
+}
 PS_ORDER = ['food', 'fast', 'sleep', 'mind', 'subst', 'union', 'move', 'spirit', 'safe', 'integ', 'final']
 
 
@@ -1472,6 +1555,11 @@ def psilo():
     ico = lambda k, cls='': f'<svg class="{cls}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">{PSI[k]}</svg>'
     idx = [i for i, l in enumerate(es_l) if l.strip()]
     sec_re = re.compile(r'^(\d+)\. ')
+    g_es = open(PS_SRC + 'gratitud.txt', encoding='utf-8').read().strip().split('\n')
+    g_en = open(PS_SRC + 'gratitud.en.txt', encoding='utf-8').read().strip().split('\n')
+    g0 = len(es_l)
+    es_l = es_l + g_es
+    en_l = en_l + g_en
     starts = [i for i in idx if sec_re.match(es_l[i])]
     notice = next(i for i in idx if es_l[i].startswith('AVISO'))
     intro = [i for i in idx if 2 < i < starts[0]]
@@ -1494,7 +1582,18 @@ def psilo():
                 warn = sec_key == 'safe'
                 icon = 'q' if q else ('alert' if warn else 'dot')
                 cls = 'ps-list' + (' ps-q' if q else '') + (' ps-warnl' if warn else '')
-                out += f'<ul class="{cls}">' + ''.join(f'<li><span class="ps-li">{ico(icon)}</span>{T("span", x, strip=2)}</li>' for x in items) + '</ul>'
+                lis = ''
+                for x in items:
+                    if es_l[x].strip() == '* Practicar la gratitud.':
+                        quote = ''.join(T('p', g0 + q) for q in range(len(g_es) - 1))
+                        lis += (f'<li class="ps-grat"><div class="ps-gh"><span class="ps-li">{ico(icon)}</span>{T("span", x, strip=2)}</div>'
+                                f'<figure class="ps-quote"><blockquote>{quote}</blockquote><figcaption><span aria-hidden="true">💚</span> {E(g_es[-1])}</figcaption></figure></li>')
+                    elif es_l[x].strip() in PS_LINKS:
+                        lk = T('a', x, 'ps-lk', extra=f' href="{PS_LINKS[es_l[x].strip()]}"', strip=2)
+                        lis += f'<li><span class="ps-li">{ico(icon)}</span><span>{lk} <span class="ps-arr" aria-hidden="true">→</span></span></li>'
+                    else:
+                        lis += f'<li><span class="ps-li">{ico(icon)}</span>{T("span", x, strip=2)}</li>'
+                out += f'<ul class="{cls}">{lis}</ul>'
                 continue
             if l == 'Un día antes de la experiencia:':
                 cards = ''
@@ -1659,6 +1758,18 @@ def psilo():
 .ps-dzgo{grid-column:2;justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;background:#FAF8F3;color:#393D35;font-weight:600;font-size:15px;margin-top:6px}
 .ps-fhero .dact .btn.ghost{background:transparent;color:#FAF8F3;box-shadow:inset 0 0 0 2px rgb(250 248 243 / .85);border-color:transparent}
 @media(max-width:520px){.ps-dz{grid-template-columns:minmax(0,1fr)}.ps-dzgo{grid-column:1}}
+.ps-list li.ps-grat{grid-column:1/-1;display:block;background:#393D35;color:#E6E2D9;border-radius:32px 32px 32px 10px;padding:clamp(20px,3vw,30px);box-shadow:var(--shadow-md)}
+.ps-sec .ps-list li.ps-grat{background:#393D35}
+.ps-gh{display:flex;gap:12px;align-items:center;font-weight:600;font-size:17.5px;color:#FAF8F3}
+.ps-grat .ps-li{background:rgb(250 248 243 / .14);color:#C9CDB0}
+.ps-quote{margin:16px 0 0;padding:0 0 0 20px;border-left:3px solid #C9CDB0}
+.ps-quote blockquote{margin:0}
+.ps-quote p{font:italic 400 clamp(17px,1.8vw,19px)/1.65 Georgia,"DejaVu Serif",serif!important;color:#E6E2D9!important;margin:0 0 12px!important;max-width:none!important}
+.ps-quote figcaption{font-weight:600;font-size:15.5px;color:#FAF8F3}
+.ps-lk{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.ps-lk:hover{color:var(--moss)}
+.ps-lk:focus-visible{outline:3px solid var(--moss);outline-offset:3px;border-radius:4px}
+.ps-arr{color:var(--moss);font-weight:600}
 .ps-note{display:flex;gap:14px;align-items:flex-start;background:var(--sage);border-left:5px solid var(--moss);border-radius:8px 24px 24px 8px;padding:18px 20px;margin:8px 0 14px;max-width:66ch}
 .ps-note p{margin:0!important;color:var(--ink)!important}
 .ps-nic{flex:none;width:26px;height:26px;color:var(--moss)}
