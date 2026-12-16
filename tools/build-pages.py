@@ -1356,7 +1356,7 @@ def dieta():
 .dz-emb{width:72px;height:72px;color:#C9CDB0;margin:0 auto 18px;display:block}
 .dlang{margin:14px 0 0}
 .dz-fhero{min-height:min(48vh,448px);background-image:url(assets/video/river.jpg)}
-@media(max-width:640px){.dz-fhero .in{padding-bottom:92px!important}}
+
 .dz-fhero .in{padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(30px,4vw,48px)}
 .dz-fhero h1{margin-bottom:12px}
 .dz-fhero .crumbs{margin-bottom:18px}
@@ -1687,7 +1687,7 @@ def psilo():
     css = """<style>
 .dz-fhero{min-height:min(48vh,448px);background-image:url(assets/video/avocado.jpg)}
 .dz-fhero .in{padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(30px,4vw,48px)}
-@media(max-width:640px){.dz-fhero .in{padding-bottom:92px!important}}.ps-fhero::before{background:linear-gradient(180deg,rgb(38 41 34 / .74) 0%,rgb(38 41 34 / .74) 40%,rgb(38 41 34 / .85) 70%,rgb(33 36 30 / .95) 100%),linear-gradient(90deg,rgb(38 41 34 / .4) 0%,rgb(38 41 34 / .1) 60%,transparent 100%)}
+.ps-fhero::before{background:linear-gradient(180deg,rgb(38 41 34 / .74) 0%,rgb(38 41 34 / .74) 40%,rgb(38 41 34 / .85) 70%,rgb(33 36 30 / .95) 100%),linear-gradient(90deg,rgb(38 41 34 / .4) 0%,rgb(38 41 34 / .1) 60%,transparent 100%)}
 .dz-fhero h1{margin-bottom:12px}
 .dz-fhero .crumbs{margin-bottom:18px}
 .dz-fhero .crumbs,.dz-fhero .crumbs a,.dz-fhero .crumbs span{color:#F1EEE7}

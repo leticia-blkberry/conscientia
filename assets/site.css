@@ -241,7 +241,10 @@ footer .flogo svg{filter:none}
 .fhero .strip{display:flex;flex-wrap:wrap;gap:10px 28px;margin:44px 0 0;padding:22px 0 0;list-style:none;border-top:1px solid rgb(250 248 243 / .28);font-size:15px;color:#E6E2D9}
 .fhero .strip li{display:inline-flex;align-items:center;gap:10px}
 .fhero .strip li::before{content:"";width:8px;height:8px;border-radius:50%;background:#A5AA8C;box-shadow:0 0 0 4px rgb(165 170 140 / .25)}
-.fhero .vidbtn{top:auto;bottom:clamp(16px,3vw,28px);right:max(5vw,16px);z-index:2;background:rgb(250 248 243 / .92);color:#393D35}
+.fhero .vidbtn{top:auto;bottom:clamp(16px,3vw,28px);left:max(5vw,16px);right:auto;z-index:2;background:transparent;color:#FAF8F3;border:1.5px solid rgb(250 248 243 / .85);box-shadow:none;transition:background .2s ease}
+.fhero .vidbtn:hover{background:rgb(250 248 243 / .14);box-shadow:none}
+.fhero .vidbtn svg{filter:drop-shadow(0 1px 2px rgb(0 0 0 / .45))}
+.fhero:has(.vidbtn) .in{padding-bottom:calc(clamp(16px,3vw,28px) + 68px)!important}
 .fhero .vidbtn:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px;box-shadow:0 0 0 6px #393D35}
 @media(max-width:900px){.fhero .emb{top:22%;width:70vw;opacity:.12}}
 @media(max-width:560px){.fhero{min-height:auto}.fhero .strip{flex-direction:column}}
@@ -281,7 +284,7 @@ footer .flogo svg{filter:none}
 @media print{.mo .rv{opacity:1;transform:none;filter:none}}
 .topbar .wrap{justify-content:space-between}
 .topbar .tsearch{margin-left:-4px}
-.fhero .vidbtn{width:48px;height:48px;min-height:48px;padding:0;justify-content:center;border-radius:50%}
+.fhero .vidbtn{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%}
 .fhero .vidbtn svg{width:18px;height:18px}
 .fhero .vidbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .t2{color:#565A47}
