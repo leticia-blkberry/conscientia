@@ -1664,10 +1664,13 @@ def psilo():
     es.update(resH='Recursos', psH='Preparación Física, Mental y Espiritual', psSub='Una guía sobre los Niños Santos para Almas viajeras',
               psLock='Esta guía es solo para las Almas viajeras de La Maloka. Entra con tu contraseña para leerla.', dBack='Volver a Recursos',
               psPdf='Descargar el PDF (en La Maloka)', psDz='Lee también: La Dieta del Perdón')
+    es.update(vidPause='Pausar video', vidPlay='Reproducir video')
     lock_svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
     body = f"""
 <header class="fhero dz-fhero ps-fhero" id="top" aria-labelledby="psHd">
+  <video id="sceneVid" muted loop playsinline preload="metadata" poster="assets/video/avocado.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/avocado.mp4" type="video/mp4"></video>
   <svg class="emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>
+  <button type="button" class="vidbtn" id="vidBtn" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span data-i18n="vidPause">Pause video</span></button>
   <div class="in">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><a href="recursos.html#handouts"><span data-i18n="resH">Resources</span></a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="psH">Physical, Mental and Spiritual Preparation</span></nav>
     <h1 id="psHd" data-i18n="psH">Physical, Mental and Spiritual Preparation</h1>
@@ -1682,8 +1685,9 @@ def psilo():
   <div id="portalBody"></div>
 </div>"""
     css = """<style>
-.dz-fhero{min-height:min(48vh,448px);background-image:url(assets/video/forest.jpg)}
+.dz-fhero{min-height:min(48vh,448px);background-image:url(assets/video/avocado.jpg)}
 .dz-fhero .in{padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(30px,4vw,48px)}
+@media(max-width:640px){.dz-fhero .in{padding-bottom:92px!important}}.ps-fhero::before{background:linear-gradient(180deg,rgb(38 41 34 / .74) 0%,rgb(38 41 34 / .74) 40%,rgb(38 41 34 / .85) 70%,rgb(33 36 30 / .95) 100%),linear-gradient(90deg,rgb(38 41 34 / .4) 0%,rgb(38 41 34 / .1) 60%,transparent 100%)}
 .dz-fhero h1{margin-bottom:12px}
 .dz-fhero .crumbs{margin-bottom:18px}
 .dz-fhero .crumbs,.dz-fhero .crumbs a,.dz-fhero .crumbs span{color:#F1EEE7}
@@ -1803,6 +1807,7 @@ def psilo():
 </style>"""
     search = 'Physical, mental and spiritual preparation: an information guide on Niños Santos (psilocybin mushrooms) for La Maloka’s Traveling Souls (password protected).'
     out_html = page('preparacion-psilocibina', ('Physical, Mental and Spiritual Preparation', 'Preparación Física, Mental y Espiritual'), 'A guide on Niños Santos for Traveling Souls.', body, es, search)
+    out_html = out_html.replace('</body>', HERO_VID_JS + '\n</body>', 1)
     out_html = out_html.replace('<script src="assets/nav.js"></script>', '<script src="assets/nav.js"></script>\n<script src="assets/portal.js"></script>', 1)
     return out_html.replace('</head>', PORTAL_CSS + '\n' + css + '\n</head>', 1)
 

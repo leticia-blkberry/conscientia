@@ -93,8 +93,9 @@
 @media(max-width:640px){.ptable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.ptable tr{display:grid;gap:6px;padding:14px 16px;border-bottom:1px solid var(--line)}.ptable td{padding:0;border:0}.ptable tr:last-child{border-bottom:0}}
 </style>
 <style>
-.dz-fhero{min-height:min(48vh,448px);background-image:url(assets/video/forest.jpg)}
+.dz-fhero{min-height:min(48vh,448px);background-image:url(assets/video/avocado.jpg)}
 .dz-fhero .in{padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(30px,4vw,48px)}
+@media(max-width:640px){.dz-fhero .in{padding-bottom:92px!important}}.ps-fhero::before{background:linear-gradient(180deg,rgb(38 41 34 / .74) 0%,rgb(38 41 34 / .74) 40%,rgb(38 41 34 / .85) 70%,rgb(33 36 30 / .95) 100%),linear-gradient(90deg,rgb(38 41 34 / .4) 0%,rgb(38 41 34 / .1) 60%,transparent 100%)}
 .dz-fhero h1{margin-bottom:12px}
 .dz-fhero .crumbs{margin-bottom:18px}
 .dz-fhero .crumbs,.dz-fhero .crumbs a,.dz-fhero .crumbs span{color:#F1EEE7}
@@ -235,7 +236,9 @@
 <main id="main" tabindex="-1">
 
 <header class="fhero dz-fhero ps-fhero" id="top" aria-labelledby="psHd">
+  <video id="sceneVid" muted loop playsinline preload="metadata" poster="assets/video/avocado.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/avocado.mp4" type="video/mp4"></video>
   <svg class="emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>
+  <button type="button" class="vidbtn" id="vidBtn" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span data-i18n="vidPause">Pause video</span></button>
   <div class="in">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="./"><span data-i18n="home">Home</span></a><span aria-hidden="true">›</span><a href="recursos#handouts"><span data-i18n="resH">Resources</span></a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="psH">Physical, Mental and Spiritual Preparation</span></nav>
     <h1 id="psHd" data-i18n="psH">Physical, Mental and Spiritual Preparation</h1>
@@ -315,6 +318,8 @@
   dBack: "Volver a Recursos",
   psPdf: "Descargar el PDF (en La Maloka)",
   psDz: "Lee también: La Dieta del Perdón",
+  vidPause: "Pausar video",
+  vidPlay: "Reproducir video",
   relH: "Sigue explorando",
   relLock: "En La Maloka",
   rel0t: "La Dieta del Perdón",
@@ -330,5 +335,36 @@
 <script src="assets/search.js"></script>
 <script src="assets/motion.js"></script>
 <script src="assets/titles.js"></script>
+<script>(function() {
+  var v = document.getElementById('sceneVid'), vb = document.getElementById('vidBtn');
+  if (!v || !vb) return;
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
+  function label() {
+    var sp = vb.querySelector('span'), on = !v.paused;
+    sp.dataset.i18n = on ? 'vidPause' : 'vidPlay';
+    sp.dataset.en = on ? 'Pause video' : 'Play video';
+    vb.classList.toggle('paused', !on);
+    if (window.csI18n) csI18n.extend({});
+    vb.title = sp.textContent;
+  }
+  function ready() {
+    if (!vb.hidden) return;
+    vb.hidden = false;
+    if (!still.matches) v.play().catch(function() {}).finally(label); else label();
+  }
+  v.addEventListener('loadeddata', ready);
+  if (v.readyState >= 2) ready();
+  function gone() {
+    v.remove();
+    vb.remove();
+  }
+  v.querySelector('source').addEventListener('error', gone);
+  if (v.networkState === 3) gone();
+  v.addEventListener('play', label);
+  v.addEventListener('pause', label);
+  vb.addEventListener('click', function() {
+    v.paused ? v.play().catch(function() {}) : v.pause();
+  });
+})();</script>
 </body>
 </html>
