@@ -20,6 +20,7 @@
     fA11y: 'Accesibilidad',
     navPortal: 'La Maloka',
     navMeaning: 'El significado de Conscientia',
+    eggOpen: 'Un juego escondido: teje la red',
     fTag: 'Una exploración de la conciencia, la sabiduría ancestral y la naturaleza interconectada de la existencia.',
     aboutWho: 'Quiénes somos',
     topShort: 'Círculos cada luna',

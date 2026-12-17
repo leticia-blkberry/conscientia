@@ -338,6 +338,7 @@ def page(slug, title, desc, body, es, search):
 <script src="assets/nav.js"></script>
 <script src="assets/search.js"></script>
 <script src="assets/motion.js"></script>
+<script src="assets/egg.js"></script>
 <script src="assets/titles.js"></script>
 </body>
 </html>
