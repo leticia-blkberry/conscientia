@@ -402,3 +402,11 @@ button.ety-r:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px}
 .egg-seedbtn:focus-visible{outline:3px solid currentColor;outline-offset:1px}
 @keyframes egg-pulse{50%{box-shadow:0 0 0 6px rgb(201 205 176 / .1),0 0 18px rgb(227 230 207 / .9)}}
 @media(prefers-reduced-motion:reduce){.egg-seedbtn span{animation:none}}
+.egg{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);margin:auto;padding:clamp(14px,3.6vw,28px)}
+.egg-board{width:min(100%,max(200px,calc(100vh - 330px)));width:min(100%,max(200px,calc(100dvh - 330px)));margin-inline:auto}
+.egg-status{min-height:2.6em;margin:10px 0 4px}
+@media(max-height:820px){.egg h2{font-size:22px}.egg-hint{font-size:14.5px;line-height:1.45;margin:6px 0 10px}.egg-status{font-size:14.5px}.egg-chips li{font-size:13px;padding:3px 10px}.egg-end{margin-top:10px}.egg-doneP{margin:4px 0 10px;font-size:17px}}
+.woven .egg-hint{display:none}
+@media(orientation:landscape) and (max-height:520px){.egg{width:min(96vw,780px)}.egg[open]{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-content:start}.egg>*{grid-column:2}.egg .egg-board{grid-column:1;grid-row:1/span 6;width:calc(100vh - 76px);width:calc(100dvh - 76px);margin:0}.egg-top{align-items:flex-start}}
+.egg-board{container-type:inline-size}
+@container (max-width:250px){.egg-w{font-size:10.5px;top:40px}}
