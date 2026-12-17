@@ -388,3 +388,10 @@ h1 .t2,h2 .t2{color:#6A6E5A}
 @media(prefers-reduced-motion:reduce){.egg-bloom circle{animation:none;opacity:.9}.egg-open svg,.egg-dot{transition:none}}
 .woven .egg-status{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;min-height:0}
 .woven .egg-chips{margin-top:16px}
+.ety-eq button.ety-r{background:#C9CDB0;color:#2C2F29;border-radius:22px;padding:12px 20px;box-shadow:none;display:inline-flex;flex-direction:column;align-items:flex-start;font:inherit;border:0;cursor:pointer;text-align:left;transition:box-shadow .3s ease,scale .3s ease}
+button.ety-r:hover{box-shadow:0 0 0 4px rgb(201 205 176 / .3),0 0 24px rgb(227 230 207 / .45)}
+button.ety-r:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px}
+.pillar button.ic{width:76px;height:76px;background:var(--sage);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:var(--shadow-sm);margin-bottom:16px;display:grid;place-items:center;border:0;padding:0;cursor:pointer;transition:rotate .9s cubic-bezier(.2,.7,.2,1)}
+.pillar button.ic:hover{rotate:-12deg}
+.pillar button.ic:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){button.ety-r,.pillar button.ic{transition:none}}

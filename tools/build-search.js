@@ -67,6 +67,8 @@ function extract() {
     await browser.close();
     server.kill();
   }
+  out.en.push({ p: 'index.html', t: 'Conscientia', h: 'Weave the Network: a hidden game', a: 'teje-la-red', x: 'A hidden game about reciprocity (ayni): join seeds of light into one network. Play, game, secret, easter egg, weave, seeds.' });
+  out.es.push({ p: 'index.html', t: 'Conscientia', h: 'Teje la Red: un juego escondido', a: 'teje-la-red', x: 'Un juego escondido sobre la reciprocidad (ayni): une semillas de luz en una sola red. Jugar, juego, secreto, sorpresa, tejer, semillas.' });
   fs.writeFileSync('assets/search.json', JSON.stringify(out));
   console.log('assets/search.json:', out.en.length, 'EN sections,', out.es.length, 'ES sections');
 })();

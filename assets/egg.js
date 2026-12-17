@@ -99,6 +99,9 @@
     status = dlg.querySelector('.egg-status');
     chips = dlg.querySelector('.egg-chips');
     again = dlg.querySelector('.egg-again');
+    dlg.addEventListener('close', function() {
+      if (HASH.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    });
     dlg.querySelector('.egg-x').addEventListener('click', function() {
       dlg.close();
     });
@@ -258,6 +261,16 @@
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     seeds[0].focus();
   }
+  var HASH = /^#(teje-la-red|weave-the-network)$/;
+  function fromHash() {
+    if (!HASH.test(location.hash)) return;
+    document.querySelectorAll('dialog[open]').forEach(function(d) {
+      if (d !== dlg) d.close();
+    });
+    if (!(dlg && dlg.open)) open();
+  }
+  window.addEventListener('hashchange', fromHash);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fromHash); else setTimeout(fromHash, 0);
   document.addEventListener('click', function(e) {
     if (e.target.closest && e.target.closest('.egg-open')) open();
   });

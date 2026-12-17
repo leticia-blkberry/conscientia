@@ -53,6 +53,7 @@ footer{padding:18px max(5vw,16px);font-size:14px;background:#393D35;color:#D9D5C
     <div class="btns">
       <a class="btn" id="home2" href="/"><span id="t3">Back to the home page</span></a>
       <a class="btn ghost" id="lib" href="/#library"><span id="t4">Explore the knowledge library</span></a>
+      <a class="btn ghost" id="egg" href="/#teje-la-red"><span id="t6">While you are here, weave the network</span></a>
     </div>
     <div class="lang" role="group" aria-label="Language / Idioma" id="lang"><button type="button" data-l="es" lang="es" aria-pressed="false">ES</button><button type="button" data-l="en" lang="en" aria-pressed="true">EN</button></div>
   </div>
@@ -64,6 +65,7 @@ footer{padding:18px max(5vw,16px);font-size:14px;background:#393D35;color:#D9D5C
   $('home1').href = base;
   $('home2').href = base;
   $('lib').href = base + '#library';
+  $('egg').href = base + '#teje-la-red';
   const T = {
     en: {
       t1: 'This page wandered off',
@@ -71,6 +73,7 @@ footer{padding:18px max(5vw,16px);font-size:14px;background:#393D35;color:#D9D5C
       t3: 'Back to the home page',
       t4: 'Explore the knowledge library',
       t5: 'Conscientia · An international network of ancestral knowledge',
+      t6: 'While you are here, weave the network',
       title: 'Page not found · Conscientia',
       sky: 'A constellation with one star missing; the lost star glows below, with a dotted trail leading back'
     },
@@ -80,6 +83,7 @@ footer{padding:18px max(5vw,16px);font-size:14px;background:#393D35;color:#D9D5C
       t3: 'Volver al inicio',
       t4: 'Explorar la biblioteca de conocimiento',
       t5: 'Conscientia · Una red internacional de conocimiento ancestral',
+      t6: 'Mientras tanto, teje la red',
       title: 'Página no encontrada · Conscientia',
       sky: 'Una constelación a la que le falta una estrella; la estrella perdida brilla abajo, con un rastro punteado de regreso'
     }
@@ -95,7 +99,7 @@ footer{padding:18px max(5vw,16px);font-size:14px;background:#393D35;color:#D9D5C
     const t = T[lang];
     document.documentElement.lang = lang;
     document.title = t.title;
-    for (const k of [ 't1', 't2', 't3', 't4', 't5' ]) $(k).textContent = t[k];
+    for (const k of [ 't1', 't2', 't3', 't4', 't5', 't6' ]) $(k).textContent = t[k];
     $('skyBox').setAttribute('aria-label', t.sky);
     for (const b of $('lang').children) b.setAttribute('aria-pressed', String(b.dataset.l === lang));
   };
