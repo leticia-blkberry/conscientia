@@ -4,6 +4,7 @@
       title: 'Weave the Network',
       hint: 'Tap a seed, then another, to join them with a thread of light. Join every seed into one network.',
       close: 'Close',
+      sound: 'Sound',
       again: 'Weave again',
       board: 'Seeds of the network',
       seed: function(w, on, sel) {
@@ -27,6 +28,7 @@
       title: 'Teje la Red',
       hint: 'Toca una semilla y luego otra para unirlas con un hilo de luz. Une todas las semillas en una sola red.',
       close: 'Cerrar',
+      sound: 'Sonido',
       again: 'Tejer de nuevo',
       board: 'Semillas de la red',
       seed: function(w, on, sel) {
@@ -56,6 +58,103 @@
   var NS = 'http://www.w3.org/2000/svg';
   var dlg, board, lines, bloom, status, chips, seeds, edges, parent, sel, pos, done, again;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NOTES = [ 293.66, 369.99, 440, 493.88, 587.33, 659.25, 739.99 ];
+  var ac = null, master = null, wet = null, hum = null, soundOn = false;
+  try {
+    soundOn = localStorage.getItem('cs-egg-sound') === '1';
+  } catch (e) {}
+  function ctx() {
+    var A = window.AudioContext || window.webkitAudioContext;
+    if (!A) return null;
+    if (!ac) {
+      ac = new A;
+      master = ac.createGain();
+      master.gain.value = .6;
+      master.connect(ac.destination);
+      var d = ac.createDelay(1), fb = ac.createGain(), lp = ac.createBiquadFilter();
+      d.delayTime.value = .32;
+      fb.gain.value = .32;
+      lp.type = 'lowpass';
+      lp.frequency.value = 2200;
+      wet = ac.createGain();
+      wet.gain.value = .35;
+      wet.connect(d);
+      d.connect(lp);
+      lp.connect(fb);
+      fb.connect(d);
+      lp.connect(master);
+    }
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  }
+  function chime(f, at, len, vol) {
+    if (!soundOn || !ctx()) return;
+    var t = ac.currentTime + .02 + at;
+    [ [ 1, 'sine', 1 ], [ 2.01, 'sine', .18 ], [ 3, 'triangle', .05 ] ].forEach(function(h) {
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = h[1];
+      o.frequency.value = f * h[0];
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(vol * h[2] * .5, t + .012);
+      g.gain.exponentialRampToValueAtTime(1e-4, t + len / h[0]);
+      o.connect(g);
+      g.connect(master);
+      g.connect(wet);
+      o.start(t);
+      o.stop(t + len + .1);
+    });
+  }
+  function drone() {
+    if (!soundOn || hum || !ctx()) return;
+    var g = ac.createGain(), t = ac.currentTime;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(.05, t + 3);
+    g.connect(master);
+    var oscs = [ 73.42, 110, 146.83 ].map(function(f, k) {
+      var o = ac.createOscillator(), lfo = ac.createOscillator(), lg = ac.createGain(), og = ac.createGain();
+      o.type = 'sine';
+      o.frequency.value = f;
+      og.gain.value = k === 2 ? .35 : .7;
+      lfo.frequency.value = .07 + k * .05;
+      lg.gain.value = .25;
+      lfo.connect(lg);
+      lg.connect(og.gain);
+      o.connect(og);
+      og.connect(g);
+      o.start();
+      lfo.start();
+      return [ o, lfo ];
+    });
+    hum = {
+      g: g,
+      oscs: oscs
+    };
+  }
+  function hush() {
+    if (!hum || !ac) return;
+    var h = hum, t = ac.currentTime;
+    hum = null;
+    h.g.gain.cancelScheduledValues(t);
+    h.g.gain.setValueAtTime(h.g.gain.value, t);
+    h.g.gain.linearRampToValueAtTime(0, t + .6);
+    setTimeout(function() {
+      h.oscs.forEach(function(p) {
+        p[0].stop();
+        p[1].stop();
+      });
+    }, 800);
+  }
+  function setSound(on) {
+    soundOn = on;
+    try {
+      localStorage.setItem('cs-egg-sound', on ? '1' : '0');
+    } catch (e) {}
+    dlg.querySelector('.egg-snd').setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) {
+      drone();
+      chime(587.33, 0, 1.8, .4);
+    } else hush();
+  }
   function L() {
     return (document.documentElement.lang || 'en').slice(0, 2) === 'es' ? T.es : T.en;
   }
@@ -91,7 +190,7 @@
     dlg = document.createElement('dialog');
     dlg.className = 'egg';
     dlg.setAttribute('aria-labelledby', 'eggH');
-    dlg.innerHTML = '<div class="egg-top"><h2 id="eggH"></h2><button type="button" class="egg-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr"></span></button></div>' + '<p class="egg-hint"></p>' + '<div class="egg-board" role="group"><svg class="egg-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g class="egg-bloom"></g><g class="egg-lines"></g></svg></div>' + '<p class="egg-status" role="status" aria-live="polite"></p>' + '<ul class="egg-chips" aria-hidden="true"></ul>' + '<div class="egg-end" hidden><p class="egg-done"></p><p class="egg-doneP"></p><button type="button" class="btn egg-again"></button></div>';
+    dlg.innerHTML = '<div class="egg-top"><h2 id="eggH"></h2><div class="egg-tools"><button type="button" class="egg-snd" aria-pressed="false"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr"></span></button><button type="button" class="egg-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr"></span></button></div></div>' + '<p class="egg-hint"></p>' + '<div class="egg-board" role="group"><svg class="egg-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g class="egg-bloom"></g><g class="egg-lines"></g></svg></div>' + '<p class="egg-status" role="status" aria-live="polite"></p>' + '<ul class="egg-chips" aria-hidden="true"></ul>' + '<div class="egg-end" hidden><p class="egg-done"></p><p class="egg-doneP"></p><button type="button" class="btn egg-again"></button></div>';
     document.body.appendChild(dlg);
     board = dlg.querySelector('.egg-board');
     lines = dlg.querySelector('.egg-lines');
@@ -100,12 +199,16 @@
     chips = dlg.querySelector('.egg-chips');
     again = dlg.querySelector('.egg-again');
     dlg.addEventListener('close', function() {
+      hush();
       if (HASH.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     });
     dlg.querySelector('.egg-x').addEventListener('click', function() {
       dlg.close();
     });
     again.addEventListener('click', reset);
+    dlg.querySelector('.egg-snd').addEventListener('click', function() {
+      setSound(!soundOn);
+    });
     dlg.addEventListener('click', function(e) {
       if (e.target === dlg) dlg.close();
     });
@@ -119,6 +222,8 @@
     var t = L();
     dlg.querySelector('#eggH').textContent = t.title;
     dlg.querySelector('.egg-x .sr').textContent = t.close;
+    dlg.querySelector('.egg-snd .sr').textContent = t.sound;
+    dlg.querySelector('.egg-snd').setAttribute('aria-pressed', soundOn ? 'true' : 'false');
     dlg.querySelector('.egg-hint').textContent = t.hint;
     dlg.querySelector('.egg-done').textContent = t.done;
     dlg.querySelector('.egg-doneP').textContent = t.doneP;
@@ -190,6 +295,7 @@
     if (sel === null) {
       sel = i;
       seeds[i].setAttribute('aria-pressed', 'true');
+      chime(NOTES[i], 0, 1.6, .5);
       text();
       say(t.pick(t.words[i]));
       return;
@@ -198,6 +304,7 @@
     seeds[a].setAttribute('aria-pressed', 'false');
     sel = null;
     if (a === i) {
+      chime(220, 0, .9, .25);
       text();
       say(t.start);
       return;
@@ -206,11 +313,14 @@
       return e[0] === a && e[1] === i || e[0] === i && e[1] === a;
     });
     if (has) {
+      chime(220, 0, .9, .25);
       text();
       say(t.same);
       return;
     }
     edges.push([ a, i ]);
+    chime(NOTES[a], 0, 2.2, .45);
+    chime(NOTES[i], .14, 2.6, .55);
     parent[find(a)] = find(i);
     place();
     text();
@@ -220,6 +330,11 @@
   }
   function finish() {
     done = true;
+    NOTES.slice().sort(function(x, y) {
+      return x - y;
+    }).forEach(function(f, k) {
+      chime(f, .12 + k * .19, 2.6, .45);
+    });
     var from = pos.map(function(p) {
       return p.slice();
     });
@@ -250,6 +365,9 @@
     o.setAttribute('r', 48);
     bloom.appendChild(o);
     dlg.classList.add('woven');
+    [ 293.66, 440, 587.33, 739.99, 1174.66 ].forEach(function(f, k) {
+      chime(f, k * .03, 5, k === 4 ? .18 : .4);
+    });
     var t = L();
     dlg.querySelector('.egg-end').hidden = false;
     say(t.done + ' ' + t.doneP);
@@ -259,6 +377,7 @@
     if (!dlg) build();
     reset();
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    if (soundOn) drone();
     seeds[0].focus();
   }
   var HASH = /^#(teje-la-red|weave-the-network)$/;

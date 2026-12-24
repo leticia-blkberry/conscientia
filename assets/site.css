@@ -410,3 +410,10 @@ button.ety-r:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px}
 @media(orientation:landscape) and (max-height:520px){.egg{width:min(96vw,780px)}.egg[open]{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-content:start}.egg>*{grid-column:2}.egg .egg-board{grid-column:1;grid-row:1/span 6;width:calc(100vh - 76px);width:calc(100dvh - 76px);margin:0}.egg-top{align-items:flex-start}}
 .egg-board{container-type:inline-size}
 @container (max-width:250px){.egg-w{font-size:10.5px;top:40px}}
+.egg-tools{display:flex;gap:10px;flex:none}
+.egg-snd{display:grid;place-items:center;width:44px;height:44px;flex:none;border:1.5px solid rgb(250 248 243 / .55);border-radius:50%;background:none;color:#FAF8F3;cursor:pointer}
+.egg-snd svg{width:21px;height:21px}
+.egg-snd .i-on,.egg-snd[aria-pressed=true] .i-off{display:none}
+.egg-snd[aria-pressed=true] .i-on{display:block}
+.egg-snd[aria-pressed=true]{background:rgb(250 248 243 / .16);border-color:#FAF8F3}
+.egg-snd:focus-visible{outline:3px solid #FAF8F3;outline-offset:3px}
