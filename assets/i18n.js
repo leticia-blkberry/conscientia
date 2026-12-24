@@ -19,6 +19,7 @@
     skip: 'Saltar al contenido',
     fA11y: 'Accesibilidad',
     navPortal: 'La Maloka',
+    navGames: 'Centro de Juegos',
     navMeaning: 'El significado de Conscientia',
     eggOpen: 'Un juego escondido: teje la red',
     fTag: 'Una exploración de la conciencia, la sabiduría ancestral y la naturaleza interconectada de la existencia.',

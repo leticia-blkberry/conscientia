@@ -9,7 +9,7 @@ const fs = require('fs');
 
 // pages to index; the portal's private content is encrypted and is never indexed
 const PAGES = ['index.html', 'medicinas-ancestrales.html', 'ninos-santos.html', 'ayahuasca.html',
-  'rape.html', 'kambo.html', 'recursos.html', 'dieta-del-perdon.html', 'portal.html', 'accesibilidad.html', 'practicas.html', 'preparacion-psilocibina.html'];
+  'rape.html', 'kambo.html', 'recursos.html', 'dieta-del-perdon.html', 'portal.html', 'accesibilidad.html', 'practicas.html', 'preparacion-psilocibina.html', 'juegos.html'];
 const PORT = 8000 + Math.floor(Math.random() * 900);
 
 function extract() {
@@ -69,6 +69,8 @@ function extract() {
   }
   out.en.push({ p: 'index.html', t: 'Conscientia', h: 'Weave the Network: a hidden game', a: 'teje-la-red', x: 'A hidden game about reciprocity (ayni): join seeds of light into one network. Play, game, secret, easter egg, weave, seeds.' });
   out.es.push({ p: 'index.html', t: 'Conscientia', h: 'Teje la Red: un juego escondido', a: 'teje-la-red', x: 'Un juego escondido sobre la reciprocidad (ayni): une semillas de luz en una sola red. Jugar, juego, secreto, sorpresa, tejer, semillas.' });
+  out.en.push({ p: 'index.html', t: 'Conscientia', h: 'Breathe with the Moon: a breathing game', a: 'respira-con-la-luna', x: 'A guided breathing exercise: breathe in as the moon grows and out as it rests, eight breaths from new moon to full moon. Calm, box and relaxing rhythms. Breath, breathwork, meditation, calm, relax.' });
+  out.es.push({ p: 'index.html', t: 'Conscientia', h: 'Respira con la Luna: un juego de respiración', a: 'respira-con-la-luna', x: 'Un ejercicio guiado de respiración: inhala mientras la luna crece y exhala mientras descansa, ocho respiraciones de luna nueva a luna llena. Ritmos calma, cuadrada y relajante. Respirar, respiración, meditación, calma, relajación.' });
   fs.writeFileSync('assets/search.json', JSON.stringify(out));
   console.log('assets/search.json:', out.en.length, 'EN sections,', out.es.length, 'ES sections');
 })();

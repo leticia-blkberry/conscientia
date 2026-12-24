@@ -262,6 +262,7 @@ REL_IC = {
  'vine': f'<path d="M24 44c0-10 8-12 8-22S24 6 24 4M24 44c0-10-8-12-8-22" {RIS}/><path d="M32 22c5 0 8-3 9-8-5 0-8 3-9 8zM16 22c-5 0-8-3-9-8 5 0 8 3 9 8z" {RIS}/>',
  'maloka': f'<path d="M6 40h36M10 40V24L24 8l14 16v16" {RIS}/><path d="M20 40v-9h8v9" {RIS}/>',
  'moon': f'<path d="M34 30A13 13 0 1 1 22 10a10 10 0 0 0 12 20z" {RIS}/>',
+ 'games': f'<circle cx="24" cy="24" r="7" {RIS}/><circle cx="24" cy="13" r="7" {RIS}/><circle cx="24" cy="35" r="7" {RIS}/><circle cx="14.5" cy="18.5" r="7" {RIS}/><circle cx="33.5" cy="18.5" r="7" {RIS}/><circle cx="14.5" cy="29.5" r="7" {RIS}/><circle cx="33.5" cy="29.5" r="7" {RIS}/>',
 }
 REL_INFO = {
  'medicinas-ancestrales': ('med', 'Ancestral medicines', 'Medicinas Ancestrales', 'Niños Santos, Ayahuasca, Rapé and Kambo', 'Niños Santos, Ayahuasca, Rapé y Kambo', False),
@@ -272,6 +273,7 @@ REL_INFO = {
  'ninos-santos': ('mush', 'Niños Santos', 'Niños Santos', 'The sacred mushrooms of Mesoamerica', 'Los hongos sagrados de Mesoamérica', False),
  'ayahuasca': ('vine', 'Ayahuasca', 'Ayahuasca', 'The sacred brew of the Amazon', 'La bebida sagrada de la Amazonía', False),
  'portal': ('maloka', 'La Maloka', 'La Maloka', 'The space for Traveling Souls', 'El espacio de las Almas viajeras', True),
+ 'juegos': ('games', 'Game Center', 'Centro de Juegos', 'Gentle games on reciprocity and breath', 'Juegos suaves sobre la reciprocidad y la respiración', False),
  'index.html#circles': ('moon', 'Events', 'Eventos', 'Circles and gatherings of the network', 'Círculos y encuentros de la red', False),
 }
 RELATED = {
@@ -280,8 +282,9 @@ RELATED = {
  'ayahuasca': ['dieta-del-perdon', 'practicas', 'recursos'],
  'rape': ['medicinas-ancestrales', 'practicas', 'recursos'],
  'kambo': ['medicinas-ancestrales', 'dieta-del-perdon', 'recursos'],
- 'practicas': ['medicinas-ancestrales', 'recursos', 'index.html#circles'],
- 'resources': ['practicas', 'medicinas-ancestrales', 'portal'],
+ 'practicas': ['medicinas-ancestrales', 'juegos', 'recursos'],
+ 'juegos': ['practicas', 'recursos', 'index.html#circles'],
+ 'resources': ['practicas', 'juegos', 'portal'],
  'dieta-del-perdon': ['preparacion-psilocibina', 'practicas', 'recursos'],
  'preparacion-psilocibina': ['dieta-del-perdon', 'ninos-santos', 'practicas'],
  'portal': ['dieta-del-perdon', 'preparacion-psilocibina', 'recursos'],
@@ -339,6 +342,7 @@ def page(slug, title, desc, body, es, search):
 <script src="assets/search.js"></script>
 <script src="assets/motion.js"></script>
 <script src="assets/egg.js"></script>
+<script src="assets/breath.js"></script>
 <script src="assets/titles.js"></script>
 </body>
 </html>
@@ -1019,6 +1023,130 @@ nav.pr-jump{position:static;z-index:auto;background:none;backdrop-filter:none;-w
     return out.replace('</head>', css + '\n</head>', 1)
 
 open('practicas.html', 'w', encoding='utf-8').write(practicas())
+
+
+def juegos():
+    es = {'gTitle': 'Centro de Juegos', 'gSub': 'Juegos suaves para sentir lo que compartimos',
+          'gIntro': 'Sin puntos, sin prisa y sin perder. Cada juego es una pequeña práctica de conciencia.',
+          'gPlay': 'Jugar', 'gTime': 'Duración', 'gHow': 'Cómo se juega',
+          'w1t': 'Teje la Red', 'w1d': 'Une siete semillas de luz con hilos hasta formar una sola red, y mira cómo florece.',
+          'w1a': 'Toca dos semillas', 'w1b': 'Únelas con un hilo', 'w1c': 'Teje la red completa', 'w1m': '2 a 4 minutos', 'w1k': 'Reciprocidad · Ayni',
+          'w2t': 'Respira con la Luna', 'w2d': 'Inhala mientras la luna crece y exhala mientras descansa. Ocho respiraciones la llevan de nueva a llena.',
+          'w2a': 'Elige un ritmo', 'w2b': 'Sigue a la luna', 'w2c': 'Llega a la luna llena', 'w2m': '1 a 3 minutos', 'w2k': 'Respiración consciente',
+          'gSound': 'Ambos juegos tienen sonido opcional, apagado al inicio.',
+          'gSecretH': 'Caminos escondidos', 'gSecretP': 'Teje la Red también se esconde en el sitio. Busca la semilla que brilla en el pie de página, el icono de Conexión o escribe «ayni» en cualquier página.',
+          'gBreathL': 'Ver prácticas de respiración'}
+    stepi = lambda n: f'<span class="gm-n" aria-hidden="true">{n}</span>'
+    clock = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+    play = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>'
+    weave = ('<svg class="gm-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g class="gm-lines">'
+             '<path d="M50 50L50 24M50 50L72.5 37M50 50L72.5 63M50 50L50 76M50 50L27.5 63M50 50L27.5 37M50 24L72.5 37L72.5 63L50 76L27.5 63L27.5 37Z"/></g>'
+             '<g class="gm-bloom"><circle cx="50" cy="50" r="26"/><circle cx="50" cy="24" r="26"/><circle cx="72.5" cy="37" r="26"/><circle cx="72.5" cy="63" r="26"/><circle cx="50" cy="76" r="26"/><circle cx="27.5" cy="63" r="26"/><circle cx="27.5" cy="37" r="26"/></g>'
+             '<g class="gm-dots"><circle cx="50" cy="50" r="4.5"/><circle cx="50" cy="24" r="3.6"/><circle cx="72.5" cy="37" r="3.6"/><circle cx="72.5" cy="63" r="3.6"/><circle cx="50" cy="76" r="3.6"/><circle cx="27.5" cy="63" r="3.6"/><circle cx="27.5" cy="37" r="3.6"/></g></svg>')
+    import math
+    ms = ''
+    for k in range(8):
+        a = k / 8 * 2 * math.pi - math.pi / 2
+        x, y, p = 50 + 40 * math.cos(a), 50 + 40 * math.sin(a), (k + 1) / 8
+        r = 4.6
+        if p >= 1:
+            d = f'M0,{-r}A{r},{r} 0 1 1 0,{r}A{r},{r} 0 1 1 0,{-r}Z'
+        else:
+            rx = abs(1 - 2 * p) * r
+            d = f'M0,{-r}A{r},{r} 0 0 1 0,{r}A{rx:.2f},{r} 0 0 {0 if p < .5 else 1} 0,{-r}Z'
+        ms += f'<g transform="translate({x:.2f} {y:.2f})"><circle r="{r}" class="gm-md"/><path d="{d}" class="gm-ml"/></g>'
+    moon = f'<svg class="gm-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="gm-glow" cx="50" cy="50" r="22"/><circle class="gm-full" cx="50" cy="50" r="15"/>{ms}</svg>'
+    def card(k, art, opener, mod):
+        steps = ''.join(f'<li>{stepi(i + 1)}<span data-i18n="{k}{c}">{{{k}{c}}}</span></li>' for i, c in enumerate('abc'))
+        return (f'<article class="gm-card {mod}" aria-labelledby="{k}t"><div class="gm-vis">{art}</div><div class="gm-body">'
+                f'<p class="gm-tag" data-i18n="{k}k">{{{k}k}}</p><h2 id="{k}t" data-i18n="{k}t">{{{k}t}}</h2><p data-i18n="{k}d">{{{k}d}}</p>'
+                f'<h3 class="sr" data-i18n="gHow">How to play</h3><ol class="gm-steps">{steps}</ol>'
+                f'<div class="gm-foot"><span class="gm-time">{clock}<span class="sr" data-i18n="gTime">Duration</span><span data-i18n="{k}m">{{{k}m}}</span></span>'
+                f'<button type="button" class="btn gm-play {opener}" aria-describedby="{k}t">{play}<span data-i18n="gPlay">Play</span></button></div></div></article>')
+    en = {'w1t': 'Weave the Network', 'w1d': 'Join seven seeds of light with threads until they form one network, and watch it bloom.',
+          'w1a': 'Tap two seeds', 'w1b': 'Join them with a thread', 'w1c': 'Weave the whole network', 'w1m': '2 to 4 minutes', 'w1k': 'Reciprocity · Ayni',
+          'w2t': 'Breathe with the Moon', 'w2d': 'Breathe in as the moon grows and out as it rests. Eight breaths carry it from new to full.',
+          'w2a': 'Choose a rhythm', 'w2b': 'Follow the moon', 'w2c': 'Reach the full moon', 'w2m': '1 to 3 minutes', 'w2k': 'Conscious breathing'}
+    cards = (card('w1', weave, 'egg-open', 'gm-weave') + card('w2', moon, 'breath-open', 'gm-moon'))
+    for k, v in en.items():
+        cards = cards.replace('{' + k + '}', E(v))
+    body = f"""
+<header class="band hero mhero" id="top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="gTitle">Game Center</span></nav>
+    <div class="top">
+      <h1 data-i18n="gTitle">Game Center</h1>
+      <div>
+        <p class="sub" data-i18n="gSub">Gentle games to feel what we share</p>
+        <p data-i18n="gIntro">No points, no rush and no losing. Each game is a small practice of awareness.</p>
+      </div>
+    </div>
+  </div>
+</header>
+<section class="band gm-sec" aria-labelledby="gTitleH">
+  <div class="wrap">
+    <h2 class="sr" id="gTitleH" data-i18n="gTitle">Game Center</h2>
+    <div class="gm-grid">{cards}</div>
+    <p class="gm-snd"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="gSound">Both games have optional sound, off at the start.</span></p>
+  </div>
+</section>
+<section class="band gm-more">
+  <div class="wrap gm-pair">
+    <div class="gm-secret"><span class="gm-seed" aria-hidden="true"></span><div><h2 data-i18n="gSecretH">Hidden Paths</h2><p data-i18n="gSecretP">Weave the Network also hides around the site. Look for the glowing seed in the footer, the Connection icon, or type “ayni” on any page.</p></div></div>
+    <a class="pr-trad gm-link" href="practicas.html#conciencia"><span class="pr-big"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 20c6 0 8-6 16-6s10 6 16 6M8 28c6 0 8 6 16 6s10-6 16-6" {RIS}/></svg></span><span class="pr-tt"><span class="pr-th" data-i18n="gBreathL">See breathing practices</span></span><span class="pr-go" aria-hidden="true">→</span></a>
+  </div>
+</section>"""
+    css = """<style>
+.gm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(18px,3vw,28px)}
+.gm-card{display:flex;flex-direction:column;background:var(--card);border-radius:36px 36px 36px 12px;overflow:hidden;box-shadow:var(--shadow-md)}
+.gm-vis{display:grid;place-items:center;aspect-ratio:16/10;background:radial-gradient(circle at 50% 50%,#4F5347 0%,#2F322B 78%)}
+.gm-moon .gm-vis{background:radial-gradient(circle at 50% 45%,#3F4D5A 0%,#232A31 80%)}
+.gm-art{width:min(62%,230px);height:auto;overflow:visible}
+.gm-lines path{fill:none;stroke:#E3E6CF;stroke-width:1.2;stroke-linejoin:round;opacity:.8}
+.gm-bloom circle{fill:none;stroke:#C9CDB0;stroke-width:.6;opacity:.45}
+.gm-dots circle{fill:#FAF8F3;filter:drop-shadow(0 0 3px rgb(250 248 243/.8))}
+.gm-glow{fill:rgb(244 238 214/.12)}
+.gm-full{fill:#F4EED6;filter:drop-shadow(0 0 8px rgb(244 238 214/.7))}
+.gm-md{fill:#1B2026;stroke:rgb(244 238 214/.5);stroke-width:.5}
+.gm-ml{fill:#F4EED6}
+.mo .gm-dots circle{animation:gm-pulse 3.6s ease-in-out infinite}
+.mo .gm-dots circle:nth-child(2n){animation-delay:1.2s}
+.mo .gm-full,.mo .gm-glow{transform-origin:50px 50px;animation:gm-breathe 9s ease-in-out infinite}
+@keyframes gm-pulse{50%{opacity:.55}}
+@keyframes gm-breathe{0%,100%{transform:scale(.86)}45%,55%{transform:scale(1.14)}}
+.gm-body{display:flex;flex-direction:column;flex:1;padding:clamp(22px,3vw,30px)}
+.gm-tag{display:inline-block;align-self:flex-start;margin:0 0 10px;padding:5px 14px;border-radius:999px;background:var(--sage);color:var(--ink);font-size:14px;font-weight:600}
+.gm-body h2{margin:0 0 8px;font-size:clamp(26px,3vw,32px)}
+.gm-body>p{margin:0;color:var(--soft);font-size:16.5px}
+.gm-steps{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:10px}
+.gm-steps li{display:flex;align-items:center;gap:12px;font-weight:500}
+.gm-n{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:#393D35;color:#FAF8F3;font:600 15px/1 Outfit,sans-serif}
+.gm-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.gm-time{display:inline-flex;align-items:center;gap:6px;color:var(--soft);font-size:15px}
+.gm-time svg{width:20px;height:20px}
+.gm-play{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding-inline:26px;font:inherit;font-weight:600;cursor:pointer}
+.gm-play svg{width:18px;height:18px}
+.gm-snd{display:flex;align-items:center;gap:10px;margin:24px 0 0;color:var(--soft);font-size:15.5px}
+.gm-snd svg{width:22px;height:22px;flex:none}
+.gm-more{background:var(--sage)}
+.gm-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(18px,3vw,28px);align-items:stretch}
+.gm-secret{display:flex;gap:18px;align-items:flex-start;background:var(--card);border-radius:36px 36px 36px 12px;padding:clamp(20px,3vw,30px);box-shadow:var(--shadow-md)}
+.gm-secret h2{margin:0 0 6px;font-size:clamp(22px,2.4vw,26px)}
+.gm-secret p{margin:0;color:var(--soft);font-size:16px}
+.gm-seed{width:18px;height:18px;flex:none;margin-top:8px;border-radius:50%;background:#777B68;box-shadow:0 0 0 6px rgb(119 123 104/.22),0 0 18px rgb(119 123 104/.5)}
+.gm-link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:#393D35;color:#FAF8F3;border-radius:36px 36px 36px 12px;padding:clamp(20px,3vw,30px);text-decoration:none;box-shadow:var(--shadow-md)}
+.gm-link .pr-big{display:grid;place-items:center;width:64px;aspect-ratio:1;border-radius:55% 45% 52% 48%/46% 54% 46% 54%;background:#4F5347;color:#FAF8F3}
+.gm-link .pr-big svg{width:55%;height:55%}
+.gm-link .pr-th{font:600 clamp(20px,2.2vw,24px)/1.25 Outfit,sans-serif;color:#FAF8F3}
+.gm-link .pr-go{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#FAF8F3;color:#393D35;font-size:20px}
+.gm-link:hover .pr-go{background:#E6E2D9}
+.gm-link:focus-visible{outline:3px solid #393D35;outline-offset:4px}
+</style>"""
+    search = 'Game Center: gentle games about reciprocity and breath. Weave the Network and Breathe with the Moon, a breathing exercise. Juegos, centro de juegos, respiración, luna, meditación, calma, ayni.'
+    out = page('juegos', ('Game Center', 'Centro de Juegos'), 'Gentle Conscientia games: Weave the Network, about reciprocity, and Breathe with the Moon, a guided breathing exercise.', body, es, search)
+    return out.replace('</head>', css + '\n</head>', 1)
+
+open('juegos.html', 'w', encoding='utf-8').write(juegos())
 
 # ---------- La Dieta del Perdón: protected reading page, text kept exactly as written (portal-content/dieta/, encrypted by tools/portal.py) ----------
 def slugify(s):
