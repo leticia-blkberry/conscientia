@@ -258,6 +258,7 @@ REL_IC = {
  'res': f'<path d="M8 10c6-2 11-1 16 3 5-4 10-5 16-3v28c-6-2-11-1-16 3-5-4-10-5-16-3z" {RIS}/><path d="M24 13v28" {RIS}/>',
  'dz': f'<path d="M10 8h22l6 6v26H10z" {RIS}/><path d="M16 20h16M16 27h16M16 34h9" {RIS}/>',
  'ps': f'<path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z" {RIS}/><path d="M17 24l5 5 9-10" {RIS}/>',
+ 'bath': f'<path d="M24 6c6 8 11 14 11 21a11 11 0 0 1-22 0c0-7 5-13 11-21z" {RIS}/><path d="M18.5 28a5.5 5.5 0 0 0 5.5 5.5" {RIS}/>',
  'mush': f'<path d="M6 24a18 14 0 0 1 36 0z" {RIS}/><path d="M19 24v12a5 5 0 0 0 10 0V24" {RIS}/>',
  'vine': f'<path d="M24 44c0-10 8-12 8-22S24 6 24 4M24 44c0-10-8-12-8-22" {RIS}/><path d="M32 22c5 0 8-3 9-8-5 0-8 3-9 8zM16 22c-5 0-8-3-9-8 5 0 8 3 9 8z" {RIS}/>',
  'maloka': f'<path d="M6 40h36M10 40V24L24 8l14 16v16" {RIS}/><path d="M20 40v-9h8v9" {RIS}/>',
@@ -269,6 +270,7 @@ REL_INFO = {
  'practicas': ('prac', 'Practices', 'Prácticas', 'Reiki, sound healing, meditation and breathwork', 'Reiki, sanación con sonido, meditación y respiración', False),
  'recursos': ('res', 'Resources', 'Recursos', 'Books, medicine music, podcasts and handouts', 'Libros, música medicina, podcasts y material descargable', False),
  'dieta-del-perdon': ('dz', 'La Dieta del Perdón', 'La Dieta del Perdón', 'Seven days of written affirmations before your ceremony', 'Siete días de afirmaciones escritas antes de tu ceremonia', True),
+ 'bano-de-limpieza': ('bath', 'Ancestral Cleansing Bath', 'Baño de Limpieza Ancestral', 'A ritual bath in three waters', 'Un baño ritual en tres aguas', True),
  'preparacion-psilocibina': ('ps', 'Physical, Mental and Spiritual Preparation', 'Preparación Física, Mental y Espiritual', 'A guide on Niños Santos', 'Una guía sobre los Niños Santos', True),
  'ninos-santos': ('mush', 'Niños Santos', 'Niños Santos', 'The sacred mushrooms of Mesoamerica', 'Los hongos sagrados de Mesoamérica', False),
  'ayahuasca': ('vine', 'Ayahuasca', 'Ayahuasca', 'The sacred brew of the Amazon', 'La bebida sagrada de la Amazonía', False),
@@ -285,9 +287,10 @@ RELATED = {
  'practicas': ['medicinas-ancestrales', 'juegos', 'recursos'],
  'juegos': ['practicas', 'recursos', 'index.html#circles'],
  'resources': ['practicas', 'juegos', 'portal'],
- 'dieta-del-perdon': ['preparacion-psilocibina', 'practicas', 'recursos'],
+ 'dieta-del-perdon': ['preparacion-psilocibina', 'bano-de-limpieza', 'recursos'],
  'preparacion-psilocibina': ['dieta-del-perdon', 'ninos-santos', 'practicas'],
- 'portal': ['dieta-del-perdon', 'preparacion-psilocibina', 'recursos'],
+ 'portal': ['dieta-del-perdon', 'preparacion-psilocibina', 'bano-de-limpieza'],
+ 'bano-de-limpieza': ['dieta-del-perdon', 'preparacion-psilocibina', 'practicas'],
 }
 
 
@@ -615,6 +618,10 @@ RES_CATS = [
    'An information guide on Niños Santos (psilocybin mushrooms): food, rest, emotional and spiritual preparation, safety and integration.',
    'Guía informativa sobre los Niños Santos (hongos con psilocibina): alimentación, descanso, preparación emocional y espiritual, seguridad e integración.',
    ['Niños Santos', 'Safety'], ['Niños Santos', 'Seguridad']),
+  ('Ancestral cleansing bath', 'Baño de limpieza ancestral', 'Conscientia · from an ASEDUPAZ video', None,
+   'A ritual bath in three waters, cleansing, bitter and sweet, with its ingredients, steps and safety notes.',
+   'Un baño ritual en tres aguas, limpieza, amargo y dulce, con sus ingredientes, pasos y notas de seguridad.',
+   ['Cleansing', 'Plants'], ['Limpieza', 'Plantas']),
   ('Caring for ancestral knowledge', 'Cuidar el conocimiento ancestral', 'Conscientia', None,
    'Our six agreements on one page: consent, attribution, reciprocity, meaningful connections, elders lead, care for each other.',
    'Nuestros seis acuerdos en una página: consentimiento, atribución, reciprocidad, conexiones significativas, guían los mayores, cuidarnos mutuamente.',
@@ -700,7 +707,7 @@ nav.jump{position:static;z-index:auto;background:none;backdrop-filter:none;-webk
 section.rsec{scroll-margin-top:90px}
 </style>'''
 
-READ_ONLINE = {'La Dieta del Perdón': 'dieta-del-perdon.html', 'Physical, mental and spiritual preparation': 'preparacion-psilocibina.html'}
+READ_ONLINE = {'La Dieta del Perdón': 'dieta-del-perdon.html', 'Ancestral cleansing bath': 'bano-de-limpieza.html', 'Physical, mental and spiritual preparation': 'preparacion-psilocibina.html'}
 MED_OF = {'The Cosmic Serpent': 'ayahuasca', 'María Sabina: Her Life and Chants': 'ninos-santos', 'Physical, mental and spiritual preparation': 'ninos-santos'}
 LISTEN = {'La Buena Plática': 'https://open.spotify.com/show/048nMXlfLoBewmcckhDoFn'}
 
@@ -727,6 +734,9 @@ def resources():
             meta = E(by) + (f' · {year}' if year else '')
             if by.endswith(' · in Spanish'):
                 es[kk + 'b'] = by.replace(' · in Spanish', ' · en español')
+                meta = f'<span data-i18n="{kk}b">{E(by)}</span>'
+            if by == 'Conscientia · from an ASEDUPAZ video':
+                es[kk + 'b'] = 'Conscientia · de un video de ASEDUPAZ'
                 meta = f'<span data-i18n="{kk}b">{E(by)}</span>'
             if by.startswith(('Singer', 'Cantante')):
                 es[kk + 'b'] = {'Singer, Mexico': 'Cantante, México', 'Singer, Peru': 'Cantante, Perú'}[by]
@@ -1410,7 +1420,8 @@ def dieta():
   <div class="wrap dz-pbarw"><h2 id="portalTitle" tabindex="-1" class="sr">La Dieta del Perdón</h2><div class="pbar"><p class="who" data-i18n="signedIn">You are signed in as a student.</p><button type="button" class="btn ghost small" id="signOut" data-i18n="signOut">Sign out</button></div></div>
   <div id="portalBody"></div>
 </div>"""
-    css = """<style>
+    global DZ_CSS
+    css = DZ_CSS = """<style>
 .dieta p{font-size:18px;line-height:1.7;margin:0 0 12px}
 .dieta h2{font-size:clamp(28px,3.6vw,44px);margin:0 0 14px}
 .dz-sub{font-size:20px!important;color:var(--soft);max-width:60ch;margin-bottom:34px!important}
@@ -1947,3 +1958,207 @@ if os.path.exists(PS_SRC + 'psilocibina.txt'):
     open('preparacion-psilocibina.html', 'w', encoding='utf-8').write(psilo())
 else:
     print('psilocibina skipped: portal-content/psilocibina/ is not here')
+
+# ---------- Baño de limpieza ancestral: protected reading page (portal-content/bano/, encrypted by tools/portal.py) ----------
+BN_SRC = 'portal-content/bano/'
+BS = 'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"'
+BNI = {
+ 'soda': f'<path d="M19 6h10M21 6v13L11 37a3.5 3.5 0 0 0 3 5h20a3.5 3.5 0 0 0 3-5L27 19V6" {BS}/><path d="M15 31h18" {BS}/>',
+ 'sun': f'<circle cx="24" cy="24" r="8" {BS}/><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.6 10.6l3.5 3.5M33.9 33.9l3.5 3.5M10.6 37.4l3.5-3.5M33.9 14.1l3.5-3.5" {BS}/>',
+ 'skin': f'<path d="M24 42c-7 0-12-5-12-11 0-8 8-11 7-19 6 3 9 8 8 13 2-1 3-3 3-5 4 3 6 7 6 11 0 6-5 11-12 11z" {BS}/>',
+ 'preg': f'<circle cx="22" cy="9.5" r="4" {BS}/><path d="M20 15c-3 2-4 6-4 10l2 3v14M24 15c2 2 2 5 2 7 5 1 8 4 8 8 0 3-3 5-6 5h-4v7" {BS}/>',
+ 'clean': f'<circle cx="17" cy="28" r="9" {BS}/><circle cx="32" cy="17" r="6" {BS}/><circle cx="34" cy="34" r="4" {BS}/><path d="M13 25a4 4 0 0 1 4-3" {BS}/>',
+ 'bitter': f'<path d="M10 38C10 20 22 9 40 8c0 18-11 30-29 30z" {BS}/><path d="M10 38l17-17M19 29h-6M24 24v-6" {BS}/>',
+ 'sweet': f'<circle cx="24" cy="21" r="4.5" {BS}/><path d="M24 16.5c-2-6 4-9 4-9s5 4 0 9M28.5 21c6-2 9 4 9 4s-4 5-9 0M24 25.5c2 6-4 9-4 9M19.5 21c-6 2-9-4-9-4s4-5 9 0M24 30v12M24 38c-4 0-7-2-8-5" {BS}/>',
+ 'ready': f'<path d="M18 22h12v20H18z" {BS}/><path d="M24 22v-4M24 7c3 3 4 5 4 7a4 4 0 0 1-8 0c0-2 1-4 4-7z" {BS}/>',
+ 'open': f'<path d="M18 22h12v20H18z" {BS}/><path d="M24 22v-4M24 7c3 3 4 5 4 7a4 4 0 0 1-8 0c0-2 1-4 4-7z" {BS}/>',
+ 'close': f'<path d="M17 8l-9 6 4 7 4-2v21h16V19l4 2 4-7-9-6c-1 3-4 5-7 5s-6-2-7-5z" {BS}/>',
+ 'down': f'<path d="M24 8v30M14 29l10 10 10-10" {BS}/>',
+ 'up': f'<path d="M24 40V10M14 19l10-10 10 10" {BS}/>',
+ 'drop': f'<path d="M24 6c6 8 11 14 11 21a11 11 0 0 1-22 0c0-7 5-13 11-21z" {BS}/><path d="M18.5 28a5.5 5.5 0 0 0 5.5 5.5" {BS}/>',
+ 'alert': f'<path d="M24 6L4 40h40z" {BS}/><path d="M24 19v10M24 34v.5" {BS}/>',
+ 'yt': '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+}
+
+
+def bano():
+    D = json.load(open(BN_SRC + 'bano.json', encoding='utf-8'))
+    bes = {}
+    def K(pair):
+        k = f'bn{len(bes)}'
+        bes[k] = pair[1]
+        return k
+    def T(tag, pair, cls='', extra=''):
+        c = f' class="{cls}"' if cls else ''
+        return f'<{tag}{c}{extra} data-i18n="{K(pair)}">{E(pair[0])}</{tag}>'
+    ico = lambda k, cls='': f'<svg class="{cls}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">{BNI[k]}</svg>'
+    def TH(tag, pair, cls=''):
+        c = f' class="{cls}"' if cls else ''
+        for b_en, b_es in D['bold']:
+            if b_en in pair[0] and b_es in pair[1]:
+                e0, e1 = pair[0].split(b_en, 1)
+                s0, s1 = pair[1].split(b_es, 1)
+                return f'<{tag}{c}>{T("span", (e0, s0))}{T("strong", (b_en, b_es))}{T("span", (e1, s1))}</{tag}>'
+        return T(tag, pair, cls)
+
+    out = ''
+    flow = ''
+    for n, (ic, name, how, arrow) in enumerate(D['flow']):
+        flow += (f'<li class="bn-w bn-w{n + 1}"><span class="bn-wn" aria-hidden="true">{n + 1}</span><span class="bn-wic">{ico(ic)}</span>'
+                 f'{T("h3", name, "bn-wh")}<p class="bn-wp"><span class="bn-arr">{ico(arrow)}</span>{T("span", how)}</p></li>')
+    out += (f'<section class="band bn-intro" aria-labelledby="bnFlowH"><div class="wrap">'
+            f'{T("h2", D["flowH"], extra=" id=\"bnFlowH\"")}<ol class="bn-flow">{flow}</ol>'
+            f'<div class="bn-src">{T("p", D["source"])}'
+            f'<a class="bn-yt" href="{D["video"]}" target="_blank" rel="noopener">{ico("drop", "bn-yti")}{T("span", D["sourceLink"])}<svg class="bn-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{BNI["yt"]}</svg><span class="sr" data-i18n="ytNew">(YouTube, opens in a new tab)</span></a></div></div></section>')
+
+    cards = ''
+    for ic, name, body, strong in D['safe']:
+        st = f'<p class="bn-never">{ico("alert", "bn-nic")}{T("strong", strong)}</p>' if strong else ''
+        cards += f'<li class="bn-safe"><span class="bn-sic">{ico(ic)}</span>{T("h3", name)}{T("p", body)}{st}</li>'
+    out += f'<section class="band bn-safety" id="bn-seguridad" aria-labelledby="bnSafeH"><div class="wrap">{T("h2", D["safeH"], extra=" id=\"bnSafeH\"")}<ul class="bn-safes">{cards}</ul></div></section>'
+
+    groups = ''
+    for g, (ic, name, items) in enumerate(D['ing']):
+        lis = ''.join(f'<li><label class="bn-chk"><input type="checkbox"><span class="bn-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{T("span", it)}</label></li>' for it in items)
+        groups += f'<div class="bn-g bn-g-{ic}" role="group" aria-labelledby="bnG{g}"><div class="bn-gh"><span class="bn-gic">{ico(ic)}</span>{T("h3", name, extra=f" id=\"bnG{g}\"")}</div><ul class="bn-list">{lis}</ul></div>'
+    out += (f'<section class="band bn-ing" id="bn-ingredientes" aria-labelledby="bnIngH"><div class="wrap">{T("h2", D["ingH"], extra=" id=\"bnIngH\"")}'
+            f'<p class="dz-sub">{T("span", D["ingP"])} {T("span", D["ingTip"], "bn-tip")}</p><div class="bn-groups">{groups}</div></div></section>')
+
+    tabs, panels = '', ''
+    for i, (ic, name, nums) in enumerate(D['phases']):
+        pid = f'bn-fase-{i + 1}'
+        tabs += (f'<button type="button" role="tab" class="dz-node" id="tab-{pid}" aria-controls="{pid}" aria-selected="false" tabindex="-1">'
+                 f'<span class="dz-nic" aria-hidden="true">{ico(ic)}</span><span class="dz-nn">{i + 1}</span>{T("span", name, "dz-nl")}</button>')
+        steps = ''.join(f'<li><span class="bn-sn" aria-hidden="true">{n}</span>{TH("p", D["steps"][n - 1])}</li>' for n in nums)
+        panels += (f'<div class="dz-day" id="{pid}"><span class="dz-dot" aria-hidden="true">{ico(ic)}</span><div class="dz-card bn-card">'
+                   f'<h3><span class="bn-ph">{ico(ic)}</span>{T("span", name, "dtitle")}</h3><ol class="bn-steps" start="{nums[0]}">{steps}</ol></div></div>')
+    ph = len(D['phases'])
+    out += (f'<section class="band dz-days bn-days" id="bn-pasos" aria-labelledby="bnStepsH"><div class="wrap">{T("h2", D["stepsH"], extra=" id=\"bnStepsH\"")}'
+            f'<div class="dz-tl" hidden><div class="dz-rail bn-rail" role="tablist" aria-labelledby="bnStepsH"><span class="dz-track" aria-hidden="true"><span class="dz-fill"></span></span>{tabs}</div></div>'
+            f'<div class="dz-timeline">{panels}</div>'
+            f'<div class="dz-pn" hidden><button type="button" class="btn ghost dz-prev"><span aria-hidden="true">←</span> <span data-i18n="bnPrev">Previous</span></button>'
+            f'<p class="dz-count" aria-live="polite"><b class="dz-cn">1</b> / {ph}</p>'
+            f'<button type="button" class="btn dz-next"><span data-i18n="bnNext">Next</span> <span aria-hidden="true">→</span></button></div></div></section>')
+
+    out += (f'<section class="dz-end bn-end" aria-labelledby="bnEndH"><div class="wrap"><svg class="dz-emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>'
+            f'{T("h2", D["freqK"], extra=" id=\"bnEndH\"")}{T("p", D["freq"], "closing")}'
+            f'<p class="dz-backw"><a class="btn dz-back" href="recursos.html#handouts"><span aria-hidden="true">←</span> <span data-i18n="dBack">Back to Resources</span></a></p></div></section>')
+
+    jump = ''.join(f'<a href="#{h}" data-i18n="{K(p)}">{E(p[0])}</a>' for h, p in (('bn-seguridad', D['safeH']), ('bn-ingredientes', D['ingH']), ('bn-pasos', D['stepsH'])))
+    secret = (f'<div class="dz-jumpbar"><div class="wrap"><nav class="jump dz-jump" aria-label="On this page" data-i18n-aria="dJump">{jump}</nav></div></div>'
+              f'<div class="dieta bn">{out}</div>')
+    secret = re.sub(r'href="([a-z0-9-]+)\.html', r'href="\1', secret)
+    bes.update(dBack='Volver a Recursos', dJump='En esta página', bnPrev='Anterior', bnNext='Siguiente', ytNew='(YouTube, se abre en una pestaña nueva)')
+    os.makedirs('portal-content/pages', exist_ok=True)
+    open('portal-content/pages/bano.html', 'w', encoding='utf-8').write(secret)
+    json.dump(bes, open('portal-content/pages/bano-es.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+    es = dict(LOCK_ES)
+    es.update(resH='Recursos', bnH=D['title'][1], bnSub='Un baño ritual en tres aguas, para Almas viajeras',
+              bnLock='Este material es solo para las Almas viajeras de La Maloka. Entra con tu contraseña para leerlo.',
+              bnPdf='Descargar el PDF (en La Maloka)', bnDz='Lee también: La Dieta del Perdón')
+    lock_svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+    book = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c3-1 5.5-.6 8 1.2 2.5-1.8 5-2.2 8-1.2V19c-3-1-5.5-.6-8 1.2-2.5-1.8-5-2.2-8-1.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.7V20" stroke="currentColor" stroke-width="2"/></svg>'
+    body = f"""
+<header class="fhero dz-fhero bn-fhero" id="top" aria-labelledby="bnHd">
+  <svg class="emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>
+  <div class="in">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><a href="recursos.html#handouts"><span data-i18n="resH">Resources</span></a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="bnH">{E(D["title"][0])}</span></nav>
+    <h1 id="bnHd" data-i18n="bnH">{E(D["title"][0])}</h1>
+    <p class="lede" data-i18n="bnSub">A ritual bath in three waters, for Traveling Souls</p>
+    <div class="dact"><a class="btn" href="portal.html#handouts">{lock_svg}<span data-i18n="bnPdf">Download the PDF (in La Maloka)</span></a><a class="btn ghost" href="dieta-del-perdon.html">{book}<span data-i18n="bnDz">Read also: La Dieta del Perdón</span></a></div>
+  </div>
+</header>
+<div class="dz-lockwrap"><p class="dz-locknote" data-i18n="bnLock">This material is only for La Maloka’s Traveling Souls. Sign in with your password to read it.</p></div>
+{lock_html()}
+<div id="portal" data-box="bano.json" hidden>
+  <div class="wrap dz-pbarw"><h2 id="portalTitle" tabindex="-1" class="sr" data-i18n="bnH">{E(D["title"][0])}</h2><div class="pbar"><p class="who" data-i18n="signedIn">You are signed in as a student.</p><button type="button" class="btn ghost small" id="signOut" data-i18n="signOut">Sign out</button></div></div>
+  <div id="portalBody"></div>
+</div>"""
+    css = """<style>
+.bn-fhero{background-image:url(assets/img/dieta-prep.jpg?v=2);background-position:center 28%}
+.bn-fhero::before{background:linear-gradient(180deg,rgb(38 41 34 / .7) 0%,rgb(38 41 34 / .72) 40%,rgb(38 41 34 / .85) 70%,rgb(33 36 30 / .95) 100%)}
+.bn-intro{background:var(--bg)}
+.bn-flow{list-style:none;margin:8px 0 clamp(30px,4vw,44px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:w}
+.bn-w{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 18px 22px;border-radius:32px 32px 32px 10px;box-shadow:var(--shadow-md)}
+.bn-w1{background:#E9EAE0;color:var(--ink)}
+.bn-w2{background:#5E6252;color:#FAF8F3}
+.bn-w3{background:#393D35;color:#FAF8F3}
+.bn-w:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:10px;height:10px;border-top:2.5px solid #777B68;border-right:2.5px solid #777B68;transform:translateY(-50%) rotate(45deg);z-index:1}
+.bn-wn{position:absolute;top:12px;left:16px;font:600 15px/1 Outfit,sans-serif;opacity:.85}
+.bn-wic{display:grid;place-items:center;width:64px;height:64px;border-radius:55% 45% 52% 48%/46% 54% 46% 54%;background:rgb(250 248 243 / .16);margin-bottom:10px}
+.bn-w1 .bn-wic{background:#FAF8F3;color:var(--moss)}
+.bn-wic svg{width:34px;height:34px}
+.bn .bn-wh{font-size:21px;margin:0 0 6px;color:inherit}
+.bn-w .t2{color:inherit;opacity:.85}
+.bn-w1 .t2{color:var(--moss);opacity:1}
+.bn .bn-wp{display:flex;align-items:center;gap:6px;margin:0;font-size:15.5px;font-weight:600;line-height:1.35}
+.bn-arr svg{display:block;width:22px;height:22px}
+.bn-introw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 48px;align-items:center}
+.bn-src{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;background:var(--card);border-radius:28px 28px 28px 10px;padding:20px 22px;box-shadow:var(--shadow-sm)}
+.bn .bn-src p{flex:1 1 320px;margin:0;color:var(--soft);font-size:16px}
+.bn-src .bn-yt{background:var(--sage);box-shadow:none}
+.bn-yt{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 14px;border-radius:999px;background:var(--card);color:var(--ink);font-weight:600;text-decoration:none;box-shadow:var(--shadow-sm)}
+.bn-yt:hover{background:#FFF}
+.bn-yt:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
+.bn-yti{width:24px;height:24px;color:var(--moss)}
+.bn-ext{width:16px;height:16px;color:var(--soft)}
+.bn-freq{grid-column:auto;margin:0}
+.bn .bn-fk{font:600 13px/1.3 "DM Sans",sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#C9CDB0!important;margin:0 0 4px!important}
+.bn-safety{background:#393D35;color:#E6E2D9}
+.bn-safety h2{color:#FAF8F3}
+.bn-safety .t2{color:#C9CDB0}
+.bn-safes{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.bn-safe{background:rgb(250 248 243 / .08);border:1px solid rgb(250 248 243 / .18);border-radius:28px 28px 28px 10px;padding:22px 20px 18px}
+.bn-sic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#FAF8F3;color:#393D35;margin-bottom:12px}
+.bn-sic svg{width:28px;height:28px}
+.bn-safe h3{font-size:20px;margin:0 0 6px;color:#FAF8F3}
+.bn-safe .t2{color:#C9CDB0}
+.bn .bn-safe p{font-size:16px;line-height:1.6;color:#E6E2D9;margin:0 0 8px}
+.bn .bn-safe .bn-never{display:flex;gap:10px;align-items:flex-start;background:#FAF8F3;color:#393D35;border-radius:16px;padding:12px 14px;margin:10px 0 0;font-size:15.5px}
+.bn-nic{flex:none;width:22px;height:22px;color:#393D35}
+.bn-ing{background:var(--sage)}
+.bn-tip{font-weight:600;color:var(--ink)}
+.bn-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.bn-g{background:var(--card);border-radius:30px 30px 30px 10px;padding:22px 18px 14px;box-shadow:var(--shadow-md)}
+.bn-gh{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.bn-gh h3{font-size:20px;margin:0}
+.bn-gic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:55% 45% 52% 48%/46% 54% 46% 54%;background:#393D35;color:#FAF8F3}
+.bn-gic svg{width:26px;height:26px}
+.bn-list{list-style:none;margin:0;padding:0}
+.bn-list li+li{border-top:1px solid var(--line)}
+.bn-chk{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 4px;cursor:pointer;font-size:16.5px;line-height:1.4}
+.bn-chk input{position:absolute;opacity:0;width:28px;height:28px;margin:0;left:4px}
+.bn-box{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;border:2px solid #6A6E5A;background:var(--card);color:transparent;transition:background .2s,color .2s}
+.bn-box svg{width:18px;height:18px}
+.bn-chk input:checked+.bn-box{background:#393D35;border-color:#393D35;color:#FAF8F3}
+.bn-chk input:checked~span:last-child{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--soft)}
+.bn-chk input:focus-visible+.bn-box{outline:3px solid #393D35;outline-offset:3px}
+.bn-days{background:var(--bg)}
+.bn-days h2{text-align:center;margin-bottom:28px!important}
+.bn-rail{grid-template-columns:repeat(5,minmax(0,1fr));max-width:760px}
+.bn-rail .dz-track{left:10%;right:10%}
+.bn-card h3{align-items:center}
+.bn-ph{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--sage);color:var(--moss)}
+.bn-ph svg{width:26px;height:26px}
+.bn-card .dtitle{font-size:22px}
+.bn-steps{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:12px}
+.bn-steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;background:#E9EAE0;border-radius:20px;padding:14px 16px}
+.bn-sn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#393D35;color:#FAF8F3;font:600 17px/1 Outfit,sans-serif}
+.bn .bn-steps p{margin:6px 0 0;font-size:17px;color:var(--ink)}
+.bn-steps strong{background:#C9CDB0;padding:0 6px;border-radius:6px}
+.bn-end{background:linear-gradient(180deg,rgb(57 61 53 / .82) 0%,rgb(57 61 53 / .86) 55%,#393D35 100%),url(assets/img/dieta-week.jpg) center 60%/cover no-repeat #393D35}
+@media(max-width:760px){.bn-flow{grid-template-columns:minmax(0,1fr);gap:22px}.bn-w{flex-direction:row;text-align:left;flex-wrap:wrap;column-gap:14px;padding:18px 18px 18px 18px}.bn-wn{position:static;order:-1;width:100%;display:none}.bn-wic{margin:0;width:56px;height:56px}.bn-w>.bn-wh{margin:0;flex:1}.bn-wp{width:100%;margin-top:8px!important}.bn-w:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-16px;transform:translateX(-50%) rotate(135deg)}.bn-introw{grid-template-columns:minmax(0,1fr)}}
+@media print{.bn-safety{background:none!important}.bn-safety *{color:#000!important}.bn-chk input{display:none}}
+</style>"""
+    search = 'Ancestral cleansing bath: a ritual bath in three waters (cleansing, bitter and sweet), with ingredients, steps and safety notes, for La Maloka’s Traveling Souls (password protected). Baño de limpieza ancestral, baño amargo, baño dulce, ruda, plantas.'
+    out_html = page('bano-de-limpieza', (D['title'][0], D['title'][1]), 'A ritual bath in three waters for Traveling Souls.', body, es, search)
+    out_html = out_html.replace('</body>', DZ_JS + '\n</body>', 1)
+    out_html = out_html.replace('<script src="assets/nav.js"></script>', '<script src="assets/nav.js"></script>\n<script src="assets/portal.js"></script>', 1)
+    return out_html.replace('</head>', PORTAL_CSS + '\n' + DZ_CSS + '\n' + css + '\n</head>', 1)
+
+
+if os.path.exists(BN_SRC + 'bano.json') and 'DZ_CSS' in globals():
+    open('bano-de-limpieza.html', 'w', encoding='utf-8').write(bano())
+else:
+    print('bano skipped: portal-content/bano/ is not here')
