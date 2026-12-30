@@ -1976,6 +1976,19 @@ BNI = {
  'down': f'<path d="M24 8v30M14 29l10 10 10-10" {BS}/>',
  'up': f'<path d="M24 40V10M14 19l10-10 10 10" {BS}/>',
  'drop': f'<path d="M24 6c6 8 11 14 11 21a11 11 0 0 1-22 0c0-7 5-13 11-21z" {BS}/><path d="M18.5 28a5.5 5.5 0 0 0 5.5 5.5" {BS}/>',
+ 'bucket': f'<path d="M10 16h28l-3.5 25a2 2 0 0 1-2 1.7h-17a2 2 0 0 1-2-1.7z" {BS}/><path d="M12 16c0-7 5.4-11 12-11s12 4 12 11M13 26c4 2 8 2 11 0s7-2 11 0" {BS}/>',
+ 'strip': f'<path d="M24 42V10" {BS}/><path d="M24 18c-6 0-9-4-9-9 6 0 9 4 9 9zM24 26c6 0 9-4 9-9-6 0-9 4-9 9z" {BS}/><path d="M31 33l7 7M38 33l-7 7" {BS}/>',
+ 'water': f'<path d="M6 20c3 0 4.5-3 9-3s6 3 9 3 4.5-3 9-3 6 3 9 3M6 30c3 0 4.5-3 9-3s6 3 9 3 4.5-3 9-3 6 3 9 3M6 40c3 0 4.5-3 9-3s6 3 9 3 4.5-3 9-3 6 3 9 3" {BS}/>',
+ 'moon': f'<path d="M34 31A13 13 0 1 1 21 11a10 10 0 0 0 13 20z" {BS}/>',
+ 'noperf': f'<path d="M18 17h12v4c4 2 6 6 6 10v8a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3v-8c0-4 2-8 6-10zM20 17v-5h8v5M31 10h5" {BS}/><path d="M7 7l34 34" {BS}/>',
+ 'organic': f'<path d="M24 42V24M24 30c-7 0-11-4-11-11 7 0 11 4 11 11zM24 26c0-6 4-10 10-10 0 6-4 10-10 10z" {BS}/>',
+ 'days': f'<rect x="7" y="10" width="34" height="31" rx="5" {BS}/><path d="M7 19h34M16 6v8M32 6v8" {BS}/>',
+ 'cup': f'<path d="M9 18h26v10a12 12 0 0 1-24 0zM35 21h2a5 5 0 0 1 0 10h-3M8 44h30" {BS}/><path d="M18 13c0-3 3-3 3-6M26 13c0-3 3-3 3-6" {BS}/>',
+ 'sugar': f'<path d="M10 18l14-8 14 8v14l-14 8-14-8z" {BS}/><path d="M7 7l34 34" {BS}/>',
+ 'sunmoon': f'<circle cx="16" cy="18" r="6" {BS}/><path d="M16 5v3M16 28v3M3 18h3M26 18h3" {BS}/><path d="M42 33a9 9 0 1 1-9-12 7 7 0 0 0 9 12z" {BS}/>',
+ 'basil': f'<path d="M24 44V20" {BS}/><path d="M24 26c-8 0-13-5-13-13 8 0 13 5 13 13zM24 22c0-8 5-14 13-14 0 8-5 14-13 14z" {BS}/>',
+ 'pill': f'<rect x="6" y="17" width="36" height="14" rx="7" transform="rotate(-35 24 24)" {BS}/><path d="M19 16l10 16" {BS}/>',
+ 'pray': f'<path d="M24 8c-3 4-5 9-5 15v9l-7 6 4 4 9-7M24 8c3 4 5 9 5 15v9l7 6-4 4-9-7" {BS}/>',
  'alert': f'<path d="M24 6L4 40h40z" {BS}/><path d="M24 19v10M24 34v.5" {BS}/>',
  'yt': '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
 }
@@ -2040,11 +2053,34 @@ def bano():
             f'<p class="dz-count" aria-live="polite"><b class="dz-cn">1</b> / {ph}</p>'
             f'<button type="button" class="btn dz-next"><span data-i18n="bnNext">Next</span> <span aria-hidden="true">→</span></button></div></div></section>')
 
+    X = D['extra']; A = X['plants']; S = X['susto']
+    chip = lambda pair, ic: f'<li><span class="bn-pchip">{ico(ic)}</span>{T("span", pair)}</li>'
+    prep = ''.join(f'<li><span class="bn-pic">{ico(ic)}</span>{T("p", pr)}</li>' for pr, ic in zip(A['prep'], ['bucket', 'strip', 'water']))
+    org = ''.join(f'<li>{ico("organic")}{T("span", o)}</li>' for o in A['org'])
+    plants_card = (f'<article class="bn-x bn-xa" aria-labelledby="bnXA">'
+        f'<div class="bn-xh"><span class="bn-xic">{ico("bitter")}</span><div>{T("p", A["k"], "bn-xk")}{T("h3", A["h"], extra=" id=\"bnXA\"")}</div></div>'
+        f'<div class="bn-xrow">{T("p", A["buyL"], "bn-xl")}<ul class="bn-plants">{"".join(chip(b_, "bitter") for b_ in A["buy"])}</ul>{T("p", A["buyP"], "bn-xnote")}</div>'
+        f'<div class="bn-xrow">{T("p", A["prepL"], "bn-xl")}<ol class="bn-prep">{prep}</ol></div>'
+        f'<div class="bn-xrow"><div class="bn-sched"><div class="bn-cnt"><span class="bn-cic">{ico("drop")}</span>{T("p", A["count"])}</div>'
+        f'<div class="bn-two">{T("p", A["schedL"], "bn-xl")}<ul><li class="bn-am"><span>{ico("sun")}</span>{T("span", A["am"])}</li><li class="bn-pm"><span>{ico("moon")}</span>{T("span", A["pm"])}</li></ul></div></div>'
+        f'<p class="bn-last">{ico("bucket", "bn-lic")}{T("span", A["last"])}</p></div>'
+        f'<div class="bn-xrow bn-rules"><p class="bn-noperf">{ico("noperf", "bn-npic")}{T("span", A["noP"])}</p><div>{T("p", A["orgL"], "bn-xl")}<ul class="bn-org">{org}</ul></div></div>'
+        f'<p class="bn-pregw">{ico("preg", "bn-pwic")}{T("strong", A["preg"])}</p></article>')
+    facts = ''.join(f'<li><span class="bn-fic">{ico(ic)}</span>{f"<b>{E(n)}</b>" if n else ""}{T("span", lab)}</li>' for ic, n, lab in S['facts'])
+    susto_card = (f'<article class="bn-x bn-xb" aria-labelledby="bnXB">'
+        f'<div class="bn-xh"><span class="bn-xic">{ico("basil")}</span><div>{T("h3", S["h"], extra=" id=\"bnXB\"")}</div></div>'
+        f'{T("p", S["lead"], "bn-xlead")}{T("p", S["tea"], "bn-tea")}<ul class="bn-facts">{facts}</ul>'
+        f'<ol class="bn-prep bn-prep2"><li><span class="bn-pic">{ico("cup")}</span>{T("p", S["boil"])}</li><li><span class="bn-pic">{ico("sunmoon")}</span>{T("p", S["drink"])}</li></ol>'
+        f'<figure class="bn-pray"><figcaption>{ico("pray", "bn-pric")}{T("span", S["prayL"])}</figcaption><blockquote>{T("p", S["pray"])}</blockquote></figure>'
+        f'<p class="bn-mag">{ico("pill", "bn-mic")}{T("span", S["mag"])}</p></article>')
+    out += (f'<section class="band bn-extra" id="bn-datos" aria-labelledby="bnXH"><div class="wrap">{T("h2", X["h"], extra=" id=\"bnXH\"")}'
+            f'<div class="bn-xgrid">{plants_card}{susto_card}</div></div></section>')
+
     out += (f'<section class="dz-end bn-end" aria-labelledby="bnEndH"><div class="wrap"><svg class="dz-emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>'
             f'{T("h2", D["freqK"], extra=" id=\"bnEndH\"")}{T("p", D["freq"], "closing")}'
             f'<p class="dz-backw"><a class="btn dz-back" href="recursos.html#handouts"><span aria-hidden="true">←</span> <span data-i18n="dBack">Back to Resources</span></a></p></div></section>')
 
-    jump = ''.join(f'<a href="#{h}" data-i18n="{K(p)}">{E(p[0])}</a>' for h, p in (('bn-seguridad', D['safeH']), ('bn-ingredientes', D['ingH']), ('bn-pasos', D['stepsH'])))
+    jump = ''.join(f'<a href="#{h}" data-i18n="{K(p)}">{E(p[0])}</a>' for h, p in (('bn-seguridad', D['safeH']), ('bn-ingredientes', D['ingH']), ('bn-pasos', D['stepsH']), ('bn-datos', D['extra']['h'])))
     secret = (f'<div class="dz-jumpbar"><div class="wrap"><nav class="jump dz-jump" aria-label="On this page" data-i18n-aria="dJump">{jump}</nav></div></div>'
               f'<div class="dieta bn">{out}</div>')
     secret = re.sub(r'href="([a-z0-9-]+)\.html', r'href="\1', secret)
@@ -2148,6 +2184,70 @@ def bano():
 .bn .bn-steps p{margin:6px 0 0;font-size:17px;color:var(--ink)}
 .bn-steps strong{background:#C9CDB0;padding:0 6px;border-radius:6px}
 .bn-end{background:linear-gradient(180deg,rgb(57 61 53 / .82) 0%,rgb(57 61 53 / .86) 55%,#393D35 100%),url(assets/img/dieta-week.jpg) center 60%/cover no-repeat #393D35}
+.bn-extra{background:var(--sage)}
+.bn-xgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.bn-x{border-radius:36px 36px 36px 12px;padding:clamp(22px,3vw,32px);box-shadow:var(--shadow-md)}
+.bn-xa{background:var(--card)}
+.bn-xb{background:#393D35;color:#E6E2D9}
+.bn-xh{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.bn-xic{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:55% 45% 52% 48%/46% 54% 46% 54%;background:#393D35;color:#FAF8F3}
+.bn-xb .bn-xic{background:#FAF8F3;color:#393D35}
+.bn-xic svg{width:32px;height:32px}
+.bn .bn-xk{font:600 13px/1.3 "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--moss);margin:0 0 4px}
+.bn-x h3{font-size:clamp(22px,2.4vw,27px);margin:0}
+.bn-xb h3{color:#FAF8F3}
+.bn-xb .t2{color:#C9CDB0}
+.bn-xrow{padding:16px 0;border-top:1px solid var(--line)}
+.bn .bn-xl{font-weight:700;color:var(--ink);margin:0 0 10px;font-size:16.5px}
+.bn-plants{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.bn-plants li{display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border-radius:999px;background:#E9EAE0;font-weight:600;font-size:16px}
+.bn-pchip{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#393D35;color:#FAF8F3}
+.bn-pchip svg{width:19px;height:19px}
+.bn .bn-xnote{margin:10px 0 0;font-size:16px;color:var(--soft);font-style:italic}
+.bn-prep{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:pr}
+.bn-prep li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.bn-pic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sage);color:var(--moss)}
+.bn-pic svg{width:24px;height:24px}
+.bn .bn-prep p{margin:0;font-size:16.5px;color:var(--ink)}
+.bn-sched{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
+.bn-cnt{display:flex;flex-direction:column;justify-content:center;gap:8px;background:#393D35;color:#FAF8F3;border-radius:24px;padding:16px 18px}
+.bn .bn-cnt p{margin:0;color:#FAF8F3;font:600 18px/1.35 Outfit,sans-serif}
+.bn-cic svg{width:30px;height:30px;color:#C9CDB0}
+.bn-two{background:#E9EAE0;border-radius:24px;padding:14px 16px}
+.bn-two ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bn-two li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px}
+.bn-two li>span:first-child{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;flex:none}
+.bn-am>span:first-child{background:#FAF8F3;color:#6A6E5A}
+.bn-pm>span:first-child{background:#393D35;color:#FAF8F3}
+.bn-two svg{width:22px;height:22px}
+.bn .bn-last{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:16px;color:var(--soft)}
+.bn-lic{flex:none;width:24px;height:24px;color:var(--moss)}
+.bn-rules{display:grid;gap:12px}
+.bn .bn-noperf{display:flex;align-items:center;gap:12px;margin:0;font-weight:600;font-size:16.5px;color:var(--ink)}
+.bn-npic{flex:none;width:40px;height:40px;padding:6px;border-radius:50%;background:#E9EAE0;color:#393D35}
+.bn-org{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.bn-org li{display:inline-flex;align-items:center;gap:6px;padding:6px 14px 6px 10px;border-radius:999px;border:1.5px solid #A5AA8C;font-size:15.5px;font-weight:500}
+.bn-org svg{width:18px;height:18px;color:var(--moss)}
+.bn .bn-pregw{display:flex;gap:12px;align-items:flex-start;margin:6px 0 0;background:#393D35;color:#FAF8F3;border-radius:20px;padding:14px 16px;font-size:16px}
+.bn-pwic{flex:none;width:28px;height:28px;color:#FAF8F3}
+.bn .bn-xlead{margin:0 0 6px;color:#FAF8F3;font:400 clamp(19px,2vw,21px)/1.5 Outfit,sans-serif}
+.bn .bn-tea{margin:0 0 16px;color:#E6E2D9;font-size:16.5px}
+.bn-facts{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bn-facts li{display:flex;flex-direction:column;gap:4px;background:rgb(250 248 243 / .08);border:1px solid rgb(250 248 243 / .18);border-radius:20px;padding:14px}
+.bn-fic svg{width:28px;height:28px;color:#C9CDB0}
+.bn-facts b{font:600 28px/1 Outfit,sans-serif;color:#FAF8F3}
+.bn-facts span[data-i18n]{font-size:15px;color:#E6E2D9;line-height:1.35}
+.bn-prep2 .bn-pic{background:rgb(250 248 243 / .12);color:#C9CDB0}
+.bn .bn-prep2 p{color:#FAF8F3}
+.bn-pray{margin:18px 0 0;padding:0 0 0 18px;border-left:3px solid #C9CDB0}
+.bn-pray figcaption{display:flex;align-items:center;gap:8px;font-weight:600;color:#FAF8F3;font-size:15.5px}
+.bn-pric{width:24px;height:24px;color:#C9CDB0}
+.bn-pray blockquote{margin:8px 0 0}
+.bn .bn-pray p{margin:0;font:italic 400 clamp(18px,1.9vw,20px)/1.6 Georgia,"DejaVu Serif",serif;color:#E6E2D9}
+.bn .bn-mag{display:flex;align-items:center;gap:12px;margin:18px 0 0;background:#FAF8F3;color:#393D35;border-radius:20px;padding:14px 16px;font-size:16px;font-weight:500}
+.bn-mic{flex:none;width:30px;height:30px;color:#393D35}
+@media(max-width:900px){.bn-xgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.bn-sched{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.bn-flow{grid-template-columns:minmax(0,1fr);gap:22px}.bn-w{flex-direction:row;text-align:left;flex-wrap:wrap;column-gap:14px;padding:18px 18px 18px 18px}.bn-wn{position:static;order:-1;width:100%;display:none}.bn-wic{margin:0;width:56px;height:56px}.bn-w>.bn-wh{margin:0;flex:1}.bn-wp{width:100%;margin-top:8px!important}.bn-w:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-16px;transform:translateX(-50%) rotate(135deg)}.bn-introw{grid-template-columns:minmax(0,1fr)}}
 @media print{.bn-safety{background:none!important}.bn-safety *{color:#000!important}.bn-chk input{display:none}}
 </style>"""
