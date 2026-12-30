@@ -258,6 +258,7 @@ REL_IC = {
  'res': f'<path d="M8 10c6-2 11-1 16 3 5-4 10-5 16-3v28c-6-2-11-1-16 3-5-4-10-5-16-3z" {RIS}/><path d="M24 13v28" {RIS}/>',
  'dz': f'<path d="M10 8h22l6 6v26H10z" {RIS}/><path d="M16 20h16M16 27h16M16 34h9" {RIS}/>',
  'ps': f'<path d="M24 5l15 6v11c0 10-6 17-15 21C15 39 9 32 9 22V11z" {RIS}/><path d="M17 24l5 5 9-10" {RIS}/>',
+ 'bitter2': f'<path d="M10 38C10 20 22 9 40 8c0 18-11 30-29 30z" {RIS}/><path d="M10 38l17-17M19 29h-6M24 24v-6" {RIS}/>',
  'bath': f'<path d="M24 6c6 8 11 14 11 21a11 11 0 0 1-22 0c0-7 5-13 11-21z" {RIS}/><path d="M18.5 28a5.5 5.5 0 0 0 5.5 5.5" {RIS}/>',
  'mush': f'<path d="M6 24a18 14 0 0 1 36 0z" {RIS}/><path d="M19 24v12a5 5 0 0 0 10 0V24" {RIS}/>',
  'vine': f'<path d="M24 44c0-10 8-12 8-22S24 6 24 4M24 44c0-10-8-12-8-22" {RIS}/><path d="M32 22c5 0 8-3 9-8-5 0-8 3-9 8zM16 22c-5 0-8-3-9-8 5 0 8 3 9 8z" {RIS}/>',
@@ -271,6 +272,7 @@ REL_INFO = {
  'recursos': ('res', 'Resources', 'Recursos', 'Books, medicine music, podcasts and handouts', 'Libros, música medicina, podcasts y material descargable', False),
  'dieta-del-perdon': ('dz', 'La Dieta del Perdón', 'La Dieta del Perdón', 'Seven days of written affirmations before your ceremony', 'Siete días de afirmaciones escritas antes de tu ceremonia', True),
  'bano-de-limpieza': ('bath', 'Ancestral Cleansing Bath', 'Baño de Limpieza Ancestral', 'A ritual bath in three waters', 'Un baño ritual en tres aguas', True),
+ 'banos-de-plantas': ('bitter2', 'Energy Cleansing Plant Baths', 'Baños de Plantas de Limpieza Energética', 'Plant baths and basil tea before the ceremony', 'Baños de plantas y té de albahaca antes de la ceremonia', True),
  'preparacion-psilocibina': ('ps', 'Physical, Mental and Spiritual Preparation', 'Preparación Física, Mental y Espiritual', 'A guide on Niños Santos', 'Una guía sobre los Niños Santos', True),
  'ninos-santos': ('mush', 'Niños Santos', 'Niños Santos', 'The sacred mushrooms of Mesoamerica', 'Los hongos sagrados de Mesoamérica', False),
  'ayahuasca': ('vine', 'Ayahuasca', 'Ayahuasca', 'The sacred brew of the Amazon', 'La bebida sagrada de la Amazonía', False),
@@ -290,7 +292,8 @@ RELATED = {
  'dieta-del-perdon': ['preparacion-psilocibina', 'bano-de-limpieza', 'recursos'],
  'preparacion-psilocibina': ['dieta-del-perdon', 'ninos-santos', 'practicas'],
  'portal': ['dieta-del-perdon', 'preparacion-psilocibina', 'bano-de-limpieza'],
- 'bano-de-limpieza': ['dieta-del-perdon', 'preparacion-psilocibina', 'practicas'],
+ 'bano-de-limpieza': ['banos-de-plantas', 'dieta-del-perdon', 'preparacion-psilocibina'],
+ 'banos-de-plantas': ['bano-de-limpieza', 'dieta-del-perdon', 'preparacion-psilocibina'],
 }
 
 
@@ -622,6 +625,10 @@ RES_CATS = [
    'A ritual bath in three waters, cleansing, bitter and sweet, with its ingredients, steps and safety notes.',
    'Un baño ritual en tres aguas, limpieza, amargo y dulce, con sus ingredientes, pasos y notas de seguridad.',
    ['Cleansing', 'Plants'], ['Limpieza', 'Plantas']),
+  ('Energy cleansing plant baths', 'Baños de plantas de limpieza energética', 'Conscientia · in Spanish', None,
+   'Rue, pirul and rosemary baths, morning and night, before the ceremony, plus basil tea to release trauma and susto.',
+   'Baños de ruda, pirul y romero, en la mañana y en la noche, antes de la ceremonia, y té de albahaca para liberar traumas y susto.',
+   ['Ceremony', 'Plants'], ['Ceremonia', 'Plantas']),
   ('Caring for ancestral knowledge', 'Cuidar el conocimiento ancestral', 'Conscientia', None,
    'Our six agreements on one page: consent, attribution, reciprocity, meaningful connections, elders lead, care for each other.',
    'Nuestros seis acuerdos en una página: consentimiento, atribución, reciprocidad, conexiones significativas, guían los mayores, cuidarnos mutuamente.',
@@ -707,7 +714,7 @@ nav.jump{position:static;z-index:auto;background:none;backdrop-filter:none;-webk
 section.rsec{scroll-margin-top:90px}
 </style>'''
 
-READ_ONLINE = {'La Dieta del Perdón': 'dieta-del-perdon.html', 'Ancestral cleansing bath': 'bano-de-limpieza.html', 'Physical, mental and spiritual preparation': 'preparacion-psilocibina.html'}
+READ_ONLINE = {'La Dieta del Perdón': 'dieta-del-perdon.html', 'Ancestral cleansing bath': 'bano-de-limpieza.html', 'Energy cleansing plant baths': 'banos-de-plantas.html', 'Physical, mental and spiritual preparation': 'preparacion-psilocibina.html'}
 MED_OF = {'The Cosmic Serpent': 'ayahuasca', 'María Sabina: Her Life and Chants': 'ninos-santos', 'Physical, mental and spiritual preparation': 'ninos-santos'}
 LISTEN = {'La Buena Plática': 'https://open.spotify.com/show/048nMXlfLoBewmcckhDoFn'}
 
@@ -2053,34 +2060,11 @@ def bano():
             f'<p class="dz-count" aria-live="polite"><b class="dz-cn">1</b> / {ph}</p>'
             f'<button type="button" class="btn dz-next"><span data-i18n="bnNext">Next</span> <span aria-hidden="true">→</span></button></div></div></section>')
 
-    X = D['extra']; A = X['plants']; S = X['susto']
-    chip = lambda pair, ic: f'<li><span class="bn-pchip">{ico(ic)}</span>{T("span", pair)}</li>'
-    prep = ''.join(f'<li><span class="bn-pic">{ico(ic)}</span>{T("p", pr)}</li>' for pr, ic in zip(A['prep'], ['bucket', 'strip', 'water']))
-    org = ''.join(f'<li>{ico("organic")}{T("span", o)}</li>' for o in A['org'])
-    plants_card = (f'<article class="bn-x bn-xa" aria-labelledby="bnXA">'
-        f'<div class="bn-xh"><span class="bn-xic">{ico("bitter")}</span><div>{T("p", A["k"], "bn-xk")}{T("h3", A["h"], extra=" id=\"bnXA\"")}</div></div>'
-        f'<div class="bn-xrow">{T("p", A["buyL"], "bn-xl")}<ul class="bn-plants">{"".join(chip(b_, "bitter") for b_ in A["buy"])}</ul>{T("p", A["buyP"], "bn-xnote")}</div>'
-        f'<div class="bn-xrow">{T("p", A["prepL"], "bn-xl")}<ol class="bn-prep">{prep}</ol></div>'
-        f'<div class="bn-xrow"><div class="bn-sched"><div class="bn-cnt"><span class="bn-cic">{ico("drop")}</span>{T("p", A["count"])}</div>'
-        f'<div class="bn-two">{T("p", A["schedL"], "bn-xl")}<ul><li class="bn-am"><span>{ico("sun")}</span>{T("span", A["am"])}</li><li class="bn-pm"><span>{ico("moon")}</span>{T("span", A["pm"])}</li></ul></div></div>'
-        f'<p class="bn-last">{ico("bucket", "bn-lic")}{T("span", A["last"])}</p></div>'
-        f'<div class="bn-xrow bn-rules"><p class="bn-noperf">{ico("noperf", "bn-npic")}{T("span", A["noP"])}</p><div>{T("p", A["orgL"], "bn-xl")}<ul class="bn-org">{org}</ul></div></div>'
-        f'<p class="bn-pregw">{ico("preg", "bn-pwic")}{T("strong", A["preg"])}</p></article>')
-    facts = ''.join(f'<li><span class="bn-fic">{ico(ic)}</span>{f"<b>{E(n)}</b>" if n else ""}{T("span", lab)}</li>' for ic, n, lab in S['facts'])
-    susto_card = (f'<article class="bn-x bn-xb" aria-labelledby="bnXB">'
-        f'<div class="bn-xh"><span class="bn-xic">{ico("basil")}</span><div>{T("h3", S["h"], extra=" id=\"bnXB\"")}</div></div>'
-        f'{T("p", S["lead"], "bn-xlead")}{T("p", S["tea"], "bn-tea")}<ul class="bn-facts">{facts}</ul>'
-        f'<ol class="bn-prep bn-prep2"><li><span class="bn-pic">{ico("cup")}</span>{T("p", S["boil"])}</li><li><span class="bn-pic">{ico("sunmoon")}</span>{T("p", S["drink"])}</li></ol>'
-        f'<figure class="bn-pray"><figcaption>{ico("pray", "bn-pric")}{T("span", S["prayL"])}</figcaption><blockquote>{T("p", S["pray"])}</blockquote></figure>'
-        f'<p class="bn-mag">{ico("pill", "bn-mic")}{T("span", S["mag"])}</p></article>')
-    out += (f'<section class="band bn-extra" id="bn-datos" aria-labelledby="bnXH"><div class="wrap">{T("h2", X["h"], extra=" id=\"bnXH\"")}'
-            f'<div class="bn-xgrid">{plants_card}{susto_card}</div></div></section>')
-
     out += (f'<section class="dz-end bn-end" aria-labelledby="bnEndH"><div class="wrap"><svg class="dz-emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>'
             f'{T("h2", D["freqK"], extra=" id=\"bnEndH\"")}{T("p", D["freq"], "closing")}'
             f'<p class="dz-backw"><a class="btn dz-back" href="recursos.html#handouts"><span aria-hidden="true">←</span> <span data-i18n="dBack">Back to Resources</span></a></p></div></section>')
 
-    jump = ''.join(f'<a href="#{h}" data-i18n="{K(p)}">{E(p[0])}</a>' for h, p in (('bn-seguridad', D['safeH']), ('bn-ingredientes', D['ingH']), ('bn-pasos', D['stepsH']), ('bn-datos', D['extra']['h'])))
+    jump = ''.join(f'<a href="#{h}" data-i18n="{K(p)}">{E(p[0])}</a>' for h, p in (('bn-seguridad', D['safeH']), ('bn-ingredientes', D['ingH']), ('bn-pasos', D['stepsH'])))
     secret = (f'<div class="dz-jumpbar"><div class="wrap"><nav class="jump dz-jump" aria-label="On this page" data-i18n-aria="dJump">{jump}</nav></div></div>'
               f'<div class="dieta bn">{out}</div>')
     secret = re.sub(r'href="([a-z0-9-]+)\.html', r'href="\1', secret)
@@ -2111,7 +2095,8 @@ def bano():
   <div class="wrap dz-pbarw"><h2 id="portalTitle" tabindex="-1" class="sr" data-i18n="bnH">{E(D["title"][0])}</h2><div class="pbar"><p class="who" data-i18n="signedIn">You are signed in as a student.</p><button type="button" class="btn ghost small" id="signOut" data-i18n="signOut">Sign out</button></div></div>
   <div id="portalBody"></div>
 </div>"""
-    css = """<style>
+    global BN_CSS
+    css = BN_CSS = """<style>
 .bn-fhero{background-image:url(assets/img/dieta-prep.jpg?v=2);background-position:center 28%}
 .bn-fhero::before{background:linear-gradient(180deg,rgb(38 41 34 / .7) 0%,rgb(38 41 34 / .72) 40%,rgb(38 41 34 / .85) 70%,rgb(33 36 30 / .95) 100%)}
 .bn-intro{background:var(--bg)}
@@ -2262,3 +2247,99 @@ if os.path.exists(BN_SRC + 'bano.json') and 'DZ_CSS' in globals():
     open('bano-de-limpieza.html', 'w', encoding='utf-8').write(bano())
 else:
     print('bano skipped: portal-content/bano/ is not here')
+
+
+def plantas():
+    D = json.load(open(PL_SRC + 'plantas.json', encoding='utf-8'))
+    bes = {}
+    def T(tag, pair, cls='', extra=''):
+        k = f'pl{len(bes)}'
+        bes[k] = pair[1]
+        c = f' class="{cls}"' if cls else ''
+        return f'<{tag}{c}{extra} data-i18n="{k}">{E(pair[0])}</{tag}>'
+    ico = lambda k, cls='': f'<svg class="{cls}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">{BNI[k]}</svg>'
+    A = D['plants']; S = D['susto']
+    chip = lambda pair, ic: f'<li><span class="bn-pchip">{ico(ic)}</span>{T("span", pair)}</li>'
+    prep = ''.join(f'<li><span class="bn-pic">{ico(ic)}</span>{T("p", pr)}</li>' for pr, ic in zip(A['prep'], ['bucket', 'strip', 'water']))
+    org = ''.join(f'<li>{ico("organic")}{T("span", o)}</li>' for o in A['org'])
+    out = (f'<section class="band pl-a" id="pl-banos" aria-labelledby="plAH"><div class="wrap">'
+        f'<div class="pl-head"><span class="bn-xic">{ico("bitter")}</span><div>{T("p", A["k"], "bn-xk")}{T("h2", A["h"], extra=" id=\"plAH\"")}</div></div>'
+        f'<div class="pl-cols"><div class="bn-x bn-xa">'
+        f'<div class="bn-xrow pl-first">{T("p", A["buyL"], "bn-xl")}<ul class="bn-plants">{"".join(chip(b_, "bitter") for b_ in A["buy"])}</ul>{T("p", A["buyP"], "bn-xnote")}</div>'
+        f'<div class="bn-xrow">{T("p", A["prepL"], "bn-xl")}<ol class="bn-prep">{prep}</ol></div></div>'
+        f'<div class="bn-x bn-xa">'
+        f'<div class="bn-xrow pl-first"><div class="bn-sched"><div class="bn-cnt"><span class="bn-cic">{ico("drop")}</span>{T("p", A["count"])}</div>'
+        f'<div class="bn-two">{T("p", A["schedL"], "bn-xl")}<ul><li class="bn-am"><span>{ico("sun")}</span>{T("span", A["am"])}</li><li class="bn-pm"><span>{ico("moon")}</span>{T("span", A["pm"])}</li></ul></div></div>'
+        f'<p class="bn-last">{ico("bucket", "bn-lic")}{T("span", A["last"])}</p></div>'
+        f'<div class="bn-xrow bn-rules"><p class="bn-noperf">{ico("noperf", "bn-npic")}{T("span", A["noP"])}</p><div>{T("p", A["orgL"], "bn-xl")}<ul class="bn-org">{org}</ul></div></div>'
+        f'<p class="bn-pregw">{ico("preg", "bn-pwic")}{T("strong", A["preg"])}</p></div></div></div></section>')
+    facts = ''.join(f'<li><span class="bn-fic">{ico(ic)}</span>{f"<b>{E(n)}</b>" if n else ""}{T("span", lab)}</li>' for ic, n, lab in S['facts'])
+    out += (f'<section class="band pl-b bn-xb" id="pl-susto" aria-labelledby="plBH"><div class="wrap">'
+        f'<div class="pl-head"><span class="bn-xic">{ico("basil")}</span><div>{T("h2", S["h"], extra=" id=\"plBH\"")}</div></div>'
+        f'{T("p", S["lead"], "bn-xlead")}{T("p", S["tea"], "bn-tea")}<ul class="bn-facts pl-facts">{facts}</ul>'
+        f'<div class="pl-cols"><div><ol class="bn-prep bn-prep2"><li><span class="bn-pic">{ico("cup")}</span>{T("p", S["boil"])}</li><li><span class="bn-pic">{ico("sunmoon")}</span>{T("p", S["drink"])}</li></ol>'
+        f'<p class="bn-mag">{ico("pill", "bn-mic")}{T("span", S["mag"])}</p></div>'
+        f'<figure class="bn-pray"><figcaption>{ico("pray", "bn-pric")}{T("span", S["prayL"])}</figcaption><blockquote>{T("p", S["pray"])}</blockquote></figure></div></div></section>')
+    out += (f'<section class="dz-end bn-end pl-end" aria-labelledby="plEndH"><div class="wrap"><svg class="dz-emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>'
+            f'{T("h2", D["endH"], extra=" id=\"plEndH\"")}'
+            f'<p class="dz-backw"><a class="btn dz-back" href="recursos.html#handouts"><span aria-hidden="true">←</span> <span data-i18n="dBack">Back to Resources</span></a></p></div></section>')
+    jump = ''
+    for h, p_ in (('pl-banos', A['h']), ('pl-susto', S['h'])):
+        jump += T('a', p_, extra=f' href="#{h}"')
+    secret = (f'<div class="dz-jumpbar"><div class="wrap"><nav class="jump dz-jump" aria-label="On this page" data-i18n-aria="dJump">{jump}</nav></div></div>'
+              f'<div class="dieta bn pl">{out}</div>')
+    secret = re.sub(r'href="([a-z0-9-]+)\.html', r'href="\1', secret)
+    bes.update(dBack='Volver a Recursos', dJump='En esta página')
+    os.makedirs('portal-content/pages', exist_ok=True)
+    open('portal-content/pages/plantas.html', 'w', encoding='utf-8').write(secret)
+    json.dump(bes, open('portal-content/pages/plantas-es.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+    es = dict(LOCK_ES)
+    es.update(resH='Recursos', plH=D['title'][1], plSub=D['sub'][1] + ', para Almas viajeras',
+              plLock='Este material es solo para las Almas viajeras de La Maloka. Entra con tu contraseña para leerlo.',
+              plBath='Lee también: Baño de Limpieza Ancestral')
+    drop = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 5.5 7 5.5 10.5a5.5 5.5 0 0 1-11 0C6.5 10 9 7 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
+    body = f"""
+<header class="fhero dz-fhero pl-fhero" id="top" aria-labelledby="plHd">
+  <svg class="emb" aria-hidden="true" focusable="false"><use href="#cs"/></svg>
+  <div class="in">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><a href="recursos.html#handouts"><span data-i18n="resH">Resources</span></a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="plH">{E(D["title"][0])}</span></nav>
+    <h1 id="plHd" data-i18n="plH">{E(D["title"][0])}</h1>
+    <p class="lede" data-i18n="plSub">{E(D["sub"][0])}, for Traveling Souls</p>
+    <div class="dact"><a class="btn ghost" href="bano-de-limpieza.html">{drop}<span data-i18n="plBath">Read also: Ancestral Cleansing Bath</span></a></div>
+  </div>
+</header>
+<div class="dz-lockwrap"><p class="dz-locknote" data-i18n="plLock">This material is only for La Maloka’s Traveling Souls. Sign in with your password to read it.</p></div>
+{lock_html()}
+<div id="portal" data-box="plantas.json" hidden>
+  <div class="wrap dz-pbarw"><h2 id="portalTitle" tabindex="-1" class="sr" data-i18n="plH">{E(D["title"][0])}</h2><div class="pbar"><p class="who" data-i18n="signedIn">You are signed in as a student.</p><button type="button" class="btn ghost small" id="signOut" data-i18n="signOut">Sign out</button></div></div>
+  <div id="portalBody"></div>
+</div>"""
+    css = """<style>
+.pl-fhero{background-image:url(assets/video/forest.jpg);background-position:center 40%}
+.pl-fhero::before{background:linear-gradient(180deg,rgb(38 41 34 / .7) 0%,rgb(38 41 34 / .72) 40%,rgb(38 41 34 / .85) 70%,rgb(33 36 30 / .95) 100%)}
+.pl-a{background:var(--sage)}
+.pl-head{display:flex;align-items:center;gap:18px;margin-bottom:24px}
+.pl-head h2{margin:0!important}
+.pl-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.pl .pl-first{border-top:0;padding-top:0}
+.pl-b{background:#393D35;color:#E6E2D9}
+.pl-b h2{color:#FAF8F3}
+.pl-b .t2{color:#C9CDB0}
+.pl-b .bn-xic{background:#FAF8F3;color:#393D35}
+.pl-facts{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:24px}
+.pl-b .bn-pray{margin-top:0}
+.pl-end{padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+@media(max-width:900px){.pl-cols{grid-template-columns:minmax(0,1fr)}.pl-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>"""
+    search = 'Energy cleansing plant baths before the ceremony (rue, pirul, rosemary) and basil tea for trauma and susto, for La Maloka’s Traveling Souls (password protected). Baños de plantas, limpieza energética, ruda, pirul, romero, albahaca, susto.'
+    out_html = page('banos-de-plantas', (D['title'][0], D['title'][1]), 'Energy cleansing plant baths and basil tea before the ceremony, for Traveling Souls.', body, es, search)
+    out_html = out_html.replace('<script src="assets/nav.js"></script>', '<script src="assets/nav.js"></script>\n<script src="assets/portal.js"></script>', 1)
+    return out_html.replace('</head>', PORTAL_CSS + '\n' + DZ_CSS + '\n' + BN_CSS + '\n' + css + '\n</head>', 1)
+
+
+PL_SRC = 'portal-content/plantas/'
+if os.path.exists(PL_SRC + 'plantas.json') and 'BN_CSS' in globals():
+    open('banos-de-plantas.html', 'w', encoding='utf-8').write(plantas())
+else:
+    print('plantas skipped: portal-content/plantas/ is not here')
