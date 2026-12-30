@@ -17,6 +17,8 @@ Commands (run from the repository root):
 
   python3 tools/portal.py build     encrypt portal-content/ into assets/portal/
   python3 tools/portal.py extract   decrypt assets/portal/ back into portal-content/
+  python3 tools/portal.py build staff     the staff portal: portal-content/staff/ into assets/staff/ (STAFF_PASSWORD)
+  python3 tools/portal.py extract staff   decrypt assets/staff/ back into portal-content/staff/
 
 The password comes from the PORTAL_PASSWORD environment variable, or is asked for.
 Changing the password: run `extract` with the old one, then `build` with the new one.
@@ -32,6 +34,12 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
 SRC = 'portal-content'
 OUT = os.path.join('assets', 'portal')
+if len(sys.argv) > 2 and sys.argv[2] == 'staff':
+    SRC = os.path.join('portal-content', 'staff')
+    OUT = os.path.join('assets', 'staff')
+    ENV = 'STAFF_PASSWORD'
+else:
+    ENV = 'PORTAL_PASSWORD'
 ITER = 600_000
 NAMES = {  # download names for handouts; anything else keeps its own file name
     'agreements': {'en': 'Conscientia - Caring for ancestral knowledge.pdf', 'es': 'Conscientia - Cuidar el conocimiento ancestral.pdf'},
@@ -51,8 +59,8 @@ def key_for(password, salt):
 
 
 def password(confirm):
-    pw = os.environ.get('PORTAL_PASSWORD') or getpass.getpass('Portal password: ')
-    if confirm and 'PORTAL_PASSWORD' not in os.environ and getpass.getpass('Again: ') != pw:
+    pw = os.environ.get(ENV) or getpass.getpass('Portal password: ')
+    if confirm and ENV not in os.environ and getpass.getpass('Again: ') != pw:
         sys.exit('The passwords do not match.')
     if confirm and len(pw) < 12:
         sys.exit('Use at least 12 characters: anyone can download the encrypted file and try passwords offline.')

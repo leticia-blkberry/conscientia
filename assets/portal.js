@@ -1,7 +1,7 @@
 {
   const $ = id => document.getElementById(id);
-  const BASE = 'assets/portal/';
-  const KEY = 'cs-portal';
+  const BASE = $('portal').dataset.base || 'assets/portal/';
+  const KEY = $('portal').dataset.key || 'cs-portal';
   const BOX = $('portal').dataset.box || 'content.json';
   const enc = new TextEncoder, dec = new TextDecoder;
   const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -98,7 +98,7 @@
       show(payload);
       $('portalTitle').focus();
     } catch (err) {
-      say(t('La Maloka could not be loaded. Check your connection and try again.', 'No se pudo cargar La Maloka. Revisa tu conexión e inténtalo de nuevo.'), true);
+      say(t('This space could not be loaded. Check your connection and try again.', 'No se pudo cargar este espacio. Revisa tu conexión e inténtalo de nuevo.'), true);
     } finally {
       btn.disabled = false;
       $('lockForm').removeAttribute('aria-busy');
@@ -170,7 +170,7 @@
     }
   })();
   if (!window.crypto || !crypto.subtle) {
-    say(t('This browser cannot open La Maloka. Please use an up-to-date browser.', 'Este navegador no puede abrir La Maloka. Usa un navegador actualizado.'), true);
+    say(t('This browser cannot open this space. Please use an up-to-date browser.', 'Este navegador no puede abrir este espacio. Usa un navegador actualizado.'), true);
     $('pwBtn').disabled = true;
   }
 }

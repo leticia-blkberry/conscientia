@@ -2343,3 +2343,75 @@ if os.path.exists(PL_SRC + 'plantas.json') and 'BN_CSS' in globals():
     open('banos-de-plantas.html', 'w', encoding='utf-8').write(plantas())
 else:
     print('plantas skipped: portal-content/plantas/ is not here')
+
+
+def equipo():
+    es = dict(LOCK_ES)
+    es.update(eqTitle='Portal del Equipo', eqSub='Solo para el equipo de Conscientia',
+              eqIntro='Este espacio es solo para el equipo. Entra con la contraseña del equipo.',
+              eqBtn='Entrar al portal del equipo', eqNoPw='¿No tienes la contraseña? Pídela a la coordinación de Conscientia.',
+              eqIn='Sesión iniciada como equipo.', eqJump='Secciones del portal del equipo', jAs='Asedupaz')
+    lock = lock_html().replace('data-i18n="pwBtn">Enter La Maloka', 'data-i18n="eqBtn">Enter the staff portal').replace(
+        'data-i18n="noPw">Don’t have the password? Ask your guide or write to hola@conscientia.example.', 'data-i18n="eqNoPw">Don’t have the password? Ask the Conscientia coordinators.')
+    body = f'''
+<header class="band hero mhero" id="top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">{t("home", "Home")}</a><span aria-hidden="true">›</span><span aria-current="page" data-i18n="eqTitle">Staff Portal</span></nav>
+    <div class="top">
+      <h1 data-i18n="eqTitle">Staff Portal</h1>
+      <div><p class="sub" data-i18n="eqSub">For the Conscientia team only</p>
+      <p data-i18n="eqIntro">This space is only for the team. Sign in with the staff password.</p></div>
+    </div>
+  </div>
+</header>
+
+{lock}
+
+<div id="portal" data-base="assets/staff/" data-key="cs-staff" hidden>
+  <section class="band" aria-labelledby="portalTitle">
+    <div class="wrap">
+      <h2 id="portalTitle" tabindex="-1" class="sr" data-i18n="eqTitle">Staff Portal</h2>
+      <div class="pbar"><p class="who" data-i18n="eqIn">You are signed in as staff.</p><button type="button" class="btn ghost small" id="signOut" data-i18n="signOut">Sign out</button></div>
+      <nav class="jump" aria-label="Staff portal sections" data-i18n-aria="eqJump"><a href="#asedupaz" data-i18n="jAs">Asedupaz</a></nav>
+    </div>
+  </section>
+  <div id="portalBody"></div>
+</div>'''
+    css = """<style>
+.st-sec{padding-top:clamp(16px,3vw,32px)}
+.st-head{display:flex;align-items:center;gap:18px;margin-bottom:10px}
+.st-head h2{margin:0}
+.st-badge{display:grid;place-items:center;width:64px;height:64px;flex:none;border-radius:55% 45% 52% 48%/46% 54% 46% 54%;background:#393D35;color:#FAF8F3;font:600 28px/1 Outfit,sans-serif}
+.st-k{margin:0 0 4px;font:600 13px/1.3 "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)}
+.st-lead{font-size:clamp(18px,1.8vw,20px);color:var(--soft);max-width:60ch;margin:0 0 26px}
+.st-class{background:var(--card);border-radius:36px 36px 36px 12px;padding:clamp(20px,3vw,34px);box-shadow:var(--shadow-md)}
+.st-ch h3{font-size:clamp(26px,3vw,34px);margin:0 0 6px}
+.st-ch p:last-child{margin:0 0 22px;color:var(--soft)}
+.st-lessons{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.st-lesson{border-top:1px solid var(--line);padding-top:22px}
+.st-lh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.st-lh h4{margin:0;font-size:22px}
+.st-ln{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#393D35;color:#FAF8F3;font:600 18px/1 Outfit,sans-serif}
+.st-video{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#262922;box-shadow:var(--shadow-md)}
+.st-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.st-watch{margin:12px 0 0}
+.st-watch a,.st-sup{display:inline-flex;align-items:center;gap:10px;min-height:48px;color:var(--ink);font-weight:600;text-decoration:none}
+.st-watch a{text-decoration:underline;text-underline-offset:4px}
+.st-watch svg,.st-sup>svg{width:17px;height:17px;flex:none;color:var(--soft)}
+.st-read,.st-supw{margin-top:22px}
+.st-read h5,.st-supw h5{font:600 18px/1.3 Outfit,sans-serif;margin:0 0 10px;color:var(--ink)}
+.st-soon{display:inline-block;margin:0;padding:10px 16px;border-radius:16px;background:#E9EAE0;color:var(--ink);font-size:16px}
+.st-sups{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.st-sup{width:100%;padding:8px 16px 8px 8px;border-radius:18px;background:var(--sage)}
+.st-sup:hover{background:#C9CDB0}
+.st-sup>span[data-i18n]{flex:1}
+.st-supic{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:#393D35;color:#FAF8F3}
+.st-supic svg{width:18px;height:18px}
+.st-watch a:focus-visible,.st-sup:focus-visible{outline:3px solid var(--moss);outline-offset:3px;border-radius:12px}
+</style>"""
+    out = page('equipo', ('Staff Portal', 'Portal del Equipo'), 'The Conscientia staff portal.', body, es, '')
+    out = out.replace('</head>', RES_CSS + '\n' + PORTAL_CSS + '\n' + css + '\n</head>', 1)
+    return out.replace('<script src="assets/nav.js"></script>', '<script src="assets/nav.js"></script>\n<script src="assets/portal.js"></script>', 1)
+
+
+open('equipo.html', 'w', encoding='utf-8').write(equipo())
