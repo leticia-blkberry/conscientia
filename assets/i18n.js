@@ -18,6 +18,7 @@
     navRes: 'Recursos',
     skip: 'Saltar al contenido',
     fA11y: 'Accesibilidad',
+    fStaff: 'Portal del equipo',
     navPortal: 'La Maloka',
     navGames: 'Centro de Juegos',
     navMeaning: 'El significado de Conscientia',
