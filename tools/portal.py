@@ -48,6 +48,7 @@ NAMES = {  # download names for handouts; anything else keeps its own file name
     'plantilla': {'en': 'Conscientia - La Dieta del Perdon, plantilla para escribir.pdf', 'es': 'Conscientia - La Dieta del Perdon, plantilla para escribir.pdf'},
     'psilocibina': {'en': 'Conscientia - Preparacion fisica, mental y espiritual.pdf', 'es': 'Conscientia - Preparacion fisica, mental y espiritual.pdf'},
     'bano': {'en': 'Conscientia - Ancestral cleansing bath.pdf', 'es': 'Conscientia - Bano de limpieza ancestral.pdf'},
+    'paso1': {'en': 'ASEDUPAZ - Paso 1 Pensar Ancestral, guia.pdf', 'es': 'ASEDUPAZ - Paso 1 Pensar Ancestral, guia.pdf'},
     'medicines': {'en': 'Conscientia - Ancestral medicines, questions to ask first.pdf', 'es': 'Conscientia - Medicinas ancestrales, preguntas antes de participar.pdf'},
 }
 b64 = lambda b: base64.b64encode(b).decode()
