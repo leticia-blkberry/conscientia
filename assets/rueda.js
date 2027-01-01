@@ -140,7 +140,7 @@
     const tabs = el('div', 'rw-tabs');
     tabs.setAttribute('role', 'group');
     const tabBtns = {};
-    [ 'explore', 'open', 'stone' ].forEach(m => {
+    [ 'explore', 'open', 'close', 'stone' ].forEach(m => {
       const b = el('button', 'rw-tab');
       b.type = 'button';
       b.dataset.m = m;
@@ -216,6 +216,10 @@
     const go = d => {
       const n = steps().length;
       const cur = steps()[idx];
+      if (d > 0 && cur && cur.goto) {
+        setMode(cur.goto, true);
+        return;
+      }
       if (d > 0 && cur && cur.end) idx = 0; else idx = Math.max(0, Math.min(n - 1, idx + d));
       shakes = 0;
       render();
@@ -349,7 +353,7 @@
         }
         prev.textContent = ui.prev;
         prev.disabled = idx === 0;
-        next.textContent = st.end ? ui.again : idx === 0 ? ui.start : ui.next;
+        next.textContent = st.goto ? ui.toClose : st.end ? ui.again : idx === 0 ? ui.start : ui.next;
         dots.replaceChildren();
         dots.setAttribute('aria-label', ui.progress);
         list.forEach((s, i) => {
